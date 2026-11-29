@@ -525,8 +525,8 @@ sits within the noise of integer HP and the 15 % variance. Server cost on the li
 `/proc` CPU deltas, no profiler): idle 15 % of one core, 8 players 29 %, 20 players 47 %, RSS
 49 → 52 MB, 29.4 snapshots/s per bot at every step (the network floor). The only ERRORs are
 one `Write pipe closed` per bot when all 20 hung up at once (benign).
-⚑ The harness extension (`cmd/loadbot` `-watch <mob def id>`) is NOT committed; it sits in
-the working tree. Leftover rows: `crowd1128a_*` characters on live (sweep in a restart
+The harness: `cmd/loadbot` `-watch <mob def id>` (runbook: `devops/loadtest.md` "Crowd
+check (-watch)"). Leftover rows: `crowd1128a_*` characters on live (sweep in a restart
 window with `devops/cleanup-loadbots.sql`), `rh1128a_` / `rh1128b_` / `hrnss_bot_` locally.
 
 **Why 0.1 / 0.5 went.** Group damage (one player = 1) ran 1, 1.8, 2.4, 2.8, 3.0, **3.0**, 3.5:

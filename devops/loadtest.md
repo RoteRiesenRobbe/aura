@@ -274,6 +274,32 @@ put two runs in the same minute and 5 of 16 bots took `409 name_taken` on
 `handleRegister`) so nothing looks wrong — the run just silently measures a
 smaller sample at a lower real concurrency than the flag says.
 
+## Crowd check (`-watch`)
+
+Version B's crowd resistance (`plan-playtest-versions.md` D8), checked with more players
+than the browser harness can hold. Bot 0 locks the mob with that definition id nearest the
+`-orbit` centre, re-centres later bots on its live position, and files every health drop
+under the `crowd_resist` percent the same snapshot showed. The end table gives, per
+percent, the hit count, the median and mean hit, and their ratios to the 0 % row; the rule
+says the ratio is `1 - resist`.
+
+```shell
+TOK=$(ssh root@159.69.148.73 'head -1 /opt/aurad/tokens.list')   # never echo it
+go -C backend run ./cmd/loadbot -scheme wss -addr aura-game.duckdns.org:443 -stats "" \
+  -token "$TOK" -skills Damage -god -roam 0 \
+  -orbit 212.2,164.84 -orbitr0 0.9 -orbitgap 0.25 -orbitper 8 -watch 100 \
+  -steps 1,2,3,4,5,6,7,8,20 -hold 20s -settle 6s -dialrate 2 -name-prefix crowd<date><run>_
+```
+
+- **The subject is the Dragon** (id 100, L30, about 26 500 HP): it outlasts the whole ramp.
+  A Troll (id 41, about 1 400 HP) dies by the 4th player.
+- **A fresh `-name-prefix` every run.** Bot 0 is the observer; a reused prefix collides on
+  its name, its join fails, and the run records nothing (`[watch]` lines never appear).
+- `-god` always (level-1 bots beside a level-30 boss), `-roam 0` (Damage reaches 1 unit).
+- Locally: a scratch conf with B's `game.mob` block and `server.port` 2100 (nested under
+  `server`, not top level), `-addr localhost:2100 -token plz`, default prefix.
+- Last run: `plan-playtest-versions.md` §11 "B retune" (2026-11-28, live, 1-20 players).
+
 ## Key flags
 
 | flag | default | meaning |

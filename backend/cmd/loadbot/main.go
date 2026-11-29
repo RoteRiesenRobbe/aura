@@ -436,9 +436,9 @@ func setupSeq(id int) [][]byte {
 	for _, q := range questPlan {
 		msgs = append(msgs, buildCheat(*token, "QUEST ACCEPT "+q))
 	}
-	// WARP integer-divides by 120 before the float cast (sys/cmd/cmd.go:76),
-	// so both placements land on whole world units — jitter has to be >= 1 unit
-	// to bite, and a ring narrower than ~1 unit collapses onto its centre.
+	// WARP takes world px (120 per unit) as floats, so sub-unit rings land
+	// where they are aimed.
+	warpX, warpY := centre() // the watched mob's live position under -watch
 	switch {
 	case *orbit != "":
 		_, r, a := orbitOf(id)
@@ -628,6 +628,9 @@ func spawnBot(id int) (*bot, error) {
 								aggro++
 							}
 						}
+					}
+					if watch != nil && b.id == 0 {
+						watch.observe(gs)
 					}
 					mobsSeen.Add(seen)
 					mobsAggro.Add(aggro)
@@ -858,6 +861,9 @@ func main() {
 			log.Fatal("-cast needs at least one cooldown skill in -skills")
 		}
 	}
+	if err := initWatch(); err != nil {
+		log.Fatalf("-watch: %v", err)
+	}
 	if *warpTo != "" && *orbit != "" {
 		log.Fatal("-warp and -orbit both place the bots; pick one")
 	}
@@ -937,6 +943,9 @@ func main() {
 				target, liveBots, ms(s.P50), ms(s.P95), ms(s.P99), ms(s.Max), util, snapPerBot, kbPerBot)
 		}
 
+		if watch != nil {
+			fmt.Println(watch.stepLine())
+		}
 		if joinFails.Load() > 0 || dropped.Load() > 0 {
 			fmt.Fprintf(os.Stderr, "   (join failures: %d, dropped connections: %d)\n",
 				joinFails.Load(), dropped.Load())
@@ -972,6 +981,9 @@ func main() {
 		}
 	}
 
+	if watch != nil {
+		watch.report()
+	}
 	for _, b := range bots {
 		b.close()
 	}
