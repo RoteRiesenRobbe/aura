@@ -248,7 +248,8 @@ and stay acceptable only while the URL is unlisted:
 The runbook for `plan-playtest-versions.md` D6. Version A is the game as it is; version B is
 the same build with harder hostile mobs, switched on by one block in `devops/conf.json`. A
 swap in either direction is one commit plus one **full** deploy. First used 2026-11-28 17:47
-UTC (A → B, `464f23a4`, the PO's live test; record under Status).
+UTC (A → B, `464f23a4`, the PO's live test; record under Status). B was retuned on
+2026-11-29 (`62bdf23f`, then `da673e13`): the block below is the live one.
 
 ### The two confs
 
@@ -256,11 +257,11 @@ UTC (A → B, `464f23a4`, the PO's live test; record under Status).
 
 ```json
 "mob": {
-  "_comment": "Version B for the playtest (plan-playtest-versions.md D1): hostile mobs deal and have x1.1, and take 10 % less damage per extra player on their threat table, capped at 50 %. Remove this block for version A. [PLACEHOLDER]",
-  "damageFactor": 1.1,
-  "healthFactor": 1.1,
-  "crowdPerAttacker": 0.1,
-  "crowdCap": 0.5
+  "_comment": "Version B for the playtest (plan-playtest-versions.md D1): hostile mobs deal x1.0 and have x1.3 health, and take 5 % less damage per extra player on their threat table, capped at 25 %. Remove this block for version A. [PLACEHOLDER]",
+  "damageFactor": 1.0,
+  "healthFactor": 1.3,
+  "crowdPerAttacker": 0.05,
+  "crowdCap": 0.25
 }
 ```
 
@@ -282,7 +283,7 @@ code (factors 1, crowd 0/0), so A is never written out as values. `devops/conf.j
 5. **Full deploy:** `devops/deploy.sh root@159.69.148.73`. **Never `--content-only`**: it does
    not carry conf, so the swap would silently not happen.
 6. **Check the boot log** (the deploy's last 25 lines): the `🎚️ tuning knobs` line reads
-   `mob.damageFactor=1.1 mob.healthFactor=1.1 mob.crowdPerAttacker=0.1 mob.crowdCap=0.5` for
+   `mob.damageFactor=1 mob.healthFactor=1.3 mob.crowdPerAttacker=0.05 mob.crowdCap=0.25` for
    B, `1 1 0 0` for A. Plus the usual: TLS boot, content source `./api`, 0 ERROR, the shutdown
    flush line, `/skills` 200. A failed restart or an ERROR: report it verbatim and stop.
 7. **Record it:** the time (UTC), the direction and the commit, under Status here, in the
@@ -313,6 +314,21 @@ code (factors 1, crowd 0/0), so A is never written out as values. `devops/conf.j
 - **Agent access narrowed 2026-07-22** — blanket `Bash(ssh *)` replaced by
   three runbook-shaped allow rules + 8 ssh deny rules; deploys unaffected, ad-hoc
   remote commands now prompt. Rules are per-machine (file is gitignored).
+- **DEPLOYED 2026-11-29, `da673e13` (baseline `62bdf23f`, the same day), VERSION B health
+  1.3:** full deploy whose only change is `game.mob.healthFactor` 1.2 → 1.3 in
+  `devops/conf.json` (PO pick after the simharness check, `plan-playtest-versions.md` §11 "B
+  retune"). Live 15:35 UTC. No wire change, no migrations, no pre-deploy dump; 0 players
+  online, so no announce. Verified: shutdown flushed 0 live characters, TLS boot, content
+  source `./api`, the boot knobs read `damageFactor 1`, `healthFactor 1.3`,
+  `crowdPerAttacker 0.05`, `crowdCap 0.25`, game loop started, `/skills` 200, 0 ERROR, the
+  same 4 "unreachable quest content" WARNs. PO smoke join on live owed.
+- **DEPLOYED 2026-11-29, `62bdf23f` (baseline `464f23a4`, 2026-11-28), VERSION B retuned:**
+  full deploy whose only change is the B block in `devops/conf.json`: `damageFactor 1.0`,
+  `healthFactor 1.2`, `crowdPerAttacker 0.05`, `crowdCap 0.25` [PLACEHOLDER] (was
+  1.1 / 1.1 / 0.1 / 0.5). Live 00:59 UTC. No wire change, no migrations, no pre-deploy
+  dump; 0 players online, so no announce. Verified: shutdown flushed 0 live characters,
+  TLS boot, content source `./api`, the boot knobs read the new values, `/skills` 200,
+  0 ERROR, the same 4 "unreachable quest content" WARNs. Superseded by `da673e13`.
 - **DEPLOYED 2026-11-28, `464f23a4` (baseline `2d39f77c`, the same day), VERSION B:** full
   deploy whose only change is the B block in `devops/conf.json` (`plan-playtest-versions.md`
   D1/D6): `game.mob` `damageFactor 1.1`, `healthFactor 1.1`, `crowdPerAttacker 0.1`,

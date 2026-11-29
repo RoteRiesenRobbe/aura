@@ -10,6 +10,10 @@ since have been closed. The authoritative full ledgers remain the plan-doc
 
 Entries are in the order they appeared (newest first, as of 2026-08-03).
 
+*(2026-11-29, the version B retune wrap: the PLAYTEST VERSIONS PV2 entry fell off the cap of three and moved here verbatim.)*
+
+- **Prior: PLAYTEST VERSIONS PV2, crowd scaling + glyph** ✅ BUILT 2026-11-28 `efd5d4ee`, never deployed, reworked by PV2b the same day (ledger: `docs/plan-playtest-versions.md` §11 PV2): built crowd scaling as a damage bonus + mirrored resistance with a 5 s window and a glyph on bit 15; PV2b kept the count, the conf keys `crowdPerAttacker` / `crowdCap` and the harness, and removed the rest.
+
 *(2026-11-28, the playtest versions PV2b wrap: the VERTICAL SLICE PF4 entry fell off the cap of three and moved here verbatim.)*
 
 - **Prior: VERTICAL SLICE PF5, Looks** ✅ DONE 2026-11-26 `f181a85b`, PO look passed 2026-11-26: "works" (ledger: `docs/plan-vertical-slice.md` §11 PF5): 8 notes from one pick sheet + one repack (207 icons): the 16 NPCs sharing three faces each wear their own (`speciesPortraits`, client only); every player skill has a pack icon; ring items carry their own tint, in the world and on the DOM medallions; the campfire bind circle is not drawn (the server radius stays). ⚑ The sheep Baabara, Lambert, Woolliam still share one face. **Schema: DB none · wire none · conf none · content 17 skill `packIcon`s · icons +34 −1.** Verified: vitest 2037/0 · typecheck · Go 0 FAIL · `-validate` 0 · new `pf5-looks` 5/5 · `ct2-camp-tab` 19/19 · `pack-icons` pass.

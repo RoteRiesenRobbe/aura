@@ -6,8 +6,10 @@ deployed); PV3's measurement half done (B = 1.1/1.1, Q6). **Crowd rework R6-R9 R
 2026-11-28 (§2a): resistance only, a % badge under the bar, the live table count, no window.
 PV2b BUILT 2026-11-28 (D8 + D9, PO look passed: "works"; not deployed). PV3 DONE 2026-11-28
 (the runbook D6 + the local rehearsal D7, §11); every chunk built. Live runs B since 17:47 UTC
-that day (`464f23a4`, the PO's live test). ⭐ Next: the playtest itself (swap by the runbook);
-PF6 of the vertical slice follows.** Open PO calls in §7 (Q1, the playtest date: a week or more out; Q6's crowd half;
+that day (`464f23a4`, the PO's live test). B RETUNED 2026-11-29 (PO, §11 "B retune"):
+`damageFactor 1.0`, `healthFactor 1.3`, crowd 0.05 / cap 0.25, live as `da673e13`; the crowd
+rule was checked live with 1-20 players the same day. ⭐ Next: the playtest itself (swap by
+the runbook); PF6 of the vertical slice follows.** Open PO calls in §7 (Q1, the playtest date: a week or more out; Q6's crowd half;
 Q7). 4 chunks (§5); PF6 follows the PV chunks.
 
 **Owns:** the version switch (how live goes from A to B and back), the mob difficulty
@@ -429,6 +431,10 @@ In-game (PO): the rehearsal itself: A → B → A locally, one character through
   **Crowd half re-proposed by R6/R7 (2026-11-28): `crowdPerAttacker 0.10`, `crowdCap 0.50`**
   `[PLACEHOLDER]` (resistance, the PO's 10% mockup); damage no longer scales, so 0.25/1.0's
   difficulty no longer applies. Still unmeasured.
+  **RETUNED 2026-11-29 (PO): `damageFactor 1.0`, `healthFactor 1.3`, `crowdPerAttacker 0.05`,
+  `crowdCap 0.25`** `[PLACEHOLDER]`. The aim: longer fights instead of harder hits, a crowd
+  rule where every extra player still adds at least half a player's damage (0.1 / 0.5 made
+  the 6th add nothing), and a difference no tester can miss. Measured in §11 "B retune".
 - ~~**Q8 - A passer-by on the threat table (R2 ⚑): accept, or drop them?** (a) Accept: one
   rule, no new bookkeeping; a player walking past with an aura on can make a fight harder
   until they die or the mob resets. (b) Count only players whose last threat write is
@@ -492,6 +498,64 @@ glyph rules, the free bit), `archive/plan-mob-depth.md` (threat table),
 `archive/plan-effect-types-round-2.md` (stat fold), `gdd.md` multiplayer (roles).
 
 ## 11. Chunk ledgers
+
+### B retune + the live crowd check: 2026-11-29, `62bdf23f` then `da673e13`
+
+**Result: B = `damageFactor 1.0`, `healthFactor 1.3`, `crowdPerAttacker 0.05`, `crowdCap 0.25`
+`[PLACEHOLDER]`, live since 2026-11-29 15:35 UTC.** Schema: DB none · wire none · conf
+values only (`devops/conf.json`). Deploys: `plan-playtest-deploy.md` Status.
+
+**The live crowd check (2026-11-28, on the old B, 0.1 / 0.5).** Loadbot GOD bots with the
+Damage aura ramped 1-8, then 20, onto the Dragon (mob id 100, L30, 26 482 HP; a Troll's
+1 364 HP dies by the 4th player). Bot 0 read the Dragon's `health` and `crowd_resist` off
+the wire and filed every single-snapshot health drop under the percent shown (doubles over
+1.5× the median left out). Live had 0 players; a local port-2100 rehearsal read the same.
+
+| crowd % | hits | mean hit | ratio to 0 % | expected (1 - resist) |
+|---|---|---|---|---|
+| 0 | 21 | 14.14 | 1.000 | 1.00 |
+| 10 | 39 | 12.41 | 0.877 | 0.90 |
+| 20 | 55 | 11.09 | 0.784 | 0.80 |
+| 30 | 69 | 9.96 | 0.704 | 0.70 |
+| 40 | 91 | 8.32 | 0.588 | 0.60 |
+| 50 (6, 7, 8, 20 players) | 555 | 6.96 | 0.492 | 0.50 |
+
+The percent stepped 0 → 50 one player at a time and held at the cap through 20; every ratio
+sits within the noise of integer HP and the 15 % variance. Server cost on the live box (CX23,
+`/proc` CPU deltas, no profiler): idle 15 % of one core, 8 players 29 %, 20 players 47 %, RSS
+49 → 52 MB, 29.4 snapshots/s per bot at every step (the network floor). The only ERRORs are
+one `Write pipe closed` per bot when all 20 hung up at once (benign).
+⚑ The harness extension (`cmd/loadbot` `-watch <mob def id>`) is NOT committed; it sits in
+the working tree. Leftover rows: `crowd1128a_*` characters on live (sweep in a restart
+window with `devops/cleanup-loadbots.sql`), `rh1128a_` / `rh1128b_` / `hrnss_bot_` locally.
+
+**Why 0.1 / 0.5 went.** Group damage (one player = 1) ran 1, 1.8, 2.4, 2.8, 3.0, **3.0**, 3.5:
+the 6th player added nothing. At 0.05 / 0.25 it runs 1, 1.9, 2.7, 3.4, 4.0, 4.5, 5.25 (every
+player adds at least 0.5). The dip before the cap is inherent to the linear rule; a smaller
+cap keeps it shallow.
+
+**The health factor, simharness `-placements`** (the authored world at the diagonal, 20-fight
+chains, 10 s downtime). Edge set = the 84 normal cells (304 spawns) the facetank bot wins
+≥ 95 % in A. Bar (set before the runs): kept ≥ 95 % at 95 % or more, 0 % lost, no kite drop.
+
+| dmg / hp | kept ≥ 95 % | lost | fight × | kills/h facetank × | kills/h best × | unmeasurable | bar |
+|---|---|---|---|---|---|---|---|
+| 1 / 1 (A) | 100 % | 0 % | 1.00 | 1.00 | 1.00 | 40 | pass |
+| 1.1 / 1.1 (old B) | 99 % | 0 % | 1.10 | 0.85 | 0.96 | 40 | pass |
+| 1.0 / 1.2 | 99 % | 0 % | 1.18 | 0.86 | 0.93 | 40 | pass |
+| **1.0 / 1.3 (chosen)** | **96 %** | **1 %** | **1.28** | **0.83** | **0.90** | **40** | **fail, PO took it** |
+| 1.0 / 1.35 | 96 % | 1 % | 1.32 | 0.81 | 0.88 | 40 | fail |
+| 1.0 / 1.5 | 81 % | 1 % | 1.46 | 0.73 | 0.84 | 61 | fail |
+
+- 1.0 / 1.2 went live first (`62bdf23f`); the PO wanted a difference even a non-observant
+  player feels, and 1.18× fights may pass unnoticed, so 1.3 replaced it (`da673e13`).
+- 1.3 fails the bar only through OrcGrunt L18-19 (0 % standing still, 100 % kiting) and
+  KoboldRanged L9 (9 spawns: 67 % standing still at 1.3, 51 % at 1.35; the sim has no kite
+  case for it). The PO accepted both.
+- 1.5 walls Drakeling (L24-29) and FireElemental (L22-28) at about 3 % with no kite case.
+- ⚑ **This battery is stricter than PV3's single-fight probe** (whose table above called
+  1.0 / 1.5 "95 % kept, 0 % lost"): damage carries across the chain. Trust it over that
+  table for anything solo.
 
 ### PV3, the runbook (D6) + the local rehearsal (D7): 2026-11-28, `210da90d`
 
