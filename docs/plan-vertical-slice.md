@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R28 RULED (R27 supersedes half of R21) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `[uncommitted]`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. Next: VS3 after CW (the coworker's `world.json` pass, §5.5, R28).** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R28 RULED (R27 supersedes half of R21) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. Next: VS3 after CW (the coworker's `world.json` pass, §5.5, R28).** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -996,7 +996,7 @@ from the PONETI pack; the sheets and atlases stay out of the repo.
 
 **Look result, 2026-11-26:** PO "works" after the pick sheet and a walk in game.
 
-### PF6 - Sound and level-up ✅ DONE 2026-11-30 `[uncommitted]`, PO look passed 2026-11-30
+### PF6 - Sound and level-up ✅ DONE 2026-11-30 `23966c1a`, PO look passed 2026-11-30
 
 Built and walked 2026-11-30 (PO: "works"). The PO's go was the execution prompt; three
 rulings by choice prompt the same day. Not deployed (a full deploy, not `--content-only`).
