@@ -27,6 +27,7 @@
   "_comment_coast": "⭐ THE CLIFFTOP (PO 2026-10-03: *a pale irish coast grass texture … blended over a limestone rock, a cliff feel should exist*). `Coastal Cliff` is BURREN LIMESTONE under a COAST GRASS overlay, the FieldsForestBlend pattern: the slabs show through the sward in noise patches, so the bluff reads as rock with grass on it rather than as a lawn or a quarry. It used to borrow `pd196`, the Mountains tile, and so was the same ground as a mountain range. ⭐ `Limestone` and `Coast Grass` are profiles in their own right (an overlay can only name a profile), so either can paint a region alone. Both tiles come out of tools/make-cellular-tiles.mjs. ⚑ `coverage` 0.72 is the grass share: lower it and the bluff gets rockier. All values [PLACEHOLDER].",
   "Coastal Cliff":      { "texture": "limestone-placeholder", "scale": 0.35, "blend": 0.5, "color": "#a9a79b", "overlay": { "profile": "Coast Grass", "coverage": 0.72, "size": 2.5, "roughness": 0.6 } },
   "Coast":              { "texture": "sand", "scale": 0.35, "blend": 0.5, "color": "#dfc78d" },
+  "Farmland Coast":     { "texture": "sand", "scale": 0.35, "blend": 0.5, "color": "#dfc78d", "music": "forest" },
   "Limestone":          { "texture": "limestone-placeholder", "scale": 0.35, "blend": 1.5, "color": "#a9a79b" },
   "Coast Grass":        { "texture": "coast-grass-placeholder", "scale": 0.35, "blend": 1.5, "color": "#8e9c5e" },
   "Magic Forest":       { "texture": "Grass6-enchanted", "scale": 0.35, "blend": 1, "color": "#6a52d4" },
@@ -43,6 +44,7 @@
   "Desert":             { "texture": "pd106", "scale": 0.35, "blend": 1.5, "color": "#dd9a4e" },
   "Wasteland":          { "texture": "pd119", "scale": 0.35, "blend": 1.5, "color": "#9a682f" },
   "Mountains":          { "texture": "pd196", "scale": 0.35, "blend": 1.5, "color": "#736d66" },
+  "Tunnel Interior":    { "texture": "pd196", "scale": 0.35, "blend": 1.5, "color": "#736d66", "music": "forest" },
   "Ice":                { "texture": "ice-placeholder", "scale": 0.35, "blend": 1.5, "color": "#dfeaf2" },
   "Snowfield":          { "texture": "snow-ground-placeholder", "scale": 0.35, "blend": 1.5, "color": "#eef3f8" },
 

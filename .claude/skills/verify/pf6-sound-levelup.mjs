@@ -3,8 +3,9 @@
 // real game surface, on the LIVE world.
 //
 // F3, region music: the music the client resolves at a Fields, a
-// FieldsForestBlend, a Forest, a Swamp and a City venue, plus two sub-zones
-// wearing their own interior profiles (wolf den, barn). Read off the dev
+// FieldsForestBlend, a Forest, a Swamp and a City venue, the sub-zones
+// wearing their own interior profiles (dens, barn, kobold cave, tunnel), the
+// saltgrass beach (`Farmland Coast`) and a beach still on `Coast` (title). Read off the dev
 // console's `music()` (the resolved id and each track's mix volume), never by
 // ear: unmuted, the forest track must also have the volume after a crossfade.
 //
@@ -56,6 +57,38 @@ const anchor = (z, name) => {
   return world(z, a);
 };
 
+const zoneBindPoint = (z, id) => {
+  const b = (zones[z].bindPoints || []).find(x => x.id === id);
+  if (!b) throw new Error(`no bind point ${id} in ${z}`);
+  return world(z, b);
+};
+// A point inside a named region, nearest its bounding box's middle (the
+// saltgrass beach is a thin strip with no bind point or anchor of its own).
+const insideRegion = (z, id) => {
+  const r = (zones[z].regions || []).find(x => x.id === id);
+  if (!r) throw new Error(`no region ${id} in ${z}`);
+  const pts = r.points;
+  const inside = (x, y) => {
+    let hit = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const a = pts[i], b = pts[j];
+      if ((a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) hit = !hit;
+    }
+    return hit;
+  };
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  let best = null;
+  for (let x = Math.min(...xs); x <= Math.max(...xs); x += 0.5) {
+    for (let y = Math.min(...ys); y <= Math.max(...ys); y += 0.25) {
+      const d = (x - cx) ** 2 + (y - cy) ** 2;
+      if (inside(x, y) && (best === null || d < best.d)) best = { x, y, d };
+    }
+  }
+  if (best === null) throw new Error(`no inside point for ${id}`);
+  return world(z, best);
+};
+
 const VENUES = [
   { leg: 'fields', at: bindPoint('spawnpoint-3'), want: 'forest' },
   { leg: 'brackenfold', at: bindPoint('spawnpoint-6'), want: 'forest' },
@@ -66,6 +99,9 @@ const VENUES = [
   { leg: 'barn', at: anchor('barn', 'barn-inside'), want: 'forest' },
   { leg: 'spider den', at: anchor('spiderDen', 'spiderden-inside'), want: 'forest' },
   { leg: 'kobold cave', at: anchor('koboldCave', 'koboldcave-inside'), want: 'forest' },
+  { leg: 'tunnel', at: zoneBindPoint('tunnel', 'underworld-1'), want: 'forest' },
+  { leg: 'saltgrass beach', at: insideRegion('world', 'saltgrass'), want: 'forest' },
+  { leg: "netmender's coast", at: insideRegion('world', 'netmenders-coast'), want: 'title' },
 ];
 
 const results = [];

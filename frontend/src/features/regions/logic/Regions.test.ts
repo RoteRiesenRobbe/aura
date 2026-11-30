@@ -24,6 +24,8 @@ import barnZone from '../../../../../api/zones/barn.json';
 import wolfDenZone from '../../../../../api/zones/wolfDen.json';
 import spiderDenZone from '../../../../../api/zones/spiderDen.json';
 import koboldCaveZone from '../../../../../api/zones/koboldCave.json';
+import tunnelZone from '../../../../../api/zones/tunnel.json';
+import worldZone from '../../../../../api/zones/world.json';
 
 // The resolution rule (D0) and the fallback chain (D11), pinned against a
 // hand-written table so the palette (C3, a taste decision) can change freely
@@ -823,6 +825,10 @@ describe('music', () => {
     it.each([
         ['Fortress Interior', 'Derelict Fortress'],
         ['Cave Interior', 'City'],
+        // PO 2026-11-30: the tunnel (Mountains = Greyspine) and the
+        // Farmlands' saltgrass beach (Coast = three other beaches).
+        ['Tunnel Interior', 'Mountains'],
+        ['Farmland Coast', 'Coast'],
     ])('%s paints like %s and plays the forest track', (copy, source) => {
         const raw = terrainProfilesJson as unknown as { [k: string]: { [p: string]: unknown } };
         const {music, ...paint} = raw[copy];
@@ -837,10 +843,21 @@ describe('music', () => {
         ['wolfDen', wolfDenZone],
         ['spiderDen', spiderDenZone],
         ['koboldCave', koboldCaveZone],
+        ['tunnel', tunnelZone],
     ])('the %s sub-zone plays the forest track', (_name, zone) => {
         const shipped = buildProfiles(terrainProfilesJson as { [k: string]: unknown });
         const regions = (zone as { regions: Region[] }).regions;
         expect(regions.length).toBeGreaterThan(0);
         regions.forEach(region => expect(shipped[region.profile]?.music).toBe('forest'));
+    });
+
+    it('gives the saltgrass beach the forest track and leaves the other beaches alone', () => {
+        const shipped = buildProfiles(terrainProfilesJson as { [k: string]: unknown });
+        const areas = (worldZone as unknown as { areas: { regions?: { id?: string, profile?: string }[] }[] }).areas;
+        const regions = areas.flatMap(a => a.regions ?? []);
+        const saltgrass = regions.find(r => r.id === 'saltgrass');
+        expect(shipped[saltgrass.profile]?.music).toBe('forest');
+        expect(regions.filter(r => r.profile === 'Coast').length).toBe(3);
+        expect(shipped.Coast.music).toBeUndefined();
     });
 });

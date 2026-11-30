@@ -277,8 +277,9 @@ P1-P5 in §4 are confirmed as written, except where a ruling below narrows them.
   source plus `music` (`Fortress Interior` for the barn, wolf den and spider
   den, `Cave Interior` for the kobold cave), because the sub-zones borrowed
   overworld profiles and a key there would have reached Grimwatch and the
-  city. The tunnel, the Farmlands saltgrass beach, Southgate and Northgate
-  stay on the title.
+  city. A follow-up (PO 2026-11-30) gave the tunnel (`Tunnel Interior`) and
+  the Farmlands saltgrass beach (`Farmland Coast`) the same treatment;
+  Southgate, Northgate and the other beaches stay on the title.
   · **C3 slice, the own level-up:** a `levelUp` row in `UiSounds.ts` pointing
   at `sfx_interface_spellbook_open.wav` as a PLACEHOLDER (PO pick; the
   composer's file replaces one line, R9), flat (R8). ⚑ `playUi` now asks the

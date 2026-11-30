@@ -1017,6 +1017,11 @@ rulings by choice prompt the same day. Not deployed (a full deploy, not `--conte
   Farmlands saltgrass beach (outside Fields; Coast is shared with the Bluff and
   Netmenders), Southgate and Northgate (Suburbs). City → kobold cave now crossfades to forest
   (the cave also opens into the Deep Woods).
+  **Follow-up, PO 2026-11-30 (after the walk): the tunnel and the saltgrass beach play forest
+  too.** Two more copies by the same rule: `Tunnel Interior` (Mountains, so Greyspine stays
+  silent) for `tunnel.json`'s one region, and `Farmland Coast` (Coast) for the `saltgrass`
+  region only; Wrecker's Bluff's strip, Netmenders' Coast and the Sorrowfen strip keep `Coast`
+  (a vitest pins that three `Coast` regions remain). Southgate and Northgate stay on the title.
 - **F54:** the rise comes from the per-snapshot `level` every character already carries
   (wire NONE). `levelRose(prev, next)` (`LevelUpBurstMath.ts`): the first wire value per
   game object only SEEDS, so a player walking into view or joining never bursts;
@@ -1042,6 +1047,9 @@ rulings by choice prompt the same day. Not deployed (a full deploy, not `--conte
   first; `UiSounds.test.ts` red first; `LevelUpBurstMath.test.ts` was written with its
   module, never red) · typecheck clean · prod build · Go full suite 40 ok / 0 FAIL ·
   `-validate` 0 findings.
+- Follow-up: vitest 2066/0 (four new pins red first) · typecheck clean · prod build ·
+  `pf6-sound-levelup.mjs` 18/0/0 with three new venues: tunnel and saltgrass beach (forest),
+  Netmenders' Coast (title, the control).
 - New `pf6-sound-levelup.mjs` 15/0/0 (first run 9/2: the crossfade sampled mid-fade on the
   slow headless frame clock, the harness now polls): muted default; a muted level-up bursts
   and requests no sound, an unmuted one requests `levelUp`; two clients, B sees A at level 4
