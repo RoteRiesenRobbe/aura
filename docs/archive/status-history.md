@@ -10,6 +10,10 @@ since have been closed. The authoritative full ledgers remain the plan-doc
 
 Entries are in the order they appeared (newest first, as of 2026-08-03).
 
+*(2026-11-30, the PF6 wrap: the PLAYTEST VERSIONS PV2b entry fell off the cap of three and moved here verbatim.)*
+
+- **Prior: PLAYTEST VERSIONS PV2b, the crowd rework** ✅ BUILT 2026-11-28 `f35eaa46`, PO look passed 2026-11-28: "works", DEPLOYED LIVE 2026-11-28 as `99253ef0`, live switched to VERSION B at 17:47 UTC (`464f23a4`, `devops/conf.json`) (ledger: `docs/plan-playtest-versions.md` §11 PV2b): a hostile mob takes `× (1 - resist)`, resist = min((players - 1) × `crowdPerAttacker`, `crowdCap` ≤ 0.9), players = live player rows on its threat table (no window, R8); its damage is untouched (R6). New wire field `Mob.crowd_resist` (0-100) drawn as a silver-shield badge + `hud.mob.crowd-resist` under the bar; the nameplate moves down while it shows (`PlateAnchors.mobNameplateY`). Glyph and bit 15 removed: `applied_effects` has bit 15 free again. **Schema: DB none · wire +1 field, bit 15 freed · conf -1 key · lang +1 EN + DE · icons +1 -1.** Verified: Go 0 FAIL · `TestCrowd_*` red first · vitest 2044/0 · typecheck · `-validate` 0 · lang-status 0 · `ep1-state-ring` 17/0 · `pv2-crowd` 7/0/0 on B (the reset leg passes now; b8 lost a WebGL context, §29).
+
 *(2026-11-29, the version B retune wrap: the PLAYTEST VERSIONS PV2 entry fell off the cap of three and moved here verbatim.)*
 
 - **Prior: PLAYTEST VERSIONS PV2, crowd scaling + glyph** ✅ BUILT 2026-11-28 `efd5d4ee`, never deployed, reworked by PV2b the same day (ledger: `docs/plan-playtest-versions.md` §11 PV2): built crowd scaling as a damage bonus + mirrored resistance with a 5 s window and a glyph on bit 15; PV2b kept the count, the conf keys `crowdPerAttacker` / `crowdCap` and the harness, and removed the rest.

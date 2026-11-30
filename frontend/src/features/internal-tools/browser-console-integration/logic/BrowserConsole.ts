@@ -14,6 +14,9 @@ import * as SkillFx from "../../../skill-fx/logic/SkillFx";
 import * as SkillFxStress from "../../../skill-fx/logic/SkillFxStress";
 import {GameSettings} from "../../../game-settings/logic/GameSettings";
 import type {GameObject} from "../../../game-objects/logic/_GameObject";
+import {levelUpBurstsStarted} from '../../../game-objects/logic/LevelUpBurstFx';
+import {uiSoundRequests} from '../../../audio/logic/UiSounds';
+import {musicState} from '../../../audio/logic/Music';
 
 // The last non-empty skill-event list and a running total (plan-skill-vfx.md
 // C1). Floating numbers are transient PIXI.Text with no DOM of their own, so a
@@ -51,6 +54,8 @@ function setup() {
         settings: undefined,
         bodyOffsets: undefined,
         objectsInView: undefined,
+        levelUps: undefined,
+        music: undefined,
     };
 
     consoleCommands.run = Console.run;
@@ -87,6 +92,14 @@ function setup() {
     // - which is what lets the harness drive the density slider without
     // reloading the page to rewrite localStorage.
     consoleCommands.settings = () => GameSettings.get();
+    // The level-up's two outputs (plan-vertical-slice.md PF6): bursts drawn on
+    // any token, and the own one-shot as asked of the mixer (never while muted).
+    consoleCommands.levelUps = () => ({
+        bursts: levelUpBurstsStarted(),
+        sounds: uiSoundRequests().levelUp ?? 0,
+    });
+    // The region music (plan-audio.md C4 slice, PF6 F3): resolved id + volumes.
+    consoleCommands.music = () => musicState();
     PlayerCreatedEvent.subscribe((player: Player) => {
         consoleCommands.character = player.character;
         return true;

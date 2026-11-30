@@ -270,3 +270,21 @@ P1-P5 in §4 are confirmed as written, except where a ruling below narrows them.
   master today); the panels need no change. ⚑ For C3: the spellbook and
   journal rows are done; another panel joins with one `PANEL_SOUNDS` line and
   `notifyClosed` on its close paths. Schema: none (client only).
+- **Two slices taken early inside the vertical slice's PF6, 2026-11-30**
+  (`plan-vertical-slice.md` §11 PF6 holds the full ledger).
+  · **C4 forest slice widened:** `"music": "forest"` on Fields,
+  FieldsForestBlend and Swamp, and two new profiles that paint like their
+  source plus `music` (`Fortress Interior` for the barn, wolf den and spider
+  den, `Cave Interior` for the kobold cave), because the sub-zones borrowed
+  overworld profiles and a key there would have reached Grimwatch and the
+  city. The tunnel, the Farmlands saltgrass beach, Southgate and Northgate
+  stay on the title.
+  · **C3 slice, the own level-up:** a `levelUp` row in `UiSounds.ts` pointing
+  at `sfx_interface_spellbook_open.wav` as a PLACEHOLDER (PO pick; the
+  composer's file replaces one line, R9), flat (R8). ⚑ `playUi` now asks the
+  mixer for nothing while muted (R1), panel sounds included. ⚑ For C3: the
+  progression row for the own level-up exists; the positioned level-up of
+  OTHER players (R8) does not (their rise is already detected client-side,
+  `Character.setLevel`, wire none), nor the campfire bind. ⚑ For C1: absorb
+  `levelUp` into the one sound table with the panel ids.
+  Schema: DB none · wire none · conf none · client data + 4 sub-zone files.

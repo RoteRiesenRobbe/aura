@@ -711,7 +711,7 @@
   "regions": [
     {
       "id": "den-of-evil",
-      "profile": "City",
+      "profile": "Cave Interior",
       "points": [
         {
           "x": -70.13,
@@ -733,7 +733,7 @@
     },
     {
       "id": "bear-cave",
-      "profile": "City",
+      "profile": "Cave Interior",
       "points": [
         {
           "x": 16,

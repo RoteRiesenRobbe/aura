@@ -19,11 +19,16 @@
 import {sound} from '@pixi/sound';
 import * as PIXI from 'pixi.js';
 import {registerPreload} from '../../core/logic/Preloading';
+import {GameSettings} from '../../game-settings/logic/GameSettings';
 import * as PanelExclusivity from '../../user-interface/logic/PanelExclusivity';
 
 const FILES = {
     uiPanelOpen: require('../assets/sfx_interface_spellbook_open.wav'),
     uiPanelClose: require('../assets/sfx_interface_spellbook_close.wav'),
+    // The own player's level-up, flat (R8). ⚑ PLACEHOLDER (PO 2026-11-30,
+    // plan-vertical-slice.md PF6): the spellbook-open file under its own id,
+    // so the composer's level-up file replaces this one line (R9).
+    levelUp: require('../assets/sfx_interface_spellbook_open.wav'),
 };
 
 type UiSoundId = keyof typeof FILES;
@@ -40,11 +45,27 @@ for (const [id, src] of Object.entries(FILES)) {
     registerPreload(PIXI.Assets.load(id));
 }
 
-/** Play a UI sound. Before its file has loaded this is silent, never a throw. */
+/** How many times each id was asked of the mixer, for the dev console. */
+const requests: Partial<Record<UiSoundId, number>> = {};
+
+/**
+ * Play a UI sound. Before its file has loaded this is silent, never a throw.
+ * ⚑ While muted nothing is asked of the mixer at all (plan-audio.md R1, the
+ * same rule as Music.ts): the mixer would silence it, but a muted client has
+ * no business starting sounds.
+ */
 export function playUi(id: UiSoundId) {
+    if (GameSettings.get().audio.masterMuted) {
+        return;
+    }
     if (sound.exists(id)) {
+        requests[id] = (requests[id] ?? 0) + 1;
         sound.play(id);
     }
+}
+
+export function uiSoundRequests(): Partial<Record<UiSoundId, number>> {
+    return {...requests};
 }
 
 PanelExclusivity.onChange((change) => {

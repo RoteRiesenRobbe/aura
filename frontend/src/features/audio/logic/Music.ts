@@ -36,6 +36,14 @@ const TRACKS: Record<string, Sound> = {
 
 const mix = new MusicMix(new Set(Object.keys(TRACKS)), Regions.DEFAULT_PROFILE.music, CROSSFADE_MS);
 let volumes = new Map<string, number>();
+// The id the local player's position resolved to on the last frame, for the
+// dev console (a harness cannot listen; plan-vertical-slice.md PF6).
+let lastResolved: string | null = null;
+
+/** What the music decided: the resolved id and each track's mix volume. */
+export function musicState(): { resolved: string | null, volumes: Record<string, number> } {
+    return {resolved: lastResolved, volumes: Object.fromEntries(volumes)};
+}
 
 function applyVolumes() {
     const slider = GameSettings.get().audio.musicVolume;
@@ -87,7 +95,8 @@ export function setup(game: IGame) {
     PrerenderEvent.subscribe((deltaMS: number) => {
         const character = game.state === GameState.PLAYING ? game.player?.character : undefined;
         if (character) {
-            begin(mix.want(Regions.resolve('music', {x: character.getX(), y: character.getY()})));
+            lastResolved = Regions.resolve('music', {x: character.getX(), y: character.getY()});
+            begin(mix.want(lastResolved));
         }
         tick(deltaMS);
     });

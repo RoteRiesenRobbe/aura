@@ -20,6 +20,10 @@ import {
 } from './Regions';
 import terrainProfilesJson from '../../../client-data/terrain-profiles.json';
 import atmosphereProfilesJson from '../../../../../api/atmospheres/profiles.json';
+import barnZone from '../../../../../api/zones/barn.json';
+import wolfDenZone from '../../../../../api/zones/wolfDen.json';
+import spiderDenZone from '../../../../../api/zones/spiderDen.json';
+import koboldCaveZone from '../../../../../api/zones/koboldCave.json';
 
 // The resolution rule (D0) and the fallback chain (D11), pinned against a
 // hand-written table so the palette (C3, a taste decision) can change freely
@@ -801,5 +805,42 @@ describe('music', () => {
         const shipped = buildProfiles(terrainProfilesJson as { [k: string]: unknown });
         expect(shipped.Forest.music).toBe('forest');
         expect(DEFAULT_PROFILE.music).toBe('title');
+    });
+
+    // plan-vertical-slice.md PF6 (F3): the Farmlands, Brackenfold and the
+    // Sorrowfen play the forest track until the composer delivers their own.
+    it('gives the Farmlands, Brackenfold and Swamp profiles the forest track', () => {
+        const shipped = buildProfiles(terrainProfilesJson as { [k: string]: unknown });
+        expect(shipped.Fields.music).toBe('forest');
+        expect(shipped.FieldsForestBlend.music).toBe('forest');
+        expect(shipped.Swamp.music).toBe('forest');
+    });
+
+    // PF6 (F3), PO 2026-11-30: a sub-zone borrowing an overworld profile
+    // (City, Derelict Fortress) cannot take music without the city or
+    // Grimwatch taking it too, so the sub-zones wear their own copies.
+    // ⚑ A copy paints exactly like its source: only `music` may differ.
+    it.each([
+        ['Fortress Interior', 'Derelict Fortress'],
+        ['Cave Interior', 'City'],
+    ])('%s paints like %s and plays the forest track', (copy, source) => {
+        const raw = terrainProfilesJson as unknown as { [k: string]: { [p: string]: unknown } };
+        const {music, ...paint} = raw[copy];
+        const {music: sourceMusic, ...sourcePaint} = raw[source];
+        expect(paint).toEqual(sourcePaint);
+        expect(music).toBe('forest');
+        expect(sourceMusic).toBeUndefined();
+    });
+
+    it.each([
+        ['barn', barnZone],
+        ['wolfDen', wolfDenZone],
+        ['spiderDen', spiderDenZone],
+        ['koboldCave', koboldCaveZone],
+    ])('the %s sub-zone plays the forest track', (_name, zone) => {
+        const shipped = buildProfiles(terrainProfilesJson as { [k: string]: unknown });
+        const regions = (zone as { regions: Region[] }).regions;
+        expect(regions.length).toBeGreaterThan(0);
+        regions.forEach(region => expect(shipped[region.profile]?.music).toBe('forest'));
     });
 });

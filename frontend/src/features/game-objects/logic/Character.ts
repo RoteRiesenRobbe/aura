@@ -8,6 +8,8 @@ import {GraphicsConfig} from '../../../client-data/Graphics';
 import {meter2px} from "../../../client-data/BasicConfig";
 import * as SkillFx from '../../skill-fx/logic/SkillFx';
 import {AscensionChannelFx} from './AscensionChannelFx';
+import {LevelUpBurstFx} from './LevelUpBurstFx';
+import {levelRose} from './LevelUpBurstMath';
 import {StatusEffect} from './StatusEffect';
 import {IGame} from '../../core/logic/IGame';
 import {
@@ -81,6 +83,11 @@ export class Character extends GameObject
     // Built on demand and dropped again, unlike the two above: it exists for
     // ten seconds once in a character's life.
     private ascensionFx: AscensionChannelFx = null;
+    // The level-up burst (plan-vertical-slice.md PF6), built on the first rise.
+    private levelUpFx: LevelUpBurstFx = null;
+    // The last level the WIRE gave, null until the first one: that one only
+    // seeds, so a player walking into view does not burst (levelRose).
+    private wireLevel: number | null = null;
     // Beat inference for the N5 ring pulse — see setAuraTick.
     private readonly auraBeat = new BeatDetector();
     // Name + level + HP/shield bar live on this world-space plate in the
@@ -109,7 +116,9 @@ export class Character extends GameObject
 
         this.initHealthBar();
         this.createName();
-        this.setLevel(1);
+        // ⚑ drawLevel, not setLevel: this placeholder must not seed wireLevel,
+        // or the first real snapshot (level 12) would read as a level-up.
+        this.drawLevel(1);
     }
 
     // Per-frame: glue the plate to the (interpolated) character position.
@@ -205,11 +214,29 @@ export class Character extends GameObject
         this.nameElement = text;
     }
 
-    setLevel(level: number) {
+    /**
+     * The wire's level, every snapshot, from EntityManager (others) and
+     * Player (own). Answers whether this value raised the level, and if so
+     * plays the burst (plan-vertical-slice.md PF6): calling it twice with the
+     * same value cannot burst twice.
+     */
+    setLevel(level: number): boolean {
         if (!isDefined(level) || level < 1) {
             level = 1;
         }
+        const rose = levelRose(this.wireLevel, level);
+        this.wireLevel = level;
+        if (rose) {
+            if (this.levelUpFx === null) {
+                this.levelUpFx = new LevelUpBurstFx(this.aboveArt);
+            }
+            this.levelUpFx.play(this.size);
+        }
+        this.drawLevel(level);
+        return rose;
+    }
 
+    private drawLevel(level: number) {
         if (!isDefined(this.levelElement)) {
             const text = new Text({
                 text: String(level),

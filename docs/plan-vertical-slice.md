@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R28 RULED (R27 supersedes half of R21) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. Next: PV1 of `plan-playtest-versions.md` (PO 2026-11-27, ahead of PF6), then PF6 (Sound and level-up); CW (the coworker's `world.json` pass, §5.5, R28) runs beside.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R28 RULED (R27 supersedes half of R21) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `[uncommitted]`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. Next: VS3 after CW (the coworker's `world.json` pass, §5.5, R28).** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -387,7 +387,7 @@ edits in one commit; the file goes to CW once PF3 is pushed (R28). Commit the ge
 | **PF3 HUD** | F4, F9, F11, F12, F15 | Layout, one browser look | M | full | none |
 | **PF4 Words** | F2, F13, F14, F17, F19, F20, F21, F28, F32, F33, F34, F38, F39, F41, F56 | All text, English + German in one pass | M | full (client strings) | DB none · wire none · conf none · lang |
 | **PF5 Looks** | F5, F6, F7, F8, F16, F18, F30, F31 | One pick sheet for the POs, one atlas repack | M | full | DB none · wire none · conf none · icon keys |
-| **PF6 Sound and level-up** | F3, F54 | The audio table | S-M | full | none, client data |
+| **PF6 Sound and level-up** ✅ 2026-11-30 | F3, F54 | The audio table | S-M | full | none, client data |
 | **CW Coworker: levels, density, placement** | F23 (placement), F24, F35, F45, F46, F47, F48, F49, F50, F51 | §5.5; manual, in their own sessions | L | full (map) | content + zone |
 | **VS3 Tuning** | F36, F37, F44, the stone to 16 (R20) | Needs CW's final levels | M | full (conf) | conf `killXP.base` · content quest levels |
 | **PF7 Teachers on the map** | F53 | Optional; needs a small design first | M | full | DB none (`quests.talkedTo` exists) · wire + |
@@ -616,7 +616,7 @@ Baseline `bc58a9cb` (its moves kept the road counts as they were). `23060f46` mo
 - ~~**Q16 - When is the census script saved as a tool?**~~ RULED 2026-11-22: in VS0 (D2).
 - **Q17 - (deferred 2026-11-22 to after VS-P) Approval of this plan:** both POs refine it
   with the playthrough's notes, then approve. Nothing further is built until then.
-  ⚑ R19 ruled the fix order; PF1 got its own go 2026-11-22 (the PO's prompt); PF2 was built 2026-11-23, PF3 2026-11-24, PF4 2026-11-25 (its go the same day), PF5 2026-11-26 (its go the same day). PF6 needs one.
+  ⚑ R19 ruled the fix order; PF1 got its own go 2026-11-22 (the PO's prompt); PF2 was built 2026-11-23, PF3 2026-11-24, PF4 2026-11-25 (its go the same day), PF5 2026-11-26 (its go the same day), PF6 2026-11-30 (its go the execution prompt).
 - ~~**Q18 - End level and the Bluff**~~ RULED 2026-11-22: R20, stone 16, Bluff open.
 - ~~**Q19 - Wolves on the Road against DQ R8/D8**~~ RULED 2026-11-22: R21, keep both.
 - ~~**Q20 - Immune targets**~~ RULED 2026-11-22: R23, never targeted.
@@ -995,3 +995,63 @@ from the PONETI pack; the sheets and atlases stay out of the repo.
   `ct2-camp-tab` 19/19 · `pack-icons` pass.
 
 **Look result, 2026-11-26:** PO "works" after the pick sheet and a walk in game.
+
+### PF6 - Sound and level-up ✅ DONE 2026-11-30 `[uncommitted]`, PO look passed 2026-11-30
+
+Built and walked 2026-11-30 (PO: "works"). The PO's go was the execution prompt; three
+rulings by choice prompt the same day. Not deployed (a full deploy, not `--content-only`).
+
+- **F3, census first** (every place the walk touches, sampled on a 0.5 u grid against the
+  client's last-region-wins rule): `"music": "forest"` on Fields, FieldsForestBlend and Swamp
+  makes the Farmlands, Brackenfold and the Sorrowfen play the forest track, and brings two
+  places along: the Sorrowfen beach (its Coast region lies inside the Swamp polygon) and the
+  underworld (a Swamp sub-zone). ⚑ **The sub-zones borrow overworld profiles** (barn, wolf
+  den, spider den = Derelict Fortress, shared with Grimwatch; kobold cave = City; tunnel =
+  Mountains, shared with Greyspine), so a key on those profiles reaches places it should not.
+  **PO ruling 2026-11-30: own profiles for the sub-zones.** Two copies that paint exactly
+  like their source plus `music`: `Fortress Interior` (barn, wolf den, spider den) and
+  `Cave Interior` (kobold cave); the four zone files' `regions` renamed, the Tiled palette
+  regenerated. The barn's door sits in the Farmlands' Fields (Reinhard's farm), though the
+  file groups it under fallow-reach. **Left on the title:** the tunnel (both its ends, the
+  city and Grimwatch, play the title; decided in the session, open to a PO call), the
+  Farmlands saltgrass beach (outside Fields; Coast is shared with the Bluff and
+  Netmenders), Southgate and Northgate (Suburbs). City → kobold cave now crossfades to forest
+  (the cave also opens into the Deep Woods).
+- **F54:** the rise comes from the per-snapshot `level` every character already carries
+  (wire NONE). `levelRose(prev, next)` (`LevelUpBurstMath.ts`): the first wire value per
+  game object only SEEDS, so a player walking into view or joining never bursts;
+  `Character.setLevel` is the wire door and answers whether it rose (the constructor draws
+  its placeholder through `drawLevel`, which seeds nothing). `Player.ts` takes that answer
+  instead of its own compare. **PO ruling: the burst on everyone's token.**
+  `LevelUpBurstFx` (flash, gold ring, ten motes outward, 0.9 s [PLACEHOLDER]) on the token's
+  `aboveArt`, AscensionChannelFx's idiom, NOT the skill-FX layer: that one draws below the
+  darkness and obeys the density slider and the budget, so a cave level-up could draw
+  nothing. **The one-shot, PO ruling:** a `levelUp` row in the UiSounds table pointing at
+  the existing `sfx_interface_spellbook_open.wav` (no new file; the composer's file
+  replaces one line, audio R9), own player only and flat (R8). ⚑ `playUi` now asks the
+  mixer for NOTHING while muted (it used to play into a muted mixer); the panel sounds ride
+  the same gate. Others' positioned level-up sound stays audio C3's.
+- **Dev console:** `music()` (resolved id + each track's mix volume) and `levelUps()`
+  (bursts started, `levelUp` requests), so a harness reads what the client decided.
+- **Schema:** DB none · wire none · conf none · client data: 3 `music` keys + 2 profiles ·
+  content: 4 sub-zone files (regions renamed) · Tiled palette regenerated (3 files) · no new
+  asset.
+
+**Verified**
+- vitest 2062/0 (the music pins, the sub-zone files and the copy-paints-like-source pin red
+  first; `UiSounds.test.ts` red first; `LevelUpBurstMath.test.ts` was written with its
+  module, never red) · typecheck clean · prod build · Go full suite 40 ok / 0 FAIL ·
+  `-validate` 0 findings.
+- New `pf6-sound-levelup.mjs` 15/0/0 (first run 9/2: the crossfade sampled mid-fade on the
+  slow headless frame clock, the harness now polls): muted default; a muted level-up bursts
+  and requests no sound, an unmuted one requests `levelUp`; two clients, B sees A at level 4
+  with no burst, then A levels and B bursts +1 with 0 requests; the resolved track and its
+  volume at Fields, Brackenfold, the Deep Woods, the city (title), the Swamp, the wolf den,
+  barn, spider den and kobold cave. The 58e8133e smoke was never committed; this one replaces it.
+- `woods-w123` 14/15 (the Wanderer, who moves; the recorded tally) on the second fresh-server
+  run; the first run read 8/15 (doors and one talk) and cleared with no change. ·
+  `c4-region-texture` 4 PASS + 3 INCONCLUSIVE, the same at HEAD (stash + rebuild), so not
+  PF6's.
+
+**Look result, 2026-11-30:** PO "works" after the walk Farmlands → City → Swamp unmuted and
+one level-up.

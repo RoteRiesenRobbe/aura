@@ -18,6 +18,7 @@ import {setLocalPlayerMaxHealth} from '../../../client-data/Skills';
 import {shieldBarSegments} from '../../game-objects/logic/ShieldBarMath';
 import * as Flight from '../../flight/logic/Flight';
 import * as SkillFx from '../../skill-fx/logic/SkillFx';
+import {playUi} from '../../audio/logic/UiSounds';
 import './PlayerJuice';
 
 export class Player {
@@ -150,18 +151,20 @@ export class Player {
                 entity.lightFlicker ?? false);
         }
         if (isDefined(entity.level)) {
-            // Level-up notification: the server sends no event — detect the
-            // level increase from the per-tick value, like the spellbook diff.
+            // Level-up notification: the server sends no event, so the
+            // Character detects the rise from the per-tick value (and plays
+            // the token burst for everyone, plan-vertical-slice.md PF6). The
+            // first snapshot after join/respawn only seeds it: no banner.
             // Fires here (before HUD.updateSpellbook in Backend), so on a
             // milestone level the "Level N!" banner queues ahead of the
-            // "New skill" unlock banner from the same tick. The first snapshot
-            // after join/respawn only seeds lastLevel — no banner.
-            if (this.lastLevel !== null && entity.level > this.lastLevel) {
+            // "New skill" unlock banner from the same tick.
+            if (this.character.setLevel(entity.level)) {
                 AlertBanner.show(t('player.level-banner', {level: entity.level}), 'levelup');
                 this.character.showFloatingText(t('player.level-up'), LEVEL_UP_COLOR, LEVEL_UP_SIZE_FACTOR);
+                // Own player only, flat (plan-audio.md R8); nothing while muted.
+                playUi('levelUp');
             }
             this.lastLevel = entity.level;
-            this.character.setLevel(entity.level);
             // Mob nameplates tint by their distance from THIS level, so every
             // visible mob re-reads it on the next frame (feedback pass C
             // item 2) — levelling up recolours the world around you.
