@@ -351,7 +351,7 @@ All four RULED 2026-11-04 by the PO.
 
 ## 11. Chunk ledgers
 
-### CE1 + CE2 + CE3 - built together 2026-12-03 `[uncommitted]`, PO-tested locally 2026-12-03
+### CE1 + CE2 + CE3 - built together 2026-12-03 `96571f45`, PO-tested locally 2026-12-03
 
 One session, all three chunks (R15), one commit.
 
