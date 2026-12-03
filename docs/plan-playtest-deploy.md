@@ -314,6 +314,17 @@ code (factors 1, crowd 0/0), so A is never written out as values. `devops/conf.j
 - **Agent access narrowed 2026-07-22** — blanket `Bash(ssh *)` replaced by
   three runbook-shaped allow rules + 8 ssh deny rules; deploys unaffected, ad-hoc
   remote commands now prompt. Rules are per-machine (file is gitignored).
+- **DEPLOYED 2026-11-30, `1a7715d2` (baseline `da673e13`, 2026-11-29), VERTICAL SLICE PF6:**
+  full deploy (frontend code + content): region music (forest on the Farmlands, Brackenfold,
+  the Sorrowfen, the sub-zones, the tunnel and the saltgrass beach), the level-up burst on
+  every player's token and the placeholder `levelUp` one-shot (`plan-vertical-slice.md` §11
+  PF6), plus loadbot `-watch` (tool only). Version B conf unchanged. Live 21:54 UTC. No wire
+  change, no migrations, no pre-deploy dump; no player activity in the 2 h before, so no
+  announce. Verified: shutdown flushed 0 live characters, TLS boot, content source `./api`,
+  token count 1, the B knobs unchanged (`damageFactor 1`, `healthFactor 1.3`,
+  `crowdPerAttacker 0.05`), game loop started, `/skills` 200, served bundle
+  `main.9c07b724…js` = the deploy build, 0 ERROR, the same 4 "unreachable quest content"
+  WARNs. PO smoke join on live passed 2026-12-03.
 - **DEPLOYED 2026-11-29, `da673e13` (baseline `62bdf23f`, the same day), VERSION B health
   1.3:** full deploy whose only change is `game.mob.healthFactor` 1.2 → 1.3 in
   `devops/conf.json` (PO pick after the simharness check, `plan-playtest-versions.md` §11 "B
