@@ -324,7 +324,7 @@ code (factors 1, crowd 0/0), so A is never written out as values. `devops/conf.j
   Verified: shutdown flushed 0 live characters, TLS boot, content source `./api`, token count 1,
   the B knobs unchanged, skills 150, quests 39, ascension rewards 9, 48 campfires, game loop
   started, `/skills` 200, served bundle `main.a76ce7a7…js` = the deploy build, 0 ERROR, the same
-  4 "unreachable quest content" WARNs. PO smoke join on live: owed.
+  4 "unreachable quest content" WARNs. PO smoke join on live passed 2026-12-04.
 - **DEPLOYED 2026-11-30, `1a7715d2` (baseline `da673e13`, 2026-11-29), VERTICAL SLICE PF6:**
   full deploy (frontend code + content): region music (forest on the Farmlands, Brackenfold,
   the Sorrowfen, the sub-zones, the tunnel and the saltgrass beach), the level-up burst on
