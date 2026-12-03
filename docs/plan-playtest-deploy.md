@@ -314,6 +314,17 @@ code (factors 1, crowd 0/0), so A is never written out as values. `devops/conf.j
 - **Agent access narrowed 2026-07-22** — blanket `Bash(ssh *)` replaced by
   three runbook-shaped allow rules + 8 ssh deny rules; deploys unaffected, ad-hoc
   remote commands now prompt. Rules are per-machine (file is gitignored).
+- **DEPLOYED 2026-12-03, `25e668ae` (baseline `1a7715d2`, 2026-11-30), CHARACTER ENTRIES CE1-CE3:**
+  full deploy (backend + frontend + content), the one deploy R15 asked for
+  (`plan-character-entries.md` §11): campfire Fly is locked until a character holds Wisp Powder,
+  taught by Pim's Light Feet chain (level 9, Dionsburg → Fennick → Pim) or granted by an ascension
+  pick at either stone; the spellbook's Character tab, the book at 30rem. ⚑ Changelog (R7): live
+  characters lose free Fly until they earn it, no grandfathering. Live 23:12 UTC. No wire change,
+  no migrations, no pre-deploy dump; only TLS scanner noise in the 2 h before, so no announce.
+  Verified: shutdown flushed 0 live characters, TLS boot, content source `./api`, token count 1,
+  the B knobs unchanged, skills 150, quests 39, ascension rewards 9, 48 campfires, game loop
+  started, `/skills` 200, served bundle `main.a76ce7a7…js` = the deploy build, 0 ERROR, the same
+  4 "unreachable quest content" WARNs. PO smoke join on live: owed.
 - **DEPLOYED 2026-11-30, `1a7715d2` (baseline `da673e13`, 2026-11-29), VERTICAL SLICE PF6:**
   full deploy (frontend code + content): region music (forest on the Farmlands, Brackenfold,
   the Sorrowfen, the sub-zones, the tunnel and the saltgrass beach), the level-up burst on

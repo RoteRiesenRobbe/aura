@@ -3,8 +3,8 @@
 **Status: DESIGNED 2026-11-04, REVISED 2026-12-03 (planning sessions, PO in chat). R1-R12
 RULED 2026-11-04, R13-R15 RULED 2026-12-03 (R13 supersedes R8's level 5, R14 supersedes R8's
 "the PO drafts"), D1-D12 APPROVED 2026-12-03. CE1-CE3 BUILT 2026-12-03, PO-tested locally
-2026-12-03 ("the rest works as expected"); ledger §11.** Left: the one full deploy (R15) with
-the R7 changelog note, and the PO's or Annie's rewrite of the chain text (R14). Layer 2 (D9)
+2026-12-03 ("the rest works as expected"), DEPLOYED LIVE 2026-12-03 as `25e668ae` (R15);
+ledger §11.** Left: the PO's or Annie's rewrite of the chain text (R14). Layer 2 (D9)
 stays designed, not built.
 
 **Owns:** the `character` skill category (permanent, slotless spellbook entries), the
