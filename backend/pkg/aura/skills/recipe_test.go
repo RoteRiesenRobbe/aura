@@ -265,3 +265,29 @@ func TestRecipes_ACampTraitIsNoResultButMayBeAnIngredient(t *testing.T) {
     }`)}}, sr)
 	assert.NoError(t, err)
 }
+
+// Character entries D4 (plan-character-entries.md): an entry is neither a
+// recipe's result nor combination material (L4: Discover runs the cascade).
+func TestRecipes_ACharacterEntryIsNoResultAndNoIngredient(t *testing.T) {
+	fsys := fstest.MapFS{
+		"damage.json": {Data: damageAuraJSON},
+		"heal.json":   {Data: healAuraJSON},
+		"char.json":   {Data: characterJSON(`, "capability": "fly"`)},
+	}
+	sr, err := RegistryFromFS(fsys, nil)
+	require.NoError(t, err)
+
+	_, err = RecipesFromFS(fstest.MapFS{"bad.json": {Data: []byte(`{
+      "id": 1, "result": "CharTest",
+      "ingredients": [{ "skill": "Damage", "level": 1 }]
+    }`)}}, sr)
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "character entry")
+
+	_, err = RecipesFromFS(fstest.MapFS{"bad.json": {Data: []byte(`{
+      "id": 1, "result": "Heal",
+      "ingredients": [{ "skill": "CharTest", "level": 1 }]
+    }`)}}, sr)
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "character entry")
+}

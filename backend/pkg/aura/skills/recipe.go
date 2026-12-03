@@ -111,6 +111,9 @@ func (raw *recipeDefinitionRaw) resolve(sr Registry) (*RecipeDefinition, error) 
 	if result.IsCampTrait() {
 		return nil, fmt.Errorf("result %q is a campfire trait, which only spending, an ascension or a milestone grants (plan-campfire-traits R23)", raw.Result)
 	}
+	if result.IsCharacterEntry() {
+		return nil, fmt.Errorf("result %q is a character entry, which only a quest, an NPC, an ascension or a milestone grants (plan-character-entries D4)", raw.Result)
+	}
 	if len(raw.Ingredients) == 0 {
 		return nil, fmt.Errorf("empty ingredient list")
 	}
@@ -120,6 +123,9 @@ func (raw *recipeDefinitionRaw) resolve(sr Registry) (*RecipeDefinition, error) 
 		def, err := sr.GetByName(ing.Skill)
 		if err != nil {
 			return nil, fmt.Errorf("unknown ingredient skill %q", ing.Skill)
+		}
+		if def.IsCharacterEntry() {
+			return nil, fmt.Errorf("ingredient %q is a character entry, which is no combination material (plan-character-entries D4)", ing.Skill)
 		}
 		if ing.Level < 1 || ing.Level > def.MaxLevel {
 			return nil, fmt.Errorf("ingredient %q level %d out of range [1, %d]", ing.Skill, ing.Level, def.MaxLevel)

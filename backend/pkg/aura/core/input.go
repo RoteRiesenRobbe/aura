@@ -374,6 +374,12 @@ func (i *PlayerInputSystem) tryStartFlight(p model.PlayerEntity, req *model.Star
 	if p.Flying() || p.VitalSigns().Health == 0 {
 		return
 	}
+	// Flight is earned (plan-character-entries R1, D3 gate 2): the Fly row is
+	// only cosmetic, so a crafted request without the capability stops here,
+	// silently, like every other invalid request.
+	if !p.HasCapability(skills.CapabilityFly) {
+		return
+	}
 	client := p.Client().UUID()
 	fromID, ok := i.flightConn.CampfireAt(p.Position())
 	if !ok || !i.flightConn.CampfireDiscovered(client, fromID) {

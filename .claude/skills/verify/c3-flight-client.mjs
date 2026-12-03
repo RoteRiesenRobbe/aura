@@ -36,6 +36,7 @@
 // Usage: node .claude/skills/verify/c3-flight-client.mjs [label] [url]
 // Afterwards: cd backend && go run ./cmd/harnessdb -cleanup
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -58,8 +59,22 @@ const w = (p) => `${Math.round(p.x) * 120} ${Math.round(p.y) * 120}`;
 // from — it must be discovered too (a C2 ruling), which standing in its circle provides (discovery is instant).
 // The destination is ~80 units east: long enough that the flight is still
 // running several samples after takeoff at 4× walk.
-const ORIGIN = { id: 'spawnpoint-2', x: -141.33, y: 2.13 };
-const DEST = { id: 'spawnpoint-12', x: -61.63, y: 0.41 };
+// The two fires, read from world.json by id: hand-copied coordinates drifted
+// with every world edit (7 units by PF4) and left the warps outside the 0.75 u
+// discovery circle, so nothing was ever discovered (CE1 sweep, 2026-12-03).
+const fireAt = (id) => {
+  const world = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../../api/zones/world.json'), 'utf8'));
+  const seen = [];
+  const walk = (o) => {
+    if (Array.isArray(o)) o.forEach(walk);
+    else if (o && typeof o === 'object') { if (o.id === id && typeof o.x === 'number') seen.push(o); Object.values(o).forEach(walk); }
+  };
+  walk(world);
+  if (seen.length !== 1) throw new Error(`world.json: expected one ${id}, found ${seen.length}`);
+  return { id, x: seen[0].x, y: seen[0].y };
+};
+const ORIGIN = fireAt('spawnpoint-2');
+const DEST = fireAt('spawnpoint-12');
 
 const results = [];
 const consoleErrors = [];
@@ -345,6 +360,9 @@ try {
     await cmd(p, 'PING');   // the first command after joining is dropped
     await cmd(p, 'GOD on');    // the eastern fire has company; dying proves nothing
   }
+  // A fresh character no longer joins AT spawnpoint-1 on the rebuilt world, so
+  // the spawn-fire legs warp there by id first.
+  await cmd(a.page, 'WARP spawnpoint-1');
   // ⚑ LEG 0, THE FIRE IS A CONVERSANT. Every fire now answers E with the server's
   // Campfire conversation (nearest conversant wins; Flora stands 2 u from the
   // spawn fire and loses to it), so the old "lonely fire" premise (spawnpoint-1
@@ -352,6 +370,24 @@ try {
   // gone. Scored first, from the spawn: the badge lights, E opens the panel with
   // its three rows, Fly opens the departure board, and E closes it again.
   await a.page.waitForTimeout(3000); // let the join settle at the spawn fire
+
+  // ⚑ LEG 00, FLY IS EARNED (plan-character-entries CE1, R1, D3): a fresh
+  // character sees the Fly row greyed and inert; SKILL WispPowder (the fly
+  // capability's carrier) opens it, and every leg below flies with it.
+  const lockedPanel = await pressForPanel(a.page);
+  const flyLocked = await a.page.evaluate(() => [...document.querySelectorAll('#conversation .conversationRows li')]
+    .some((li) => li.textContent.includes('Fly') && li.classList.contains('locked')));
+  check(!!lockedPanel && flyLocked, '00a a fresh character sees the Fly row locked',
+    lockedPanel ? `rows=${JSON.stringify(lockedPanel.rows)}` : 'no panel');
+  const lockedClick = await clickRow(a.page, 'Fly');
+  const afterLocked = await readFlight(a.page);
+  check(lockedClick.ok && !afterLocked.mapOpen && !afterLocked.board, '00b a click on the locked Fly row opens no departure board',
+    `click=${JSON.stringify(lockedClick)} mapOpen=${afterLocked.mapOpen} board=${afterLocked.board}`);
+  if (await convPanel(a.page)) { await a.page.keyboard.press('Escape'); await a.page.waitForTimeout(600); }
+  if (await convPanel(a.page)) { await pressInteract(a.page); await a.page.waitForTimeout(600); }
+  for (const p of [a.page, b.page]) await cmd(p, 'SKILL WispPowder');
+  await a.page.waitForTimeout(800);
+
   let spawnState = await readFlight(a.page);
   check(spawnState.discovered.includes('spawnpoint-1') && spawnState.fireBadges >= 1,
     '0 the E prompt lights at the spawn fire (server-driven offer)',
@@ -375,13 +411,13 @@ try {
   // The flyer stands in BOTH circles, because the destination must be discovered
   // (D4) and so must the origin; the origin is also BOUND by hand, so the home
   // ring exists for leg 2d.
-  await cmd(a.page, `WARP ${w(DEST)}`);
+  await cmd(a.page, `WARP ${DEST.id}`);
   await a.page.waitForTimeout(6000);
-  await cmd(a.page, `WARP ${w(ORIGIN)}`);
+  await cmd(a.page, `WARP ${ORIGIN.id}`);
   await a.page.waitForTimeout(6000);
   const aBind = await takeFireRow(a.page, 'Bind');
   check(aBind.ok, '1a E + "Bind & Restock" at the origin binds it (the home ring for leg 2d)', aBind.ok ? '' : aBind.why);
-  await cmd(b.page, `WARP ${w(ORIGIN)}`);
+  await cmd(b.page, `WARP ${ORIGIN.id}`);
   await b.page.waitForTimeout(6000);
 
   let s = await readFlight(a.page);
@@ -456,7 +492,7 @@ try {
   s = await readFlight(a.page);
   check(!s.mapOpen && s.origin === '', '2b6 leaving the fire\'s range closes the board and drops the origin ring',
     `open=${s.mapOpen} origin=${s.origin}`);
-  await cmd(a.page, `WARP ${w(ORIGIN)}`);
+  await cmd(a.page, `WARP ${ORIGIN.id}`);
   await a.page.waitForTimeout(6000);
   const flyBack = await takeFireRow(a.page, 'Fly');
   await a.page.waitForTimeout(600);

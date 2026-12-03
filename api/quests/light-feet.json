@@ -1,0 +1,13 @@
+{
+  "_comment": "Light Feet chain, quest 1 of 3 (plan-character-entries D12): Pim in Dionsburg sends the player to Fennick in the Sorrowfen. Offered from level 9 on Pim's row; turned in at Fennick, whose turn-in hands over wisp-dust. Text and numbers placeholder.",
+  "id": "light-feet",
+  "level": 9,
+  "stages": [
+    {
+      "id": "travel"
+    },
+    {
+      "id": "done"
+    }
+  ]
+}

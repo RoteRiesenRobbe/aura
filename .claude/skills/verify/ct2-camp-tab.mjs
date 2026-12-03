@@ -17,10 +17,11 @@
 //   8  the camp Reset (two presses) clears every trait; the title's skill
 //      Reset and badge step aside while the tab is up
 //   9  back to an ability tab: the list returns, the pane goes
-//  10  German, phone layout (?mobile, 844x390): four tabs fit the panel,
+//  10  German, phone layout (?mobile, 844x390): five tabs fit the panel,
 //      the pane's rows sit on screen
-//  11  German, desktop: four tabs fit the book's fixed width (the row may wrap)
-//  12  English, desktop: four tabs on one row
+//  11  German, desktop: all five tabs (SKILL all teaches a character entry)
+//      on ONE row of the book's fixed width (PO 2026-12-03)
+//  12  English, desktop: five tabs on one row
 //
 // Usage: node .claude/skills/verify/ct2-camp-tab.mjs [label] [url]
 // Afterwards (stop aurad first): cd backend && go run ./cmd/harnessdb -cleanup
@@ -269,12 +270,12 @@ try {
     };
   });
   await phone.screenshot({ path: `/tmp/ct2-camp-tab-${label}-phone-de.png` });
-  check(fit.labels.length === 4 && fit.overflow <= 0 && fit.outside === 0 && fit.labels.includes('Lagerfeuer'),
+  check(fit.labels.length === 5 && fit.overflow <= 0 && fit.outside === 0 && fit.labels.includes('Lagerfeuer'),
     'German phone: the tabs fit the panel', JSON.stringify(fit));
   check(fit.firstRowOnScreen && /^Lagerfeuerpunkte: \d+$/.test(fit.strip ?? ''), 'German phone: the pane reads', `strip="${fit.strip}"`);
 
   // --- 11/12. desktop, every tab up: the book's fixed width ----------------------------------------
-  // English must keep ONE row; German may wrap the row (two), never a label.
+  // ONE row in both languages (PO 2026-11-25, re-asked 2026-12-03 for the fifth tab), no label broken.
   const desktopFit = async (locale, tag) => {
     const wide = await newPage({ locale: locale === 'de' ? 'de-DE' : 'en-US' },
       locale === 'de' ? () => window.localStorage.setItem('aura.locale', 'de') : undefined);
@@ -308,11 +309,11 @@ try {
     return fit;
   };
   const de = await desktopFit('de', 'ct2dw');
-  check(de.count === 4 && de.overflow <= 0 && de.outside === 0 && de.brokenLabels.length === 0,
-    'German desktop: four tabs fit the book, no label broken', JSON.stringify(de));
+  check(de.count === 5 && de.rows === 1 && de.overflow <= 0 && de.outside === 0 && de.brokenLabels.length === 0,
+    'German desktop: five tabs on ONE row, no label broken', JSON.stringify(de));
   const en = await desktopFit('en', 'ct2ew');
-  check(en.count === 4 && en.rows === 1 && en.brokenLabels.length === 0,
-    'English desktop: four tabs on ONE row', JSON.stringify(en));
+  check(en.count === 5 && en.rows === 1 && en.overflow <= 0 && en.outside === 0 && en.brokenLabels.length === 0,
+    'English desktop: five tabs on ONE row', JSON.stringify(en));
 } catch (e) {
   check(false, 'the run completed', e.message);
 } finally {

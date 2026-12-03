@@ -3,6 +3,7 @@
   "categories": [
     "active_aura",
     "camp",
+    "character",
     "cooldown",
     "passive"
   ],
@@ -24,6 +25,7 @@
     "targetFactions",
     "visual",
     "campTrait",
+    "capability",
     "effects"
   ],
   "effectKeys": {

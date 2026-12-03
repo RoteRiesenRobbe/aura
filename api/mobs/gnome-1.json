@@ -31,7 +31,9 @@
         "options": [
           { "id": "about-tobiass-shipment", "next": "shipment_running" },
           { "id": "the-lamplighter-sent-me", "next": "oil_give" },
-          { "id": "anything-i-can-do", "next": "oil_offer" }
+          { "id": "anything-i-can-do", "next": "oil_offer" },
+          { "id": "what-are-you-building", "next": "feet_offer", "lockedWhenGated": true },
+          { "id": "fennick-sent-this-jar", "next": "powder_running" }
         ]
       },
       {
@@ -91,6 +93,40 @@
             "stock": "quest-accept",
             "grants": [
               { "stock": "accept-come-back", "kind": "offer_quest", "quest": "oil-for-the-lamps", "toStage": "bring" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "feet_offer",
+        "conditions": [
+          { "kind": "minLevel", "value": 9 }
+        ],
+        "lines": [
+          {"id": "a-way-to-travel-every"},
+          {"id": "fennick-knows-the-wisps-he"}
+        ],
+        "options": [
+          {
+            "stock": "quest-accept",
+            "grants": [
+              { "stock": "accept-good-luck", "kind": "offer_quest", "quest": "light-feet" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "powder_running",
+        "lines": [
+          {"id": "wisp-dust-let-me-see"}
+        ],
+        "options": [
+          {
+            "id": "here-is-the-jar",
+            "grants": [
+              { "id": "a-drop-of-lamp-oil", "kind": "advance_quest", "quest": "powder-for-pim", "fromStage": "travel", "toStage": "done" },
+              { "kind": "teach_skill", "skill": "WispPowder" },
+              { "kind": "grant_xp", "xp": 1114 }
             ]
           }
         ]

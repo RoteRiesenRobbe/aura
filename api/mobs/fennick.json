@@ -32,6 +32,10 @@
           { "id": "hedda-sent-me-with-mushrooms", "next": "mushrooms_running" },
           { "id": "what-are-you-brewing", "next": "queen" },
           { "id": "about-the-spider-queen", "next": "queen_running" },
+          { "id": "pim-sent-me-about", "next": "feet_running" },
+          { "id": "what-do-you-need", "next": "wisp_offer" },
+          { "id": "about-the-wisp-dust", "next": "wisp_running" },
+          { "id": "the-jar-for-pim", "next": "jar_offer" },
           { "stock": "ask-teach", "next": "teachings" }
         ]
       },
@@ -113,6 +117,80 @@
         ],
         "lines": [
           {"id": "her-den-is"}
+        ]
+      },
+      {
+        "id": "feet_running",
+        "lines": [
+          {"id": "pim-still-dreaming-of-flying"}
+        ],
+        "options": [
+          {
+            "id": "he-wants-the-glow",
+            "grants": [
+              { "id": "then-he-shall-have-it", "kind": "advance_quest", "quest": "light-feet", "fromStage": "travel", "toStage": "done" },
+              { "kind": "grant_xp", "xp": 645 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wisp_offer",
+        "conditions": [
+          { "kind": "quest_at_stage", "quest": "light-feet", "stage": "completed" }
+        ],
+        "lines": [
+          {"id": "bring-me-the-dust"}
+        ],
+        "options": [
+          {
+            "stock": "quest-accept",
+            "grants": [
+              { "stock": "accept-careful", "kind": "offer_quest", "quest": "wisp-dust" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wisp_running",
+        "lines": [
+          {"id": "the-dust-of-six-wisps"}
+        ],
+        "options": [
+          {
+            "id": "here-is-the-dust",
+            "grants": [
+              { "id": "still-glowing-i-will-grind", "kind": "advance_quest", "quest": "wisp-dust", "fromStage": "bring", "toStage": "done" },
+              { "kind": "grant_xp", "xp": 1114 }
+            ]
+          },
+          { "stock": "quest-progress", "next": "wisp_on_it" }
+        ]
+      },
+      {
+        "id": "wisp_on_it",
+        "conditions": [
+          { "kind": "quest_at_stage", "quest": "wisp-dust", "stage": "hunt" }
+        ],
+        "lines": [
+          {"id": "six-wisps-over-the-deep"}
+        ]
+      },
+      {
+        "id": "jar_offer",
+        "conditions": [
+          { "kind": "quest_at_stage", "quest": "wisp-dust", "stage": "completed" }
+        ],
+        "lines": [
+          {"id": "here-is-the-jar-take"}
+        ],
+        "options": [
+          {
+            "stock": "quest-accept",
+            "grants": [
+              { "stock": "accept-off-you-go", "kind": "offer_quest", "quest": "powder-for-pim" }
+            ]
+          }
         ]
       }
     ]

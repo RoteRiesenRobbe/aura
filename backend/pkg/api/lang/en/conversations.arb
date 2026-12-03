@@ -380,9 +380,21 @@
   "@conv.Fennick.about-the-spider-queen": {
     "description": "A row the player picks when talking to Fennick (node \"root\"), written as the player's own words."
   },
+  "conv.Fennick.about-the-wisp-dust": "About the wisp dust.",
+  "@conv.Fennick.about-the-wisp-dust": {
+    "description": "A row the player picks when talking to Fennick (node \"root\"), written as the player's own words."
+  },
+  "conv.Fennick.bring-me-the-dust": "Bring me the dust of six wisps. They drift over the deep water in the heart of the swamp, and their glow fades fast once they fall.",
+  "@conv.Fennick.bring-me-the-dust": {
+    "description": "Fennick speaks this in the conversation, node \"wisp_offer\", line 1."
+  },
   "conv.Fennick.good-ones-and-fresh-thank": "Good ones, and fresh. Thank you.",
   "@conv.Fennick.good-ones-and-fresh-thank": {
     "description": "Fennick answers this when the player picks \"Here are six blue mushrooms.\" (node \"mushrooms_running\")."
+  },
+  "conv.Fennick.he-wants-the-glow": "He wants the glow of the wisps.",
+  "@conv.Fennick.he-wants-the-glow": {
+    "description": "A row the player picks when talking to Fennick (node \"feet_running\"), written as the player's own words."
   },
   "conv.Fennick.hedda-sent-me-with-mushrooms": "Hedda sent me with mushrooms.",
   "@conv.Fennick.hedda-sent-me-with-mushrooms": {
@@ -404,17 +416,49 @@
   "@conv.Fennick.here-is-her-venom": {
     "description": "A row the player picks when talking to Fennick (node \"queen_running\"), written as the player's own words."
   },
+  "conv.Fennick.here-is-the-dust": "Here is the dust.",
+  "@conv.Fennick.here-is-the-dust": {
+    "description": "A row the player picks when talking to Fennick (node \"wisp_running\"), written as the player's own words."
+  },
+  "conv.Fennick.here-is-the-jar-take": "Here is the jar. Take it to Pim, he will know how to finish it.",
+  "@conv.Fennick.here-is-the-jar-take": {
+    "description": "Fennick speaks this in the conversation, node \"jar_offer\", line 1."
+  },
   "conv.Fennick.now-i-can-brew": "Now I can brew the cure. Drink this, it will keep the rot out of you.",
   "@conv.Fennick.now-i-can-brew": {
     "description": "Fennick answers this when the player picks \"Here is her venom.\" (node \"queen_running\")."
+  },
+  "conv.Fennick.pim-sent-me-about": "Pim sent me about the wisps.",
+  "@conv.Fennick.pim-sent-me-about": {
+    "description": "A row the player picks when talking to Fennick (node \"root\"), written as the player's own words."
+  },
+  "conv.Fennick.pim-still-dreaming-of-flying": "Pim? Still dreaming of flying, is he?",
+  "@conv.Fennick.pim-still-dreaming-of-flying": {
+    "description": "Fennick speaks this in the conversation, node \"feet_running\", line 1."
   },
   "conv.Fennick.six-blue-ones-from-beside": "Six blue ones, from beside the planks in the dark heart of the swamp. I will wait.",
   "@conv.Fennick.six-blue-ones-from-beside": {
     "description": "Fennick speaks this in the conversation, node \"mushrooms_on_it\", line 1."
   },
+  "conv.Fennick.six-wisps-over-the-deep": "Six wisps, over the deep water in the heart of the swamp. Be quick once they fall.",
+  "@conv.Fennick.six-wisps-over-the-deep": {
+    "description": "Fennick speaks this in the conversation, node \"wisp_on_it\", line 1."
+  },
   "conv.Fennick.someone-who-came-through": "Someone who came through the bog alive! Sit by the fire.",
   "@conv.Fennick.someone-who-came-through": {
     "description": "Fennick speaks this in the conversation, node \"root\", line 1."
+  },
+  "conv.Fennick.still-glowing-i-will-grind": "Still glowing. I will grind it and seal it in a jar for him.",
+  "@conv.Fennick.still-glowing-i-will-grind": {
+    "description": "Fennick answers this when the player picks \"Here is the dust.\" (node \"wisp_running\")."
+  },
+  "conv.Fennick.the-dust-of-six-wisps": "The dust of six wisps. Have you got it?",
+  "@conv.Fennick.the-dust-of-six-wisps": {
+    "description": "Fennick speaks this in the conversation, node \"wisp_running\", line 1."
+  },
+  "conv.Fennick.the-jar-for-pim": "The jar for Pim?",
+  "@conv.Fennick.the-jar-for-pim": {
+    "description": "A row the player picks when talking to Fennick (node \"root\"), written as the player's own words."
   },
   "conv.Fennick.the-mushrooms-are-half": "The mushrooms are half of it. The other half is venom from the Spider Queen, in her den in the west of the swamp. Take friends, and a torch.",
   "@conv.Fennick.the-mushrooms-are-half": {
@@ -424,8 +468,16 @@
   "@conv.Fennick.the-spider-queen": {
     "description": "Fennick speaks this in the conversation, node \"queen_running\", line 1."
   },
+  "conv.Fennick.then-he-shall-have-it": "Then he shall have it. Ask me what I need for it.",
+  "@conv.Fennick.then-he-shall-have-it": {
+    "description": "Fennick answers this when the player picks \"He wants the glow of the wisps.\" (node \"feet_running\")."
+  },
   "conv.Fennick.what-are-you-brewing": "What are you brewing?",
   "@conv.Fennick.what-are-you-brewing": {
+    "description": "A row the player picks when talking to Fennick (node \"root\"), written as the player's own words."
+  },
+  "conv.Fennick.what-do-you-need": "What do you need for it?",
+  "@conv.Fennick.what-do-you-need": {
     "description": "A row the player picks when talking to Fennick (node \"root\"), written as the player's own words."
   },
   "conv.Flora.5-of-them-would-replenish": "5 of them would replenish our meat supplies and give some substance to our stews.",
@@ -796,6 +848,14 @@
   "@conv.GladeRoot.the-wisps-drift-around": {
     "description": "Glade Root speaks this in the conversation, node \"root\", line 1."
   },
+  "conv.Gnome1.a-drop-of-lamp-oil": "A drop of lamp oil, a turn of the mill... there. Scatter a pinch on any campfire you have stood at, and you will follow the wisps to any other. Mind the landing.",
+  "@conv.Gnome1.a-drop-of-lamp-oil": {
+    "description": "Gnome1 answers this when the player picks \"Here is the jar.\" (node \"powder_running\")."
+  },
+  "conv.Gnome1.a-way-to-travel-every": "A way to travel! Every campfire in this land burns from the same old flame, and the wisps of the bog drift from one to the next. Catch their glow, and a body could follow them.",
+  "@conv.Gnome1.a-way-to-travel-every": {
+    "description": "Gnome1 speaks this in the conversation, node \"feet_offer\", line 1."
+  },
   "conv.Gnome1.about-tobiass-shipment": "About Tobias's shipment...",
   "@conv.Gnome1.about-tobiass-shipment": {
     "description": "A row the player picks when talking to Gnome1 (node \"root\"), written as the player's own words."
@@ -804,9 +864,21 @@
   "@conv.Gnome1.anything-i-can-do": {
     "description": "A row the player picks when talking to Gnome1 (node \"root\"), written as the player's own words."
   },
+  "conv.Gnome1.fennick-knows-the-wisps-he": "Fennick knows the wisps. He is a gnome from home, living at the south end of the Sorrowfen. Go and ask him for their dust.",
+  "@conv.Gnome1.fennick-knows-the-wisps-he": {
+    "description": "Gnome1 speaks this in the conversation, node \"feet_offer\", line 2."
+  },
+  "conv.Gnome1.fennick-sent-this-jar": "Fennick sent this jar.",
+  "@conv.Gnome1.fennick-sent-this-jar": {
+    "description": "A row the player picks when talking to Gnome1 (node \"root\"), written as the player's own words."
+  },
   "conv.Gnome1.for-the-lamplighter-he-burns": "For the Wanderer? He burns through it faster than we can brew it.",
   "@conv.Gnome1.for-the-lamplighter-he-burns": {
     "description": "Gnome1 speaks this in the conversation, node \"oil_give\", line 1."
+  },
+  "conv.Gnome1.here-is-the-jar": "Here is the jar.",
+  "@conv.Gnome1.here-is-the-jar": {
+    "description": "A row the player picks when talking to Gnome1 (node \"powder_running\"), written as the player's own words."
   },
   "conv.Gnome1.here-one-flask-mind-you": "Here, one flask. Mind you do not spill it on the way.",
   "@conv.Gnome1.here-one-flask-mind-you": {
@@ -839,6 +911,14 @@
   "conv.Gnome1.tobias-was-bringing-it-bring": "Tobias was bringing it. Bring it to me when you find it.",
   "@conv.Gnome1.tobias-was-bringing-it-bring": {
     "description": "Gnome1 speaks this in the conversation, node \"shipment_on_it\", line 1."
+  },
+  "conv.Gnome1.what-are-you-building": "What are you building?",
+  "@conv.Gnome1.what-are-you-building": {
+    "description": "A row the player picks when talking to Gnome1 (node \"root\"), written as the player's own words."
+  },
+  "conv.Gnome1.wisp-dust-let-me-see": "Wisp dust! Let me see it glow.",
+  "@conv.Gnome1.wisp-dust-let-me-see": {
+    "description": "Gnome1 speaks this in the conversation, node \"powder_running\", line 1."
   },
   "conv.Gnome1.wonderful-and-reinhards-letter": "Wonderful! Tell Reinhard the gnomes say thank you.",
   "@conv.Gnome1.wonderful-and-reinhards-letter": {

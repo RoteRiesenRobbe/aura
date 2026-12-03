@@ -123,7 +123,7 @@
   "mob.VillageHealer.name": "Dorfheilerin",
   "mob.Wanderer.name": "Wanderer",
   "mob.WarbannerTotem.name": "Kriegsbannertotem",
-  "mob.Wisp.name": "Irrlicht",
+  "mob.Wisp.name": "{count, plural, one {Irrlicht} other {Irrlichter}}",
   "mob.Wolf.name": "{count, plural, one {Wolf} other {Wölfe}}",
   "mob.Woodcutter2.name": "Zacharias",
   "mob.Woodcutter3.name": "Holzfällergildner",

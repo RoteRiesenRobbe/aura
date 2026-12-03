@@ -257,7 +257,10 @@ type InteractionGrant struct {
 	LineID string
 	// Skill is the definition resolved at load for GrantTeachSkill — the same
 	// discipline as the skill loadout and the kill unlocks: an unknown name is
-	// a boot failure, never a runtime surprise. nil for every other kind.
+	// a boot failure, never a runtime surprise. GrantFly carries the entry
+	// that opens it (the lowest-id fly carrier, plan-character-entries D3),
+	// which it names on a locked row and never hands over. nil for every
+	// other kind.
 	Skill *skills.SkillDefinition
 
 	// Quest is the quest id an offer/advance drives; FromStage and ToStage are
@@ -1520,6 +1523,16 @@ func (m *mobDefinition) mapGrant(where string, kind GrantKind, jg jsonInteractio
 	case GrantBindRestock, GrantRestock, GrantFly:
 		if jg.Quest != "" || jg.FromStage != "" || jg.ToStage != "" || jg.XP != 0 {
 			return g, fmt.Errorf("%s: a %s row hands over nothing - it takes no quest/stage/xp keys", where, kind)
+		}
+		// The Fly row is locked for a character without the fly capability
+		// (plan-character-entries D3) and names the entry that would open it:
+		// the lowest-id carrier. With no carrier it would be locked forever.
+		if kind == GrantFly {
+			carriers := skills.CapabilityCarriers(sr, skills.CapabilityFly)
+			if len(carriers) == 0 {
+				return g, fmt.Errorf("%s: a fly row needs a character entry carrying the fly capability, or no one could ever fly", where)
+			}
+			g.Skill = carriers[0]
 		}
 	}
 	return g, nil

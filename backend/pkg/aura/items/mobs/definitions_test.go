@@ -27,6 +27,10 @@ func testSkillRegistry(t *testing.T) skills.Registry {
 		// spending, an ascension or a milestone, so these loaders refuse it.
 		"camp-heal.json": {Data: []byte(`{"id": 180, "name": "CampHeal", "category": "camp", "maxLevel": 15,
 			"campTrait": {"kind": "heal", "perLevel": 1}, "effects": []}`)},
+		// A character entry carrying fly (plan-character-entries D4): no kill
+		// drop or recipe grants one; the Fly row resolves it as its entry.
+		"wisp-powder.json": {Data: []byte(`{"id": 185, "name": "WispPowder", "category": "character", "maxLevel": 1,
+			"capability": "fly", "effects": []}`)},
 	}, nil)
 	require.NoError(t, err)
 	return r
@@ -873,6 +877,22 @@ func TestMapMobDefinition_NegativeCurveLevelFails(t *testing.T) {
 	_, err = raw.mapToMobDefinition(testSkillRegistry(t), nil, testCurve())
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "curveLevel")
+}
+
+// D4: a kill drop never grants a character entry.
+func TestMapMobDefinition_ACharacterEntryIsNoKillUnlock(t *testing.T) {
+	raw, err := parseMobDefinition([]byte(`{
+	  "id": 1,
+	  "name": "Wolf",
+	  "type": "MOB",
+	  "unlocks": [{"skillName": "WispPowder"}],
+	  "body": {"radius": 0.2, "aggroRadius": 2.4}
+	}`))
+	require.NoError(t, err)
+
+	_, err = raw.mapToMobDefinition(testSkillRegistry(t), nil, testCurve())
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "character entry")
 }
 
 // R23: a kill drop never grants a campfire trait (its free floor could not be

@@ -182,8 +182,9 @@ func buildSkillVocabulary(t *testing.T) skillVocabulary {
 	// and every applied type must be a named effect type.
 	// A campfire trait (camp.go) is never switched on, cast or hit with: it has
 	// no moment to dress, so it has no row and every visual layer on one is
-	// refused by the same legality check.
-	dressable := slices.DeleteFunc(sortedKeys(skillCategoryMap), func(c string) bool { return c == "camp" })
+	// refused by the same legality check. A character entry (character.go) is
+	// the same: always held, never cast.
+	dressable := slices.DeleteFunc(sortedKeys(skillCategoryMap), func(c string) bool { return c == "camp" || c == "character" })
 	require.ElementsMatch(t, dressable, mapKeys(visualTriggersByCategory),
 		"visualTriggersByCategory must name exactly the dressable skill categories")
 	for category, moments := range visualTriggersByCategory {

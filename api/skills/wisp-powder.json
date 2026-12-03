@@ -1,0 +1,11 @@
+{
+  "_comment": "A character entry (plan-character-entries D5): a permanent, slotless spellbook entry carrying the fly capability, so the campfire Fly row and flight itself open for whoever holds it. Granted by the end of the Light Feet chain or an ascension pick, never a kill drop or recipe. No effects, maxLevel 1.",
+  "id": 185,
+  "name": "WispPowder",
+  "icon": "lorc/star-swirl",
+  "packIcon": "magic-dust",
+  "category": "character",
+  "maxLevel": 1,
+  "capability": "fly",
+  "effects": []
+}

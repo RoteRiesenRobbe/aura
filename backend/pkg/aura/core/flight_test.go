@@ -174,7 +174,11 @@ type flightFixture struct {
 func newFlightFixture(t *testing.T) *flightFixture {
 	t.Helper()
 	def := &skills.SkillDefinition{ID: 1, Name: "Damage", Category: skills.SkillCategoryActiveAura, MaxLevel: 5}
-	fg := &flightFakeGame{reg: flightRegistry{1: def}}
+	// The fly capability's carrier (plan-character-entries D2): the fixture's
+	// player holds it, so every case below but the capability one can fly.
+	wisp := &skills.SkillDefinition{ID: 2, Name: "WispPowder", Category: skills.SkillCategoryCharacter,
+		MaxLevel: 1, Capability: skills.CapabilityFly}
+	fg := &flightFakeGame{reg: flightRegistry{1: def, 2: wisp}}
 	fg.cfg.PlayerConfig = cfg.PlayerConfig{
 		LevelUpXPBase: 100, LevelUpXPGrowthFactor: 2.0, BaseHealth: 100,
 		WalkingSpeedPerTick: 0.05, FlightSpeedFactor: 4,
@@ -183,6 +187,7 @@ func newFlightFixture(t *testing.T) *flightFixture {
 	c := newFlightFakeClient()
 	p := player.New(fg, c, "flyer")
 	p.SetPosition(phy.Vec2f{X: 0, Y: 0}) // standing at spawnpoint-1
+	p.SkillComponent().Discover(wisp.ID)
 
 	g := &game{}
 	i := NewInputSystem(g)
@@ -236,6 +241,12 @@ func TestStartFlight_RejectionsStayGrounded(t *testing.T) {
 			f.conn.discover(f.c.UUID(), "spawnpoint-99") // discovered once, since deleted in the editor
 		}, "spawnpoint-99"},
 		{"unknown destination", func(f *flightFixture) {}, "spawnpoint-77"},
+		// D3 gate 2 (L1): the row is cosmetic, so a crafted request between two
+		// discovered fires must fail without the capability.
+		{"no fly capability", func(f *flightFixture) {
+			delete(f.p.SkillComponent().Spellbook, 2)
+			require.False(t, f.p.HasCapability(skills.CapabilityFly))
+		}, "spawnpoint-2"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

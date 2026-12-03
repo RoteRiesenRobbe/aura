@@ -18,7 +18,7 @@ import {tKey} from '../features/localization/logic/Locale';
 
 // 'camp' is a campfire trait (plan-campfire-traits D2): bought from its own
 // pool, never equipped, and listed by no ability section of the spellbook.
-export type SkillCategory = 'aura' | 'passive' | 'cooldown' | 'camp';
+export type SkillCategory = 'aura' | 'passive' | 'cooldown' | 'camp' | 'character';
 
 // --- catalog wire types (mirror of the Go skills.SkillDefinition JSON) ---
 
@@ -452,6 +452,9 @@ export const CATEGORY_MAP: { [server: string]: SkillCategory } = {
     passive: 'passive',
     cooldown: 'cooldown',
     camp: 'camp',
+    // A permanent slotless entry (plan-character-entries D1): its own
+    // spellbook tab, never selectable for a slot.
+    character: 'character',
 };
 
 export function loadSkillCatalog(): Promise<void> {

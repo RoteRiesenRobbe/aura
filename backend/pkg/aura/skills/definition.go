@@ -26,6 +26,9 @@ const (
 	SkillCategoryCooldown
 	// SkillCategoryCamp is a campfire trait (camp.go, plan-campfire-traits D2).
 	SkillCategoryCamp
+	// SkillCategoryCharacter is a permanent slotless entry (character.go,
+	// plan-character-entries D1).
+	SkillCategoryCharacter
 )
 
 var skillCategoryMap = map[string]SkillCategory{
@@ -33,6 +36,7 @@ var skillCategoryMap = map[string]SkillCategory{
 	"passive":     SkillCategoryPassive,
 	"cooldown":    SkillCategoryCooldown,
 	"camp":        SkillCategoryCamp,
+	"character":   SkillCategoryCharacter,
 }
 
 type EffectType int
@@ -1263,6 +1267,9 @@ type SkillDefinition struct {
 	// CampTrait is the authored `campTrait` block, set exactly when Category is
 	// SkillCategoryCamp (camp.go). omitempty: every other skill serves no key.
 	CampTrait *CampTraitDef `json:"campTrait,omitempty"`
+	// Capability is what a character entry lets its owner do (character.go,
+	// plan-character-entries D2). omitempty: every other skill serves no key.
+	Capability Capability `json:"capability,omitempty"`
 
 	Effects []EffectDef `json:"effects"`
 }
@@ -1443,6 +1450,9 @@ type skillDefinition struct {
 
 	// Kept raw so the category can decide whether it is legal (camp.go).
 	CampTrait json.RawMessage `json:"campTrait"`
+
+	// Only a character entry may name one (character.go).
+	Capability string `json:"capability"`
 
 	// Kept raw so mapping can hard-fail keys the effect type does not read
 	// (see effectKeys).
@@ -1917,6 +1927,11 @@ func (s *skillDefinition) mapToSkillDefinition(fr factions.Registry) (*SkillDefi
 		return nil, fmt.Errorf("skill %q: %w", s.Name, err)
 	}
 
+	capability, err := parseCharacterEntry(s.Capability, category, s.MaxLevel)
+	if err != nil {
+		return nil, fmt.Errorf("skill %q: %w", s.Name, err)
+	}
+
 	effects := make([]EffectDef, 0, len(s.Effects))
 	for _, rawEffect := range s.Effects {
 		effect, err := mapEffect(rawEffect)
@@ -1982,6 +1997,7 @@ func (s *skillDefinition) mapToSkillDefinition(fr factions.Registry) (*SkillDefi
 		TargetFactions:          targetFactionNames,
 		Visual:                  visual,
 		CampTrait:               campTrait,
+		Capability:              capability,
 		Effects:                 effects,
 	}, nil
 }

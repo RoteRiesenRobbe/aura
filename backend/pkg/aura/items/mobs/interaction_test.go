@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/skills"
 
@@ -1546,6 +1547,35 @@ func TestMapMobDefinition_ParsesTheCampfireRows(t *testing.T) {
 		assert.True(t, kind.IsCampfireKind())
 	}
 	assert.False(t, GrantTravelTo.IsCampfireKind())
+
+	// plan-character-entries D3: the Fly row names the entry that opens it, the
+	// lowest-id carrier of the fly capability, so a locked row can show it.
+	require.NotNil(t, opts[2].Grants[0].Skill)
+	assert.Equal(t, "WispPowder", opts[2].Grants[0].Skill.Name)
+	assert.Nil(t, opts[0].Grants[0].Skill, "bind and restock are about no skill")
+}
+
+// D2/D3: a Fly row in a world where nothing carries fly would be locked
+// forever, so the loader refuses it.
+func TestMapMobDefinition_AFlyRowNeedsACarrier(t *testing.T) {
+	reg, err := skills.RegistryFromFS(fstest.MapFS{"dodo-aura.json": {Data: testAuraSkillJSON}}, nil)
+	require.NoError(t, err)
+	raw, err := parseMobDefinition(interactionMobJSON(conversantBodyJSON, `{"nodes": [{
+	  "id": "root", "lines": ["The fire crackles."],
+	  "options": [{"text": "Fly", "grants": [{"kind": "fly", "line": "c"}]}]
+	}]}`))
+	require.NoError(t, err)
+	_, err = raw.mapToMobDefinition(reg, nil, testCurve())
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "fly capability")
+}
+
+// D4: NPCs and quest turn-ins may teach a character entry.
+func TestMapMobDefinition_ACharacterEntryMayBeTaught(t *testing.T) {
+	def, err := mapInteraction(t, `{"nodes": [{"id": "root", "lines": ["hi"],
+	  "options": [{"grants": [{"kind": "teach_skill", "skill": "WispPowder", "line": "Here."}]}]}]}`)
+	require.NoError(t, err)
+	assert.Equal(t, "WispPowder", def.Interaction.Nodes[0].Options[0].Grants[0].Skill.Name)
 }
 
 // A campfire row is a row of its own, exactly like travel_to: no payload keys,

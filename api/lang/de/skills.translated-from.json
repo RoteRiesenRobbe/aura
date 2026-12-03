@@ -167,5 +167,7 @@
   "skill.Wild.name": "Wild",
   "skill.Wildfire.name": "Wildfire",
   "skill.WispGlow.name": "Wisp Glow",
+  "skill.WispPowder.description": "Ground from the glow of wisps. With it you can fly between the campfires you have found.",
+  "skill.WispPowder.name": "Wisp Powder",
   "skill.WolfBite.name": "Wolf Bite"
 }

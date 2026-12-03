@@ -244,6 +244,11 @@ export function lockReasonText(l: LockData): string {
         case AuraApi.ConversationLockKind.Kills:
             return t('lock.kills', {value, have, mob: mobName(l.species ?? 0)});
         case AuraApi.ConversationLockKind.SkillLevel:
+            // Level 1 is "know it at all" (the Fly row's Wisp Powder wall,
+            // plan-character-entries D3): "learn X" reads better than "X 1 (0/1)".
+            if (value <= 1) {
+                return t('lock.skill-known', {skill: skillDisplayName(l.skill ?? 0)});
+            }
             return t('lock.skill-level', {value, have, skill: skillDisplayName(l.skill ?? 0)});
         case AuraApi.ConversationLockKind.TravelClosed:
             return t('lock.travel-closed');

@@ -1197,6 +1197,34 @@ A campfire trait is a skill file under `api/skills/camp/` with
 - `SKILL <name>` refuses a trait and `SKILL all` / WIZARD skip them: buy
   traits through the spellbook's campfire section (CT2).
 
+### Character entries: the `character` category (plan-character-entries.md)
+
+A character entry is a permanent mark in the spellbook: something the
+character *has*, not something it casts. It is a skill file with
+`"category": "character"`, `"maxLevel": 1`, `"effects": []` and an optional
+`capability`:
+
+```json
+{ "id": 185, "name": "WispPowder", "category": "character", "maxLevel": 1, "capability": "fly", "effects": [] }
+```
+
+- `capability` names what the entry lets its owner do, from a closed Go list
+  (`fly` today: the campfire Fly row and flight itself). The game asks "does
+  this character have `fly`?", never for the entry by name, so a second entry
+  carrying the same capability is legal and opens the same doors. A new
+  capability is a Go change (`skills/character.go`) plus its gate.
+- Discovery is its only level: it costs no skill point, no respec touches
+  it, and it never goes into a slot (the server refuses). The loader refuses
+  `maxLevel` other than 1, any effect, any `visual` layer, a `campTrait`
+  block, and `capability` on another category.
+- **Who may grant one:** a quest turn-in or NPC (`teach_skill`), an ascension
+  pick (a stone's `rewards` + `api/ascension/<entry>.json`) or a milestone.
+  The loader refuses one as a kill drop, a recipe result or a recipe
+  ingredient. `SKILL <name>`, `SKILL all` and WIZARD grant it.
+- Every capability must have a carrier (`TestContent_EveryCapabilityHasACarrier`),
+  and a campfire Fly row refuses to load without one, so the lock can never
+  become permanent.
+
 ### Retiring a skill: never delete the file
 
 *(PO ruling 2026-09-18, `plan-content-editor.md` §B12 C5, which replaced the

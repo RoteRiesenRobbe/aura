@@ -10,6 +10,7 @@ package sys
 // the fail-closed condition check.
 
 import (
+	"slices"
 	"testing"
 
 	flatbuffers "github.com/google/flatbuffers/go"
@@ -45,7 +46,8 @@ type fakeLearner struct {
 	ascensions int
 	accountID  int64
 	draft      skills.CeremonyDraft
-	owned      []uint16 // appearance flat indices (plan-ascension-ceremony.md D7)
+	owned      []uint16            // appearance flat indices (plan-ascension-ceremony.md D7)
+	caps       []skills.Capability // plan-character-entries D2
 }
 
 func (f *fakeLearner) SkillComponent() *skills.SkillComponent { return f.sc }
@@ -60,6 +62,9 @@ func (f *fakeLearner) BloodlineAscensions() int             { return f.ascension
 func (f *fakeLearner) AccountID() int64                     { return f.accountID }
 func (f *fakeLearner) CeremonyDraft() *skills.CeremonyDraft { return &f.draft }
 func (f *fakeLearner) AppearanceOwned() []uint16            { return f.owned }
+func (f *fakeLearner) HasCapability(c skills.Capability) bool {
+	return slices.Contains(f.caps, c)
+}
 
 var _ learner = (*fakeLearner)(nil)
 
@@ -871,6 +876,24 @@ func TestPresent_QuestRowShownRegardlessOfRewardsAlreadyKnown(t *testing.T) {
 
 	rows := rowsOf(t, present(in, p, noRows, noTravel), "root")
 	require.Len(t, rows, 1, "the quest op still needs taking")
+}
+
+// plan-character-entries L10: an heir who already holds the chain's reward
+// (an ascension pick) can still finish it; the known teach is a no-op and the
+// quest still advances.
+func TestApplyGrant_ATurnInWhoseTeachIsKnownStillCompletes(t *testing.T) {
+	in := oneOption("Here are the pelts.", advanceGrant(), namedGrant(1, "Torch", 0, "and this"))
+	p := newQuestLearner(t, 1, peltsQuest())
+	require.NoError(t, p.ledger.Accept(questID))
+	p.ledger.NoteKill(3)
+	p.ledger.NoteKill(3)
+	p.sc.Discover(1) // already holds the reward
+
+	_, _, ok := applyGrant(in, p, noRows, noTravel, "root", 0, 0)
+	require.True(t, ok, "the turn-in is taken")
+	_, running, completed := p.ledger.Progress(questID)
+	assert.False(t, running)
+	assert.True(t, completed, "the quest completes although it taught nothing new")
 }
 
 // ⭐ R1's headline (plan-conversation-journal.md Q1 §4.1 ②): a quest row is

@@ -99,6 +99,17 @@ func TestRegistry_DuplicateName(t *testing.T) {
 	assert.Error(t, err)
 }
 
+// plan-character-entries §6: every capability the game can ask for is carried
+// by at least one real entry, so no gate built on one is locked forever. A
+// second carrier is legal (D2), so the count is not pinned.
+func TestContent_EveryCapabilityHasACarrier(t *testing.T) {
+	r, err := RegistryFromFS(os.DirFS("../../../../api/skills"), realFactions(t))
+	require.NoError(t, err)
+	for name, c := range capabilityMap {
+		assert.NotEmpty(t, CapabilityCarriers(r, c), "capability %q has no character entry carrying it", name)
+	}
+}
+
 func TestRegistry_EmptyDirectory(t *testing.T) {
 	fsys := fstest.MapFS{}
 	r, err := RegistryFromFS(fsys, nil)
@@ -274,7 +285,8 @@ func TestRegistry_LoadsFromDisk(t *testing.T) {
 	// 136 -> 138 (90 player + 48 mob).
 	// 139 -> 142: + FenTonic, BogSickness, WispGlow (content-zone-7-swamp.md 6b).
 	// 143 -> 149: + the six campfire traits 179-184 (plan-campfire-traits CT1).
-	assert.Len(t, r.All(), 149)
+	// 149 -> 150: + WispPowder 185, the first character entry (plan-character-entries CE1).
+	assert.Len(t, r.All(), 150)
 
 	for _, name := range []string{"WolfBite", "CompanionAura", "SummonCompanion"} {
 		_, err := r.GetByName(name)

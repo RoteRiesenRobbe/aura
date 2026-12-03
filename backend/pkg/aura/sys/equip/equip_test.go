@@ -163,6 +163,28 @@ func TestEquipSystem_ValidEquip(t *testing.T) {
 	assert.Equal(t, 1, player.sc.AuraSlots[1].Level)
 }
 
+// plan-character-entries L3: a character entry has no slot, so the server
+// refuses to equip one whatever the client sends.
+func TestEquipSystem_ACharacterEntryIsNeverEquipped(t *testing.T) {
+	wisp := &skills.SkillDefinition{ID: 185, Name: "WispPowder", Category: skills.SkillCategoryCharacter,
+		MaxLevel: 1, Capability: skills.CapabilityFly}
+	for slot := range skills.MaxPassiveSlots {
+		es, player := newSystem(defDamage, wisp)
+		player.sc.Discover(wisp.ID)
+		player.client.msg = &model.EquipSkill{SkillID: wisp.ID, Slot: slot}
+
+		es.Update(0)
+
+		for _, slots := range [][]*skills.EquippedSkill{player.sc.AuraSlots[:], player.sc.PassiveSlots[:], player.sc.CooldownSlots[:]} {
+			for _, equipped := range slots {
+				if equipped != nil {
+					assert.NotEqual(t, wisp.ID, equipped.Def.ID, "slot %d", slot)
+				}
+			}
+		}
+	}
+}
+
 func TestEquipSystem_OutOfRangeSlot(t *testing.T) {
 	es, player := newSystem(defDamage)
 	player.sc.Discover(defDamage.ID)

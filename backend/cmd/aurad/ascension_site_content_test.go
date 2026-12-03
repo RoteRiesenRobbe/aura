@@ -372,8 +372,9 @@ func TestAscensionSites_TheFrontStoneOffersItsOwnShortList(t *testing.T) {
 	_, registry := ascensionSiteZone(t)
 	rewards := siteRewards(t, registry)
 
-	assert.Equal(t, []string{"KeenEye", "FrostShield", "RimeBurst"}, rewards["FrontAscensionStone"])
-	assert.Len(t, rewards["AscensionStone"], 8, "the village stone still offers the whole seed")
+	// + WispPowder at both stones (plan-character-entries R10).
+	assert.Equal(t, []string{"KeenEye", "FrostShield", "RimeBurst", "WispPowder"}, rewards["FrontAscensionStone"])
+	assert.Len(t, rewards["AscensionStone"], 9, "the village stone still offers the whole seed")
 }
 
 // ⚑ confMaxLevel WENT WITH D1. It read `game.player.maxLevel` out of
@@ -549,3 +550,4 @@ func (l *contentLearner) BloodlineAscensions() int             { return 0 }
 func (l *contentLearner) AccountID() int64                     { return 0 }
 func (l *contentLearner) CeremonyDraft() *skills.CeremonyDraft { return &l.draft }
 func (l *contentLearner) AppearanceOwned() []uint16            { return nil }
+func (l *contentLearner) HasCapability(skills.Capability) bool { return false }

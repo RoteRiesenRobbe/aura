@@ -250,6 +250,9 @@ type PlayerEntity interface {
 	// same ticket carriage as the keys above and what a `bloodline_ascensions`
 	// gate reads (plan-ascension.md D18 tier B).
 	BloodlineAscensions() int
+	// HasCapability is true when a discovered character entry carries c
+	// (plan-character-entries D2): the one question both Fly gates ask.
+	HasCapability(c skills.Capability) bool
 	SetBloodlineAscensions(n int)
 	// Look is the portrait and ring this character wears, as the wire values
 	// Character.portrait / Character.ring carry (appearance.Catalog.Wire,

@@ -179,6 +179,7 @@ const CATEGORY_LABELS: { [category: string]: string } = {
     passive: t('tooltip.category.passive'),
     cooldown: t('tooltip.category.cooldown'),
     camp: t('tooltip.category.camp'),
+    character: t('tooltip.category.character'),
 };
 
 // One entry per stat the server dispatches in recomputeDerived — a stat
@@ -1177,7 +1178,11 @@ export function formatSkillTooltip(def: SkillDefinition, level: number, powerSca
     }
     return {
         title: def.displayName,
-        subtitle: t('tooltip.subtitle', {category: CATEGORY_LABELS[def.category] ?? def.category, level: fmt(level), max: fmt(def.maxLevel)}),
+        // A character entry has no levels (plan-character-entries D1): its
+        // kind alone, no "Lv 1/1".
+        subtitle: def.category === 'character'
+            ? CATEGORY_LABELS.character
+            : t('tooltip.subtitle', {category: CATEGORY_LABELS[def.category] ?? def.category, level: fmt(level), max: fmt(def.maxLevel)}),
         // Straight through: the field is prose by ruling, so nothing here
         // scales, formats or level-previews it.
         description: def.description,

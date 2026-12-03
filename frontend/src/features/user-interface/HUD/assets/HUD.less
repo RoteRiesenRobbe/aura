@@ -877,7 +877,7 @@
 // one. Width for two-word names on one line where they fit; a row tall enough
 // for a two-line name so a wrap never grows it; the page exactly PAGE_SIZE rows
 // tall (Spellbook.ts) whatever the names do. All three [PLACEHOLDER].
-@book-width:      26rem;  // 34 read as too wide (PO look 2): the room goes to the icon, not the gap
+@book-width:      30rem;  // 34 read as too wide (PO look 2); 26 -> 30 for the fifth tab (Character) on one row in German too (PO 2026-12-03)
 @book-row-height: 4rem;   // = the 3.5rem token + padding, and > two 1.15-line text lines
 @book-page-rows:  8;      // = PAGE_SIZE
 // Everything in #leftColumn's height that is NOT the page (PO 2026-11-03): the
@@ -924,7 +924,7 @@
 			text-align: center;
 			white-space: nowrap;
 			hyphens: manual;
-			// Small enough that German's four labels fit the 26rem book
+			// Small enough that German's five labels fit the 30rem book
 			// (Abklingfähigkeiten is the long one); measured by ct2-camp-tab.
 			font-size: 0.72em;
 			padding: 0.3rem 0.25rem;

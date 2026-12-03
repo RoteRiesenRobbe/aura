@@ -87,6 +87,14 @@ describe('the camp category', () => {
     });
 });
 
+// Character entries CE2 (plan-character-entries D1, D7): the same trap for the
+// `character` category, which would otherwise be listed and slotted as an aura.
+describe('the character category', () => {
+    it('maps to its own client category, never the aura fallback', () => {
+        expect(CATEGORY_MAP['character']).toBe('character');
+    });
+});
+
 // Campfire traits CT2 (plan-campfire-traits D5, D8): the spellbook's campfire
 // tab lists the traits FROM THE CATALOG, and the Camp button's cap carries the
 // charges trait (L4), mirroring the Go player.CampChargeCap: the level cap plus

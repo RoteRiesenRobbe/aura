@@ -538,6 +538,9 @@ function setupSpellbook() {
             return;
         }
 
+        // A character entry has no slot to go into (plan-character-entries D1).
+        if (skillCategory(id) === 'character') return;
+
         if (selectedSkillId === id) {
             clearEquipSelection();
         } else {
@@ -757,6 +760,7 @@ const BIND_KEY_CODES: { [category in SkillCategory]: Set<string> } = {
     cooldown: new Set(['KeyQ', 'KeyR', 'KeyF']),
     passive: new Set(), // passives bind by click only — every non-movement key clears
     camp: new Set(), // a campfire trait never binds (plan-campfire-traits D5)
+    character: new Set(), // nor does a character entry (plan-character-entries D1)
 };
 
 function setupPendingSelectionEscape() {
@@ -986,6 +990,9 @@ export function updateSpellbook(ids: number[], levels: number[], points: number)
         {category: 'aura', title: t('skill-kind.auras')},
         {category: 'passive', title: t('skill-kind.passives')},
         {category: 'cooldown', title: t('skill-kind.cooldowns')},
+        // Permanent entries (plan-character-entries D7): no slot, no level to
+        // buy, so no spend controls and no equip selection below.
+        {category: 'character', title: t('skill-kind.character')},
     ];
 
     spellbookListElement.innerHTML = '';
@@ -1020,6 +1027,15 @@ export function updateSpellbook(ids: number[], levels: number[], points: number)
             name.className = 'skillName';
             name.textContent = displayName;
             li.appendChild(name);
+
+            if (section.category === 'character') {
+                if (!isBaseline && !known.has(id)) {
+                    anyUnlock = true;
+                    newlyUnlocked.push(id);
+                }
+                spellbookListElement.appendChild(li);
+                continue;
+            }
 
             const controls = document.createElement('span');
             controls.className = 'skillControls';

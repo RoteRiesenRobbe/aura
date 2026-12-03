@@ -1,0 +1,13 @@
+{
+  "_comment": "Light Feet chain, quest 3 of 3 (plan-character-entries D12): carry Fennick's jar back to Pim in Dionsburg. The turn-in teaches WispPowder, the fly capability's carrier, so the campfire Fly row opens. Text and numbers placeholder.",
+  "id": "powder-for-pim",
+  "level": 12,
+  "stages": [
+    {
+      "id": "travel"
+    },
+    {
+      "id": "done"
+    }
+  ]
+}

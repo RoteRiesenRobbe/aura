@@ -11,13 +11,31 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/items/mobs"
+	"github.com/RoteRiesenRobbe/aura/pkg/aura/model"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/phy"
+	"github.com/RoteRiesenRobbe/aura/pkg/aura/skills"
 )
+
+// wispPowder is the entry the loader resolves onto the Fly row: the lowest-id
+// skill carrying the fly capability (plan-character-entries D3).
+var wispPowder = &skills.SkillDefinition{ID: 185, Name: "WispPowder", Category: skills.SkillCategoryCharacter,
+	MaxLevel: 1, Capability: skills.CapabilityFly}
+
+// newFlier is a learner holding the fly capability.
+func newFlier(level uint32) *fakeLearner {
+	l := newLearner(level)
+	l.caps = []skills.Capability{skills.CapabilityFly}
+	return l
+}
 
 // campfireInteraction is the shape campfire.json authors.
 func campfireInteraction() *mobs.Interaction {
 	row := func(text string, kind mobs.GrantKind) mobs.InteractionOption {
-		return mobs.InteractionOption{Text: text, Grants: []mobs.InteractionGrant{{Kind: kind, Line: text + "."}}}
+		g := mobs.InteractionGrant{Kind: kind, Line: text + "."}
+		if kind == mobs.GrantFly {
+			g.Skill = wispPowder // resolved at load (mapGrant)
+		}
+		return mobs.InteractionOption{Text: text, Grants: []mobs.InteractionGrant{g}}
 	}
 	return &mobs.Interaction{
 		Range: 0.5,
@@ -33,8 +51,8 @@ func campfireInteraction() *mobs.Interaction {
 	}
 }
 
-func TestPresent_CampfireRowsAreAlwaysAvailable(t *testing.T) {
-	rows := rowsOf(t, present(campfireInteraction(), newLearner(1), noRows, noTravel), "root")
+func TestPresent_CampfireRowsAreAvailableToAFlier(t *testing.T) {
+	rows := rowsOf(t, present(campfireInteraction(), newFlier(1), noRows, noTravel), "root")
 
 	require.Len(t, rows, 3)
 	for i, text := range []string{"Bind & Restock", "Restock", "Fly"} {
@@ -48,14 +66,44 @@ func TestPresent_CampfireRowsAreAlwaysAvailable(t *testing.T) {
 func TestApplyGrant_CampfireRowsAskTheSeam(t *testing.T) {
 	tr := &fakeTravel{}
 	for option, kind := range []mobs.GrantKind{mobs.GrantBindRestock, mobs.GrantRestock, mobs.GrantFly} {
-		_, taught, ok := applyGrant(campfireInteraction(), newLearner(1), noRows, tr, "root", option, 0)
+		_, taught, ok := applyGrant(campfireInteraction(), newFlier(1), noRows, tr, "root", option, 0)
 		require.True(t, ok, kind)
 		assert.Nil(t, taught, "a campfire row hands over nothing, so there is no unlock banner")
 	}
 	assert.Equal(t, []mobs.GrantKind{mobs.GrantBindRestock, mobs.GrantRestock, mobs.GrantFly}, tr.campfire)
 
-	_, _, ok := applyGrant(campfireInteraction(), newLearner(1), noRows, noTravel, "root", 0, 0)
+	_, _, ok := applyGrant(campfireInteraction(), newFlier(1), noRows, noTravel, "root", 0, 0)
 	assert.False(t, ok, "no seam, no campfire row")
+}
+
+// D3 gate 1: without the capability the Fly row is shown locked, about the
+// entry that would open it, with a skill_level wall the client already words;
+// it says nothing (Q1/R1). Bind and Restock are untouched.
+func TestPresent_TheFlyRowIsLockedWithoutTheCapability(t *testing.T) {
+	rows := rowsOf(t, present(campfireInteraction(), newLearner(9), noRows, noTravel), "root")
+	require.Len(t, rows, 3)
+	assert.False(t, rows[0].Locked)
+	assert.False(t, rows[1].Locked)
+
+	fly := rows[2]
+	assert.Equal(t, "Fly", fly.Text)
+	assert.True(t, fly.Locked)
+	assert.Empty(t, fly.Reply, "a locked row is inert and says nothing")
+	assert.Empty(t, fly.ReplyID)
+	assert.Equal(t, uint16(wispPowder.ID), fly.SkillID, "the hover shows the entry's tooltip")
+	assert.Equal(t, []model.LockReason{{Kind: model.LockSkillLevel, Skill: uint16(wispPowder.ID), Value: 1}}, fly.Locks)
+}
+
+// D3 gate 1's twin: a crafted click on the locked row is refused silently and
+// never reaches the seam.
+func TestApplyGrant_TheFlyRowIsRefusedWithoutTheCapability(t *testing.T) {
+	tr := &fakeTravel{}
+	_, _, ok := applyGrant(campfireInteraction(), newLearner(9), noRows, tr, "root", 2, 0)
+	assert.False(t, ok)
+	assert.Empty(t, tr.campfire, "the seam is never asked")
+
+	_, _, ok = applyGrant(campfireInteraction(), newLearner(9), noRows, tr, "root", 1, 0)
+	assert.True(t, ok, "Restock needs no capability")
 }
 
 // The real seam asks the connection state about the fire it stands at, and the

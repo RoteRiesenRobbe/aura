@@ -86,6 +86,12 @@ var expectedQuests = map[string]string{
 	"bears-at-the-walls":          "Bears at the Walls",
 	"thin-the-orc-line":           "Thin the Orc Line",
 
+	// The Light Feet chain (plan-character-entries D12): Pim → Fennick → the
+	// wisps → Pim, whose last turn-in teaches WispPowder (the fly capability).
+	"light-feet":     "Light Feet",
+	"wisp-dust":      "Wisp Dust",
+	"powder-for-pim": "Powder for Pim",
+
 	// The north pasture's talk_to quest (content-zone-design-guide.md §2.4),
 	// PARKED since plan-herding.md H2 (see parkedQuests).
 	"the-strays": "A Herd Astray",
@@ -416,6 +422,12 @@ func TestContent_QuestXPBudget(t *testing.T) {
 		"alpha-wolves-at-the-village": 1900, // L15 alpha wolves
 		"bears-at-the-walls":          2300, // L16 bears
 		"thin-the-orc-line":           4800, // L20 elite orcs
+
+		// The Light Feet chain (plan-character-entries D12), each leg priced at
+		// its quest level by the same rule [PLACEHOLDER until VS3].
+		"light-feet":     645,  // L9
+		"wisp-dust":      1114, // L12, ½ × 300 × 1.2¹¹
+		"powder-for-pim": 1114, // L12
 
 		// The north pasture (plan-herding.md D7): the L2 price the boars pay,
 		// for a quest that spends no combat at all. [PLACEHOLDER] two stages.

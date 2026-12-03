@@ -89,6 +89,32 @@ func TestJoinSeedsTheBloodlineUnlocks(t *testing.T) {
 	assert.Equal(t, 1, p.SkillComponent().SkillLevel(42), "seeded at level 1")
 }
 
+// plan-character-entries D6: an heir whose line picked the fly entry joins
+// holding the capability, through the same seed as any gift.
+func TestJoinSeedsTheFlyCapability(t *testing.T) {
+	s, g := newStateFixture(t)
+	r, err := skills.RegistryFromFS(fstest.MapFS{
+		"harvest.json": {Data: stateTestHarvestJSON},
+		"wisp-powder.json": {Data: []byte(`{"id": 185, "name": "WispPowder", "category": "character",
+			"maxLevel": 1, "capability": "fly", "effects": []}`)},
+	}, nil)
+	require.NoError(t, err)
+	g.skillReg = r
+
+	first := joinWithBloodline(t, s, g, newFakeClient(), "FirstLife", persist.CharacterState{}, nil)
+	assert.False(t, first.HasCapability(skills.CapabilityFly), "a first life starts grounded (R1)")
+
+	heir := joinWithBloodline(t, s, g, newFakeClient(), "Heir", persist.CharacterState{}, []string{"WispPowder"})
+	assert.True(t, heir.HasCapability(skills.CapabilityFly), "the heir flies from creation (R6)")
+
+	// L8: a quest-taught entry rides the persisted spellbook, so a returning
+	// character flies again with no bloodline at all.
+	returning := joinWithBloodline(t, s, g, newFakeClient(), "Returning", persist.CharacterState{
+		Level: 9, ActiveAuraSlot: persist.NoActiveAura, Spellbook: map[int32]int{185: 1},
+	}, nil)
+	assert.True(t, returning.HasCapability(skills.CapabilityFly), "the restored entry still opens flight")
+}
+
 // A first life seeds nothing and must not disturb what creation set up.
 func TestJoinWithNoBloodlineChangesNothing(t *testing.T) {
 	s, g := newStateFixture(t)

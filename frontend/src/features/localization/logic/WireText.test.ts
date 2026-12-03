@@ -151,6 +151,15 @@ describe('lockReasonText', () => {
             .toBe('1 ascension in this line (0/1)');
     });
 
+    // plan-character-entries D3: a level-1 skill wall (the Fly row's Wisp
+    // Powder) reads "learn X", a higher one keeps its progress.
+    it('words a level-1 skill wall as learning it', () => {
+        expect(lockReasonText({kind: AuraApi.ConversationLockKind.SkillLevel, skill: 0, value: 1, have: 0}))
+            .toMatch(/^learn /);
+        expect(lockReasonText({kind: AuraApi.ConversationLockKind.SkillLevel, skill: 0, value: 10, have: 6}))
+            .toMatch(/ 10 \(6\/10\)$/);
+    });
+
     it('words a quest kind by its id when the catalog lacks it', () => {
         expect(lockReasonText({kind: AuraApi.ConversationLockKind.QuestComplete, quest: 'village-welcome'}))
             .toBe('complete “village-welcome”');

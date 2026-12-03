@@ -1,0 +1,20 @@
+{
+  "_comment": "Light Feet chain, quest 2 of 3 (plan-character-entries D12): Fennick wants the dust of six wisps from the Sorrowfen. Handed over on light-feet's turn-in; its own turn-in hands over powder-for-pim. Text and numbers placeholder.",
+  "id": "wisp-dust",
+  "level": 12,
+  "stages": [
+    {
+      "id": "hunt",
+      "objectives": [
+        { "kind": "kill", "species": "Wisp", "count": 6 }
+      ],
+      "next": "bring"
+    },
+    {
+      "id": "bring"
+    },
+    {
+      "id": "done"
+    }
+  ]
+}

@@ -722,6 +722,9 @@ func (m *mobDefinition) mapToMobDefinition(sr skills.Registry, fr factions.Regis
 		if def.IsCampTrait() {
 			return nil, fmt.Errorf("mob %q: unlock %q is a campfire trait, which only spending, an ascension or a milestone grants (plan-campfire-traits R23)", m.Name, u.SkillName)
 		}
+		if def.IsCharacterEntry() {
+			return nil, fmt.Errorf("mob %q: unlock %q is a character entry, which only a quest, an NPC, an ascension or a milestone grants (plan-character-entries D4)", m.Name, u.SkillName)
+		}
 		chance := float32(1.0)
 		if u.Chance != nil {
 			chance = *u.Chance

@@ -820,6 +820,15 @@
     "description": "Name of the skill WispGlow: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
   },
+  "skill.WispPowder.description": "Ground from the glow of wisps. With it you can fly between the campfires you have found.",
+  "@skill.WispPowder.description": {
+    "description": "Tooltip prose block of the skill WispPowder."
+  },
+  "skill.WispPowder.name": "Wisp Powder",
+  "@skill.WispPowder.name": {
+    "description": "Name of the skill WispPowder: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
+    "x-maxLength": 30
+  },
   "skill.WolfBite.name": "Wolf Bite",
   "@skill.WolfBite.name": {
     "description": "Name of the skill WolfBite: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",

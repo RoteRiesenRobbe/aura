@@ -42,7 +42,7 @@ import * as PanelExclusivity from '../../logic/PanelExclusivity';
  * pane, #campTraitList, never in #spellbookList, so it never pages and never
  * takes part in the breadcrumb trail (a bought trait is not a discovery).
  */
-const TABS = ['aura', 'passive', 'cooldown', 'camp'] as const;
+const TABS = ['aura', 'passive', 'cooldown', 'camp', 'character'] as const;
 type SpellbookTab = typeof TABS[number];
 
 /**

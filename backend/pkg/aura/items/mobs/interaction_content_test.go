@@ -19,6 +19,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	amobs "github.com/RoteRiesenRobbe/aura/pkg/api/mobs"
+	"github.com/RoteRiesenRobbe/aura/pkg/aura/skills"
 )
 
 // The 14 world NPCs that carry an interaction.
@@ -195,6 +196,25 @@ func TestContent_ConversantCensus(t *testing.T) {
 	assert.ElementsMatch(t, expectedConversants, names, "exactly the merged NPCs carry an interaction")
 }
 
+// plan-character-entries D12: flight is earnable in play, not only at a stone.
+// Some conversation row teaches an entry carrying the fly capability (today the
+// Light Feet chain's last turn-in). Derived from the skill, never by its name.
+func TestContent_TheFlyCapabilityIsTaughtInPlay(t *testing.T) {
+	var teachers []string
+	for name, def := range conversants(t) {
+		for _, node := range def.Interaction.Nodes {
+			for _, opt := range node.Options {
+				for _, g := range opt.Grants {
+					if g.Kind == GrantTeachSkill && g.Skill != nil && g.Skill.Capability == skills.CapabilityFly {
+						teachers = append(teachers, name+"/"+node.ID)
+					}
+				}
+			}
+		}
+	}
+	assert.NotEmpty(t, teachers, "no NPC or quest row teaches a fly carrier: only an heir could ever fly")
+}
+
 // Every grant an NPC hands out is fully resolved FOR ITS KIND. This is the part
 // of the retired teaching-order pin that was never about the migration: an
 // unresolved skill or a half-authored payload is a load-time defect at any point
@@ -240,8 +260,15 @@ func TestContent_EveryGrantIsResolvedForItsKind(t *testing.T) {
 						assert.Zero(t, g.XP, "%s: travel pays nothing", name)
 					case GrantBindRestock, GrantRestock, GrantFly:
 						// The campfire rows: the connection state does the work,
-						// so like travel they carry no payload at all.
-						assert.Nil(t, g.Skill, "%s: a campfire row teaches nothing", name)
+						// so like travel they carry no payload at all. The Fly row
+						// names the entry that opens it (plan-character-entries
+						// D3), which it never hands over.
+						if g.Kind == GrantFly {
+							require.NotNil(t, g.Skill, "%s: the Fly row names its entry", name)
+							assert.Equal(t, skills.CapabilityFly, g.Skill.Capability, "%s: the Fly row names a fly carrier", name)
+						} else {
+							assert.Nil(t, g.Skill, "%s: a campfire row teaches nothing", name)
+						}
 						assert.Empty(t, g.Quest, "%s: a campfire row drives no quest", name)
 						assert.Zero(t, g.XP, "%s: a campfire row pays nothing", name)
 					default:

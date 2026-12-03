@@ -50,6 +50,11 @@ the bottom. Trust the code over the manual if a path has drifted.
   refuses one as a kill drop, a `teach_skill` grant or a recipe result. Its
   rules (the `campTrait` block, no effects, no visual) are in the manual's
   "Campfire traits" section.
+- **A character entry (`"category": "character"`) is a permanent, slotless
+  level-1 mark that may carry a `capability`** (`fly` opens campfire flight;
+  plan-character-entries D1-D4): granted by a quest/NPC `teach_skill`, an
+  ascension pick or a milestone, refused as a kill drop or in a recipe. Rules
+  in the manual's "Character entries" section.
 - **A skill with no `visual` draws no LAYER** (`plan-skill-vfx.md` C2a + C2b +
   C3a, PO 2026-09-19/20/21). The old cadence-derived slash/fire lever
   (`hitStyle`) is deleted end to end and no engine fallback replaced it, so

@@ -451,6 +451,23 @@
     "description": "Quest title of \"kobolds-on-the-road\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
+  "quest.light-feet.done.journal": "I found Fennick. He laughed at Pim's dream, then agreed to help.",
+  "@quest.light-feet.done.journal": {
+    "description": "Journal (diary) entry of quest \"light-feet\", stage \"done\": written in the player's voice, first person."
+  },
+  "quest.light-feet.title": "Light Feet",
+  "@quest.light-feet.title": {
+    "description": "Quest title of \"light-feet\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
+    "x-maxLength": 30
+  },
+  "quest.light-feet.travel.journal": "Pim the tinker thinks the wisps of the bog drift from campfire to campfire, and that their glow could carry a body the same way. He sent me to Fennick, a gnome at the south end of the Sorrowfen, who knows the wisps.",
+  "@quest.light-feet.travel.journal": {
+    "description": "Journal (diary) entry of quest \"light-feet\", stage \"travel\": written in the player's voice, first person."
+  },
+  "quest.light-feet.travel.tracker": "Ask Fennick at the south end of the Sorrowfen",
+  "@quest.light-feet.travel.tracker": {
+    "description": "Tracker line of quest \"light-feet\", stage \"travel\": the one objective line shown under the quest title."
+  },
   "quest.meat-for-dinner.done.journal": "Meat's back on the menu.",
   "@quest.meat-for-dinner.done.journal": {
     "description": "Journal (diary) entry of quest \"meat-for-dinner\", stage \"done\": written in the player's voice, first person."
@@ -529,6 +546,23 @@
   "@quest.oil-for-the-lamps.title": {
     "description": "Quest title of \"oil-for-the-lamps\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
+  },
+  "quest.powder-for-pim.done.journal": "Pim finished the powder. With it I can fly from any campfire I have found to any other.",
+  "@quest.powder-for-pim.done.journal": {
+    "description": "Journal (diary) entry of quest \"powder-for-pim\", stage \"done\": written in the player's voice, first person."
+  },
+  "quest.powder-for-pim.title": "Powder for Pim",
+  "@quest.powder-for-pim.title": {
+    "description": "Quest title of \"powder-for-pim\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
+    "x-maxLength": 30
+  },
+  "quest.powder-for-pim.travel.journal": "Fennick sealed the ground wisp dust in a jar. Pim in Dionsburg will know how to finish it.",
+  "@quest.powder-for-pim.travel.journal": {
+    "description": "Journal (diary) entry of quest \"powder-for-pim\", stage \"travel\": written in the player's voice, first person."
+  },
+  "quest.powder-for-pim.travel.tracker": "Bring the jar to Pim in Dionsburg",
+  "@quest.powder-for-pim.travel.tracker": {
+    "description": "Tracker line of quest \"powder-for-pim\", stage \"travel\": the one objective line shown under the quest title."
   },
   "quest.ready-for-harvest.done.journal": "Flora has her beets.",
   "@quest.ready-for-harvest.done.journal": {
@@ -1017,6 +1051,35 @@
   "quest.village-welcome.title": "Village Welcome",
   "@quest.village-welcome.title": {
     "description": "Quest title of \"village-welcome\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
+    "x-maxLength": 30
+  },
+  "quest.wisp-dust.bring.journal": "I have the dust of six wisps. Fennick is waiting for it at the south end of the swamp.",
+  "@quest.wisp-dust.bring.journal": {
+    "description": "Journal (diary) entry of quest \"wisp-dust\", stage \"bring\": written in the player's voice, first person."
+  },
+  "quest.wisp-dust.bring.tracker": "Bring the wisp dust to Fennick",
+  "@quest.wisp-dust.bring.tracker": {
+    "description": "Tracker line of quest \"wisp-dust\", stage \"bring\": the one objective line shown under the quest title."
+  },
+  "quest.wisp-dust.done.journal": "Fennick ground the dust and sealed it in a jar for Pim.",
+  "@quest.wisp-dust.done.journal": {
+    "description": "Journal (diary) entry of quest \"wisp-dust\", stage \"done\": written in the player's voice, first person."
+  },
+  "quest.wisp-dust.hunt.journal": "Fennick needs the dust of six wisps for Pim's powder. They drift over the deep water in the heart of the swamp, and their glow fades fast once they fall.",
+  "@quest.wisp-dust.hunt.journal": {
+    "description": "Journal (diary) entry of quest \"wisp-dust\", stage \"hunt\": written in the player's voice, first person."
+  },
+  "quest.wisp-dust.hunt.tracker": "{n, number}/{m, number} wisps slain",
+  "@quest.wisp-dust.hunt.tracker": {
+    "description": "Tracker line of quest \"wisp-dust\", stage \"hunt\": the one objective line shown under the quest title.",
+    "placeholders": {
+      "n": {"type": "int", "description": "Count done so far", "example": "3"},
+      "m": {"type": "int", "description": "Count required", "example": "8"}
+    }
+  },
+  "quest.wisp-dust.title": "Wisp Dust",
+  "@quest.wisp-dust.title": {
+    "description": "Quest title of \"wisp-dust\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
   "quest.wolves-on-the-road.carry-word.journal": "The wolves are thinned; word should reach the City Guard at the city gate far to the east.",

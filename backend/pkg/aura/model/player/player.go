@@ -660,6 +660,16 @@ func (p *player) SetBloodlineUnlocks(keys []string) { p.bloodlineUnlocks = keys 
 
 func (p *player) BloodlineAscensions() int { return p.bloodlineAscensions }
 
+// HasCapability asks the spellbook whether a discovered character entry
+// carries c (plan-character-entries D2). Both Fly gates read this, never a
+// skill name.
+func (p *player) HasCapability(c skills.Capability) bool {
+	if p.skillDefs == nil {
+		return false // fails closed, like every other gate on this path
+	}
+	return p.skills.HasCapability(p.skillDefs, c)
+}
+
 // Look / SetLook carry the worn portrait and ring as wire values
 // (plan-appearance.md C3).
 func (p *player) Look() (portrait, ring uint16) { return p.portrait, p.ring }

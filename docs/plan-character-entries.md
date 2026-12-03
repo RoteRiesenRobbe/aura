@@ -2,9 +2,10 @@
 
 **Status: DESIGNED 2026-11-04, REVISED 2026-12-03 (planning sessions, PO in chat). R1-R12
 RULED 2026-11-04, R13-R15 RULED 2026-12-03 (R13 supersedes R8's level 5, R14 supersedes R8's
-"the PO drafts"), D1-D12 APPROVED 2026-12-03, nothing built.** 3 chunks (§5), all three before the
-playtest and deployed together (R15). CE1 can start now (CT2 and QI1 are done, R11 is
-satisfied).
+"the PO drafts"), D1-D12 APPROVED 2026-12-03. CE1-CE3 BUILT 2026-12-03, PO-tested locally
+2026-12-03 ("the rest works as expected"); ledger §11.** Left: the one full deploy (R15) with
+the R7 changelog note, and the PO's or Annie's rewrite of the chain text (R14). Layer 2 (D9)
+stays designed, not built.
 
 **Owns:** the `character` skill category (permanent, slotless spellbook entries), the
 capability key an entry can carry, and the lock on campfire Fly.
@@ -350,4 +351,52 @@ All four RULED 2026-11-04 by the PO.
 
 ## 11. Chunk ledgers
 
-(none yet)
+### CE1 + CE2 + CE3 - built together 2026-12-03 `[uncommitted]`, PO-tested locally 2026-12-03
+
+One session, all three chunks (R15), one commit.
+
+**CE1, server.** `skills/character.go`: the `character` category (`IsCharacterEntry`), the
+closed `Capability` enum (`fly` only), `parseCharacterEntry` (maxLevel exactly 1; a capability
+only on an entry; unknown names refused; no effects, no `campTrait`), `SkillComponent.HasCapability`
+(walks the spellbook) and `CapabilityCarriers` (lowest id first). Loader refusals: an entry as a
+kill drop (`mobs/definitions.go`), a recipe result or ingredient (`recipe.go`). Allowed doors:
+`teach_skill`, an ascension pick, a milestone, the SKILL/WIZARD cheats. Both Fly gates ask
+`HasCapability(fly)`: the campfire Fly row is presented locked with the carrier's `SkillID` and a
+`SkillLevel 1` lock reason and its click is refused in `applyGrant` (`sys/interaction.go`), and
+`tryStartFlight` returns without it (`core/input.go`). A campfire `fly` grant resolves its `Skill`
+to the lowest-id carrier at load and hard-fails when none exists (`mobs/interaction.go`).
+Content: `api/skills/wisp-powder.json` (id 185, `packIcon` magic-dust), `api/ascension/wisp-powder.json`
+(ungated) in both stones' `rewards`; the heir derives it at join through `seedBloodlineUnlocks`.
+Pins: `TestContent_EveryCapabilityHasACarrier`, `TestContent_TheFlyCapabilityIsTaughtInPlay`,
+`TestJoinSeedsTheFlyCapability` (first life, heir, persisted rejoin), the ascension census at 9.
+
+**CE2, client.** A Character tab after Campfire (hidden until the first entry, R12), no spend
+controls, no equip selection; the tooltip subtitle is "Character entry" with no level; a
+`SkillLevel` lock of value 1 reads "learn {skill}" (`lock.skill-known`), so the Fly row says
+"Fly - locked: learn Wisp Powder". **PO follow-up 2026-12-03:** the fifth tab overflowed the
+26rem book; the book is now **30rem** [PLACEHOLDER], one tab row in both languages (measured:
+English 362 px, German 411 px of 426).
+
+**CE3, the chain (D12, agent draft, R14).** `light-feet` (L9, Pim → Fennick), `wisp-dust` (L12,
+6 Wisps, back to Fennick), `powder-for-pim` (L12, back to Pim, whose turn-in teaches WispPowder).
+Two-row offer nodes everywhere (a trailing offer on a turn-in breaks
+`TestContent_EveryQuestOfferRowLeavesWithTheAccept`); Pim's root row is `lockedWhenGated`, so a
+low character sees the level-9 signpost. XP by the quest rule: 645 / 1114 / 1114 [PLACEHOLDER].
+`mob.Wisp.name` gained its ICU plural (D24). en + de; the text is a draft for the PO or Annie.
+
+**Findings that outlive the chunk.**
+- `c3-flight-client` had drifted (the fires moved in `world.json`, fresh characters no longer
+  join at `spawnpoint-1`): it now reads fire positions from `world.json` and warps by id. Its
+  remaining reds (0/2a1, 4e, 5c; 6f venue-sensitive; 2b2-2b4 flaky) are the same on a HEAD
+  worktree without CE1 (verify skill, known-inconclusive list).
+- A kill quest's mob needs its plural before the quest is authored (Wisp had none).
+
+**Verified.** Go 40 packages ok, 0 FAIL (DB tests skipped, no schema change) · vitest 2068/0 ·
+typecheck 0 · `extract-english --check` clean · `-validate` 0 findings (main + debug) ·
+`ce3-fly-chain` 11/11 (new, real Wisp kills) · `c3-flight-client` 39/44 (both lock legs pass,
+the rest as HEAD) · `c2a-ascension-site` 49/49 · `ct2-camp-tab` 19/19 (updated to five tabs,
+one row in both languages) · `woods-w123` 13/15 (Illias and Zacharias, untouched) · PO played the
+lock, the chain and the ascension pick locally.
+
+**Schema: DB none · wire none · conf none · content +1 category +1 skill +1 ascension entry, both
+site lists, +3 quests, rows on Gnome1 and Fennick · lang en + de (entry, chain, Wisp plural, 3 UI keys).**

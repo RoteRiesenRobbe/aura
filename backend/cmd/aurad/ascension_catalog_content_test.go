@@ -63,7 +63,8 @@ func TestAscensionCatalog_IsTheAuthoredSeed(t *testing.T) {
 	assert.Equal(t, []string{
 		"Blight", "Envenom", "FrostShield", "Frostbite",
 		"KeenEye", "Lantern", "RimeBurst", "Venomward",
-	}, keys, "eight entries, and the ORDER is the wire contract (sorted by unlock key)")
+		"WispPowder", // plan-character-entries D6, ungated
+	}, keys, "nine entries, and the ORDER is the wire contract (sorted by unlock key)")
 
 	// One entry per mechanism, and no more: a fourth gated entry would mean the
 	// catalog's default became "locked", which D14's empty state reads as an
@@ -141,17 +142,17 @@ func TestAscensionSites_OfferExactlyWhatTheCatalogHolds(t *testing.T) {
 // assertion the unit tests cannot make: they stub the catalog, and this is the
 // authored one served through the node that authored the list (C3).
 //
-// A first life at the cap sees five rows it can take and three it cannot, each
+// A first life at the cap sees six rows it can take and three it cannot, each
 // locked row naming its own wall with this player's progress in it. ⚑ And D14's
 // "ascend with no gift" row must NOT be there: it is offered only when nothing
 // is pickable, so its presence beside five real choices would mean the filter
-// had come apart.
-func TestAscensionCatalog_AFirstLifeSeesFivePickableAndThreeLocked(t *testing.T) {
+// had come apart. (Six since WispPowder, plan-character-entries D6.)
+func TestAscensionCatalog_AFirstLifeSeesSixPickableAndThreeLocked(t *testing.T) {
 	catalog, mobsRegistry := loadedCatalog(t)
 	source := sys.NewAscensionRows(catalog, appearance.Catalog{})
 
 	rows := source.PresentRows(catalogRowsNode(t, mobsRegistry, "AscensionStone"), newCatalogLearner())
-	require.Len(t, rows, 8, "no empty-pick row while real choices are on screen (D14)")
+	require.Len(t, rows, 9, "no empty-pick row while real choices are on screen (D14)")
 
 	var locked []string
 	pickable := 0
@@ -164,7 +165,7 @@ func TestAscensionCatalog_AFirstLifeSeesFivePickableAndThreeLocked(t *testing.T)
 		assert.Empty(t, row.Reply, "a locked row is inert on both ends")
 		locked = append(locked, row.Text)
 	}
-	assert.Equal(t, 5, pickable)
+	assert.Equal(t, 6, pickable)
 	require.Len(t, locked, 3)
 
 	// The gate is NAMED and its progress composed per player (D18): a locked row
@@ -211,6 +212,7 @@ func (l *catalogLearner) BloodlineAscensions() int             { return 0 }
 func (l *catalogLearner) AccountID() int64                     { return 0 }
 func (l *catalogLearner) CeremonyDraft() *skills.CeremonyDraft { return &l.draft }
 func (l *catalogLearner) AppearanceOwned() []uint16            { return nil }
+func (l *catalogLearner) HasCapability(skills.Capability) bool { return false }
 
 // --- the memorial's content (plan-ascension.md C3 step 6, D11) ---
 
