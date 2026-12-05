@@ -56,6 +56,13 @@ func TestReadConfig_MobDifficultyDefaults(t *testing.T) {
 	})
 }
 
+// The death XP loss is a toggle, off unless a conf says otherwise
+// (PO 2026-12-05).
+func TestReadConfig_DeathXPLossDefaultsOff(t *testing.T) {
+	assert.False(t, readConf(t, `{"game":{}}`).Game.Player.DeathXPLoss)
+	assert.True(t, readConf(t, `{"game":{"player":{"deathXPLoss":true}}}`).Game.Player.DeathXPLoss)
+}
+
 // plan-playtest-versions.md D8 (PV2b): version A is a conf WITHOUT the crowd
 // keys. The per-attacker step and the cap stay 0 (crowd resistance off). A
 // conf still naming PV2's retired crowdWindow parses (unknown keys warn).

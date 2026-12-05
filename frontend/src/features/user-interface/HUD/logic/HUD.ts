@@ -435,8 +435,8 @@ export function pulseAuraMetronome() {
 
 // updateBarTexts renders the absolute numbers over the HUD bars each tick:
 // Focus as current/max, XP as within-level progress toward the next level
-// (server-authoritative — resets to 0/needed on level-up and on the death XP
-// penalty).
+// (server-authoritative — resets to 0/needed on level-up, and on death only
+// while game.player.deathXPLoss is on; off since 2026-12-05).
 //
 // Both bars carry an explicit prefix. The XP one came from feedback pass B
 // item 5 (the playtester did not recognise the bare "12/40" as an experience

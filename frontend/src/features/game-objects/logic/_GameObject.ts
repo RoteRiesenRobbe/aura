@@ -8,7 +8,7 @@ import {radians} from "../../common/logic/Types";
 import {GameSetupEvent, ISubscriptionToken, PrerenderEvent} from "../../core/logic/Events";
 import {IGame} from "../../core/logic/IGame";
 import * as TextDisplay from '../../../client-data/TextDisplay';
-import {BRAND, cssHex} from '../../../client-data/Theme';
+import {BRAND, cssHex, XP_COLOR} from '../../../client-data/Theme';
 import * as DarknessOverlay from '../../darkness/logic/DarknessOverlay';
 import {
     FloatingLane, FloatingNumberKind, freeSlotY, laneAnchorX, laneFor, laneX, lanesSeenBy,
@@ -64,13 +64,22 @@ const FLOATING_NUMBER_COLORS: Record<FloatingNumberKind, number> = {
     damage: 0xFF4D4D,
     crit: 0xFFB84D,
     heal: 0x4DFF88,
-    xp: 0xFFD700,
+    xp: XP_COLOR,
     cost: 0x4D9EFF,
 };
 
 // Crit numbers render this much larger than regular floating numbers
 // (bare styling — the step-8 UI pass polishes it).
 const CRIT_SIZE_FACTOR = 1.8;
+
+// "+N XP" in the XP bar's color, half again as big and half again as long on
+// screen as the other numbers (PO 2026-12-05), so a kill's reward is noticed.
+// [PLACEHOLDER]
+const XP_SIZE_FACTOR = 1.5;
+const XP_DURATION_FACTOR = 1.5;
+
+// How long a floating text rises and fades, in ms.
+const FLOATING_TEXT_MS = 900;
 
 // The floating "Immune" label (plan-immune-feedback.md, D3): grey and
 // normal-sized, so a fully mitigated hit reads as a non-event where a red
@@ -517,8 +526,11 @@ export abstract class GameObject {
     showFloatingNumber(value: number, kind: FloatingNumberKind) {
         if (value <= 0) return;
         const sign = (kind === 'damage' || kind === 'crit' || kind === 'cost') ? '-' : '+';
-        const label = sign + value + (kind === 'xp' ? ' XP' : '');
-        this.showFloatingText(label, FLOATING_NUMBER_COLORS[kind], kind === 'crit' ? CRIT_SIZE_FACTOR : 1, laneFor(kind));
+        const xp = kind === 'xp';
+        const label = sign + value + (xp ? ' XP' : '');
+        const sizeFactor = kind === 'crit' ? CRIT_SIZE_FACTOR : xp ? XP_SIZE_FACTOR : 1;
+        this.showFloatingText(label, FLOATING_NUMBER_COLORS[kind], sizeFactor, laneFor(kind),
+            xp ? FLOATING_TEXT_MS * XP_DURATION_FACTOR : FLOATING_TEXT_MS);
     }
 
     // Floating texts per lane still on screen, so a new one never spawns over
@@ -529,7 +541,8 @@ export abstract class GameObject {
     // General rising, fading text over the entity — the floating-number
     // animation with a free label/color (first non-number use: the campfire
     // "bound" feedback, chunk 4). Word labels default to the centre lane.
-    showFloatingText(label: string, color: number, sizeFactor: number = 1, lane: FloatingLane = 'center') {
+    showFloatingText(label: string, color: number, sizeFactor: number = 1, lane: FloatingLane = 'center',
+                     durationMs: number = FLOATING_TEXT_MS) {
         if (Game === null) return;
 
         // Swallowed by unlit darkness, exactly like mob name plates
@@ -545,7 +558,7 @@ export abstract class GameObject {
         // position instead would put the test right at the edge of that small
         // self-light and make the player's own feedback flicker on geometry.
         //
-        // Once at spawn rather than per frame: the rise lasts 900 ms, well
+        // Once at spawn rather than per frame: the rise lasts about a second, well
         // under the time a light needs to travel a meaningful distance — and
         // testing here means the Text is never built in the first place.
         if (DarknessOverlay.isHidden(this.shape.position.x, this.shape.position.y)) {
@@ -584,7 +597,6 @@ export abstract class GameObject {
         text.position.set(startX, startY);
         layer.addChild(text);
 
-        const durationMs = 900;
         const risePx = this.size * 1.5;
         const start = performance.now();
         const animate = () => {

@@ -233,13 +233,29 @@ func TestSaveOnDisconnect(t *testing.T) {
 	assert.Equal(t, int64(77), saves.last(t).Experience)
 }
 
-// TestSaveOnDeathPersistsThePostDeathNumbers.
+// TestDeathKeepsXPWhileTheLossIsOff: the death XP loss is behind
+// game.player.deathXPLoss and off by default (PO 2026-12-05: the loss on death
+// is the respawn somewhere else). A death saves the XP the player had.
+func TestDeathKeepsXPWhileTheLossIsOff(t *testing.T) {
+	s, g := newStateFixture(t)
+	saves := withSaves(s)
+	p := joinPlayer(t, s, g, newFakeClient(), "Barney")
+	p.SetProgression(model.PlayerProgression{Level: 4, Experience: 999999})
+
+	kill(t, s, p)
+
+	require.NotEmpty(t, saves.saved)
+	assert.Equal(t, int64(999999), saves.last(t).Experience, "no XP is lost on death")
+}
+
+// TestSaveOnDeathPersistsThePostDeathNumbers, with the death XP loss on.
 //
 // ⚑ Death routes through the same removal fan-out as a disconnect, AFTER
 // LoseCurrentLevelExperience has run. Saving the pre-death numbers would hand a
 // player their lost XP back for the price of a crash.
 func TestSaveOnDeathPersistsThePostDeathNumbers(t *testing.T) {
 	s, g := newStateFixture(t)
+	g.cfg.PlayerConfig.DeathXPLoss = true
 	saves := withSaves(s)
 	p := joinPlayer(t, s, g, newFakeClient(), "Barney")
 	p.SetProgression(model.PlayerProgression{Level: 4, Experience: 999999})

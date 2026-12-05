@@ -253,6 +253,10 @@ type PlayerConfig struct {
 	// passive stat and any skill-authored chance. Read in sys.rollHitDamage's
 	// apply sites.
 	CritChance float32
+
+	// DeathXPLoss: a death drops the XP inside the current level. Off by
+	// default (PO 2026-12-05); read in sys.handleDeath.
+	DeathXPLoss bool
 }
 
 // Contains reports whether a world position falls inside this zone's rectangle.

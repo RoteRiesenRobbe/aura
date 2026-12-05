@@ -84,6 +84,20 @@
     }
 
   }
+
+  // The XP fill sweeps up slowly, so a glance down after a kill still catches
+  // it (PO 2026-12-05) [PLACEHOLDER 1.2s]. Rises only: ProgressFill drops
+  // `.rising` on a fall, and a level-up's drop jumps instead of draining
+  // backwards. The fill draws ABOVE the yellow gain highlight, so the purple
+  // visibly eats into it; the text stays on top (z-index 2).
+  > #xpBar > .indicator {
+    position: relative;
+    z-index: 1;
+  }
+
+  > #xpBar.rising > .indicator {
+    transition: scale 1.2s ease-out;
+  }
 }
 
 #healthBar {
@@ -115,7 +129,7 @@
   .ink-bar-well();
 
   > .indicator {
-    background: linear-gradient(180deg, #7b4bb5, #5b2f91);
+    background: linear-gradient(180deg, @xp-color, #5b2f91);
   }
 }
 

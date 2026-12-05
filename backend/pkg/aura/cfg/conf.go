@@ -90,6 +90,12 @@ type Config struct {
 			// chance and the critChance passive stat add on top.
 			CritChance float32 `json:"critChance"`
 
+			// DeathXPLoss turns on the death penalty that drops the XP
+			// gathered inside the current level (never a level). Absent →
+			// false: OFF by PO ruling 2026-12-05, the loss on death is the
+			// respawn at another place.
+			DeathXPLoss bool `json:"deathXPLoss"`
+
 			// MaxAliveCharacters is how many characters an account may have
 			// alive at once — the character-select slot count (8a chunk 1c).
 			// [PLACEHOLDER 3]

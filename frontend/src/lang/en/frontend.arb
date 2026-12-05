@@ -594,7 +594,7 @@
   "@help.darkness.heading": {
     "description": "HUD: text of the <h3> element in #help in #gameUI."
   },
-  "help.dying.body": "At zero Focus you die and respawn, losing the XP you had gathered toward your next level.",
+  "help.dying.body": "At zero Focus you die and respawn at the campfire you are bound to.",
   "@help.dying.body": {
     "description": "HUD: text of the <p> element in #help in #gameUI."
   },

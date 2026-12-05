@@ -31,6 +31,7 @@ func Config(conf *cfg.Config) Configuration {
 		g.PlayerConfig.LevelUpXPGrowthFactor = conf.Game.Player.LevelUpXPGrowthFactor
 		g.PlayerConfig.SkillPointsPerLevel = conf.Game.Player.SkillPointsPerLevel
 		g.PlayerConfig.CritChance = conf.Game.Player.CritChance
+		g.PlayerConfig.DeathXPLoss = conf.Game.Player.DeathXPLoss
 
 		// Copied raw: CombatConfig's accessors normalize the zero value, so
 		// defaulting here as well would be the same knob enforced two ways.

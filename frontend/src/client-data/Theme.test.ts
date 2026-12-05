@@ -7,6 +7,7 @@ import {
     LAND_COLOR,
     LEVEL_UP_GOLD,
     OVERHEAD_BAR_SHIELD_FILL,
+    XP_COLOR,
     cssHex,
 } from './Theme';
 
@@ -51,6 +52,10 @@ describe('Theme ↔ variables.less pins (C6)', () => {
 
     it('pins @gold-levelup to Theme.LEVEL_UP_GOLD', () => {
         expect(lessValue('gold-levelup').toLowerCase()).toBe(cssHex(LEVEL_UP_GOLD));
+    });
+
+    it('pins @xp-color to Theme.XP_COLOR', () => {
+        expect(lessValue('xp-color').toLowerCase()).toBe(cssHex(XP_COLOR));
     });
 
     it('pins @focus-color to Theme.FOCUS_COLOR_CSS (the keyword, not a hex)', () => {

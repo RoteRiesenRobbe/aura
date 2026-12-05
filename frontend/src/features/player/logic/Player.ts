@@ -227,6 +227,7 @@ export class Player {
 
 
 // Level-up overhead flash: gold matching the banner's unlock/levelup color,
-// crit-sized so it pops over the simultaneous +XP number.
+// crit-sized. ⚑ The +XP number beside it is 1.5× since 2026-12-05, so the
+// two now read nearly the same size.
 const LEVEL_UP_COLOR = LEVEL_UP_GOLD;
 const LEVEL_UP_SIZE_FACTOR = 1.6;

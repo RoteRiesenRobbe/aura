@@ -1236,7 +1236,11 @@ func (s *ConnectionStateSystem) handleDeath(p model.PlayerEntity) {
 	client := p.Client()
 	sendObituaryMessage(client)
 	deathspot := p.Position()
-	p.LoseCurrentLevelExperience()
+	// Off by default (PO 2026-12-05): the death penalty is the respawn at
+	// the bound fire, not lost XP.
+	if p.Config().DeathXPLoss {
+		p.LoseCurrentLevelExperience()
+	}
 	name := p.Name()
 	anchor, hasAnchor := s.anchors[client.UUID()]
 	discovered := s.discovered[client.UUID()]
@@ -1607,7 +1611,8 @@ func (s *ConnectionStateSystem) removeFromPlayers(e ecs.BasicEntity) {
 	// §2's disconnect save — the cheap trigger that covers the common case.
 	//
 	// ⚑ DEATH ROUTES THROUGH HERE TOO, and that is wanted rather than tolerated:
-	// handleDeath has already applied LoseCurrentLevelExperience, so this
+	// handleDeath has already applied LoseCurrentLevelExperience (when
+	// game.player.deathXPLoss is on), so this
 	// persists the post-death numbers. Saving the pre-death ones would hand a
 	// player their lost XP back for the price of a crash.
 	s.saveCharacter(p)

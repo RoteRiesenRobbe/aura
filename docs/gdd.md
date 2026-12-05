@@ -163,14 +163,16 @@ At resource = 0:
 - **Respawn** at the last visited **fixed world campfire** (the graveyard
   equivalent, part of world design — sharpened 2026-07-10). Player-placed
   recovery points are **never** respawn points: the walk-back is a core
-  death penalty (alongside the XP loss below), and player respawn points
+  death penalty (since 2026-12-05 the ONLY one, see below), and player respawn points
   would make boss encounters corpse-zergable.
 - **Revive** is a rare, high-level ability (§4 Base Auras, Appendix A):
   dying deep in the world means walking back from the last world campfire —
   or a player with Revive brings you back. That makes Revive one of the most
   valuable social abilities instead of devaluing it with player respawn
   points.
-- **XP loss** within the current level (back to 0 XP inside the current level — no level-down)
+- ~~**XP loss** within the current level (back to 0 XP inside the current level, no level-down)~~:
+  **OFF by PO ruling 2026-12-05**: there is no loss on death, the loss is the respawn at another
+  place. The mechanism stays behind the conf toggle `game.player.deathXPLoss` (absent = off).
 - No hardcore death, no gear loss
 
 Since death has the same effect on XP progress as a respec, you can respec for free right after dying (see section 5).

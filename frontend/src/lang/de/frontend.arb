@@ -117,7 +117,7 @@
   "help.costs.heading": "Kosten",
   "help.darkness.body": "Manche Gegenden sind dunkel. Bring eine Lichtaura mit oder jemanden, der sie trägt, während du den Schaden übernimmst. Füreinander Rollen zu übernehmen ist so gewollt. Es gibt kein PvP.",
   "help.darkness.heading": "Dunkle Orte und andere Spieler",
-  "help.dying.body": "Bei null Kraft stirbst du und erscheinst wieder, verlierst aber die EP, die du für deine nächste Stufe gesammelt hattest.",
+  "help.dying.body": "Bei null Kraft stirbst du und erscheinst an deinem gebundenen Lagerfeuer wieder.",
   "help.dying.heading": "Sterben",
   "help.equipping.body": "Öffne das Zauberbuch (B), klicke eine Fertigkeit an, dann einen Platz oder seine Taste. Nicht im Kampf.",
   "help.equipping.heading": "Ausrüsten",

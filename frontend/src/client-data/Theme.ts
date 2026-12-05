@@ -22,6 +22,9 @@ export const BRAND = 0xe37313;
 // two should unify is a recorded UI-pass follow-up.
 export const LEVEL_UP_GOLD = 0xffd75e;
 
+// The XP bar's fill and the floating "+N XP" number (LESS: @xp-color).
+export const XP_COLOR = 0x7b4bb5;
+
 // Focus, the resource bar's own fill (LESS: @focus-color). The CSS KEYWORD on
 // both sides, not a hex literal, so tooltip cost lines match the bar exactly.
 export const FOCUS_COLOR_CSS = 'crimson';
