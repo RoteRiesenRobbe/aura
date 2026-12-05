@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R28 RULED (R27 supersedes half of R21) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. Next: VS3 after CW (the coworker's `world.json` pass, §5.5, R28).** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R28 RULED (R27 supersedes half of R21) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. Next: VS3 after CW (the coworker's `world.json` pass, §5.5, R28), with SH (skill homes + city trainers, §5.6, R36-R41) between them.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -172,6 +172,23 @@ The two wolf quests can share kills; if they do, the total is 14,699 (still 14).
 - **R28 (2026-11-22) - HUD is pulled forward to third, before the coworker** (PO: "I want
   to pull hud forward to before the coworker. so it would be number 3"). HUD and Words swap
   numbers (HUD = PF3, Words = PF4) and the coworker's pass starts after PF3.
+- **R36 (2026-12-05) - Two trainers in the City, gated 8 to 13** [PLACEHOLDER]: the last run
+  reached the city at about 12 and ended at 13; Pim draws players there from 9. Details §5.6.
+- **R37 (2026-12-05) - The fire trainer is the Emberkeeper**, placed in the City: Firebolt 8,
+  Ignite 9, Fire Ward 11, Immolate 12, Fire Shield 13; Bind Elemental leaves his list (no
+  elementals in the slice); his `bandits-at-the-shrine` counts the Bluff's Bandits.
+- **R38 (2026-12-05) - The second trainer teaches nature, not lightning** (PO: "make it a
+  nature trainer, focused on nature damage"; the game has no lightning damage type). A new
+  NPC: Lightning Strike 8, Thorns 10, Entangling Roots 11, Blight 12, Nature's Swiftness 13.
+  No retag (Wild stays physical), no Rejuvenation. Blight is taught although it is also a
+  stone gift; D8 reviews that entry.
+- **R39 (2026-12-05) - Skill homes through existing NPCs and quests:** Revive at Lionett (6),
+  Sanctuary at the Hermit (12), Onward on `crabs-in-the-hammocks`, Strong on `the-alpha-bear`,
+  Taunt at Henrik (8); these close R25's two re-homes. Tough drops from the Bear (about 20 %),
+  which opens Barrier with Hardy.
+- **R40 (2026-12-05) - The Shaman is placed** beside R33's Dire Wolf pack in the Deep Woods:
+  Recover 4, Summon Totem 5 and `dire-wolves-at-the-camp` come with him.
+- **R41 (2026-12-05) - No Lantern quest:** `the-lost-lamp` stays without a giver for now.
 
 ## 3. Design
 
@@ -391,6 +408,7 @@ edits in one commit; the file goes to CW once PF3 is pushed (R28). Commit the ge
 | **CW Coworker: levels, density, placement** | F23 (placement), F24, F35, F45, F46, F47, F48, F49, F50, F51 | §5.5; manual, in their own sessions | L | full (map) | content + zone |
 | **VS3 Tuning** | F36, F37, F44, the stone to 16 (R20) | Needs CW's final levels | M | full (conf) | conf `killXP.base` · content quest levels |
 | **PF7 Teachers on the map** | F53 | Optional; needs a small design first | M | full | DB none (`quests.talkedTo` exists) · wire + |
+| **SH Skill homes and city trainers** | R36-R41 (feedback 2026-12-05) | §5.6; after CW (one `world.json` writer), before VS3 (it adds quest XP and power) | M | full (map) | DB none · wire none (the new NPC reuses an entityType) · conf none · content +1 mob, ~9 mob files · zone +3 spawns · lang en + de |
 
 **PF1**
 - **Step 0, main is red:** `TestContent_CrossValidatesWithNothingUnreachable` fails since
@@ -570,6 +588,42 @@ Baseline `bc58a9cb` (its moves kept the road counts as they were). `23060f46` mo
 | F51 | More beach crabs | 6 (the quest asks for 8) |
 | found | | the new bog patch at (-100.6, 101.7) lies on about 2 units of road; before the map fix no road centre was in a bog |
 | found | | one Dire Wolf in the woods for a quest that asks for 4 |
+
+### 5.6 SH: skill homes and the city trainers (PO 2026-12-05, R36-R41)
+
+**Census (2026-12-05, session scratchpad script; D2 makes it a tool).** Of 96 player skills
+about 30 are reachable in the slice. Not candidates: the test rigs (Omni ×3, Overcharge),
+Recall (free on the utility bar), the 11 recipe results, the stone-only gifts. **CW brings
+three for free** if its Bluff gets the Bandit Pyromancer (Nova Burst) and the Elite Bandit
+(Damage Burst, Fade): check after CW, do not place them twice.
+
+| Skill | Home | Gate / chance [PLACEHOLDER] | Kind of change |
+|---|---|---|---|
+| Firebolt, Ignite, Fire Ward, Immolate, Fire Shield | Emberkeeper, placed in the City | 8 / 9 / 11 / 12 / 13 | teach rows reworked, Bind Elemental row removed, 1 spawn |
+| Lightning Strike, Thorns, Entangling Roots, Blight, Nature's Swiftness | new nature trainer in the City | 8 / 10 / 11 / 12 / 13 | new mob (reuse an entityType, PONETI bust), 1 spawn |
+| Revive | Lionett | 6 | teach row |
+| Sanctuary | Hermit | 12 | teach row |
+| Onward | `crabs-in-the-hammocks` turn-in (Captain Brack) | quest 14 | teach grant on the turn-in |
+| Strong | `the-alpha-bear` turn-in (Fritz) | quest 10 | teach grant on the turn-in |
+| Taunt | Henrik | 8 | teach row |
+| Tough | Bear drop | about 20 % | `unlocks` entry; opens Barrier (Hardy 3 + Tough 3) |
+| Recover, Summon Totem | Shaman, placed by the Deep Woods Dire Wolf pack (R33) | 4 / 5 (as authored) | 1 spawn |
+
+**Combinations after SH:** Paladin, Suppression, Barrier, Wildfire (Ignite 3 + Immolate 5):
+4 of 11, up from 2.
+
+**Watch:**
+- The Shaman's quest asks for 6 Dire Wolves; the slice has 5 after CW (the pack of 4 and
+  Brackenfold's one), so it needs respawns. Lower the count or accept it at the look.
+- The Emberkeeper's `_comment` and his quest's `_comment` cite old coordinates and counts:
+  rewrite them as authoring notes. His Torch row is not part of R37: keep or drop it with
+  the roadmap's open "the new Torch has no role" call.
+- `bandits-at-the-shrine` (6 Bandits, level 12) and the two new quest rewards add XP and
+  power before VS3; VS3's replay counts them.
+- Strong and Taunt remove two "no source" notes (PF2's ledger, R25); Hold the Line still
+  needs Call for Aid, which stays out.
+- The new NPC's name and lines are drafts for Annie or the PO; English in `api/lang/en/`,
+  German in the same change.
 
 ## 6. Test strategy
 
