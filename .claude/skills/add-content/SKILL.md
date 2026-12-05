@@ -54,7 +54,11 @@ the bottom. Trust the code over the manual if a path has drifted.
   level-1 mark that may carry a `capability`** (`fly` opens campfire flight;
   plan-character-entries D1-D4): granted by a quest/NPC `teach_skill`, an
   ascension pick or a milestone, refused as a kill drop or in a recipe. Rules
-  in the manual's "Character entries" section.
+  in the manual's "Character entries" section. Since CE5 a gate may ask for a
+  capability: `{"kind": "capability", "capability": "fly"}` (has-only, no
+  `skill`/`value`; the wall names the lowest-id carrier; a capability nothing
+  carries fails the load), and a grant kind that needs one declares it in Go
+  (`GrantKind.RequiredCapability`), never in content.
 - **A skill with no `visual` draws no LAYER** (`plan-skill-vfx.md` C2a + C2b +
   C3a, PO 2026-09-19/20/21). The old cadence-derived slash/fire lever
   (`hitStyle`) is deleted end to end and no engine fallback replaced it, so
@@ -239,7 +243,10 @@ the bottom. Trust the code over the manual if a path has drifted.
 - **A new/changed mob, quest, faction, recipe, or milestone field or
   validation rule needs `tools/content-editor/` updated by hand** (`docs/manual-content-authoring.md`
   "Known hand-sync points"): `validate.mjs` (the JS port of the Go rule),
-  `public/app.js` (the form field), and the README's scope section. The editor
+  `public/app.js` (the form field), and the README's scope section. ⚑ The
+  condition KINDS are no longer typed there: both read
+  `api/interaction-vocabulary.json` (regenerate it, see the verification tail);
+  a new kind still needs its form row and validator case by hand. The editor
   reads `api/` fresh off disk, so it never crashes on an unrecognized field —
   it just silently can't author or validate it, which only surfaces as "why
   didn't the editor warn me about this."
@@ -329,6 +336,15 @@ at HEAD (this bit C2 — "Part 1 never bumped the pinned count"). After adding:
 
 1. **Build:** `make -C backend build` (Go/`.fbs`/embedded change), **or**
    `-content ../api` + server restart for JSON-only edits.
+   **Generated fixtures, next to `-validate`:** a new skill category, top-level
+   key, effect key or capability needs
+   `UPDATE_SKILL_VOCABULARY=1 go test -count=1 ./pkg/aura/skills/`, and a new
+   condition kind needs
+   `UPDATE_INTERACTION_VOCABULARY=1 go test -count=1 ./pkg/aura/items/mobs/`
+   (both from `backend/`); commit `api/skill-vocabulary.json` /
+   `api/interaction-vocabulary.json`, or the Go pins and the editor smoke
+   (`node tools/content-editor/smoke.mjs`) go red. Then
+   `./aurad -validate -content ../api` (after `make -C backend cp-defs`).
 2. **Test:** `cd backend && go test -timeout 60s ./...` — the pins live here; a
    stale pin = red suite. Run `-race` on the affected packages for logic.
 3. **Boot-count check:** restart and confirm each `Loaded … definitions count=`

@@ -33,7 +33,7 @@ func campfireInteraction() *mobs.Interaction {
 	row := func(text string, kind mobs.GrantKind) mobs.InteractionOption {
 		g := mobs.InteractionGrant{Kind: kind, Line: text + "."}
 		if kind == mobs.GrantFly {
-			g.Skill = wispPowder // resolved at load (mapGrant)
+			g.Carrier = wispPowder // resolved at load (mapGrant)
 		}
 		return mobs.InteractionOption{Text: text, Grants: []mobs.InteractionGrant{g}}
 	}

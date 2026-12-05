@@ -199,6 +199,8 @@ func (testWorld) GetByName(name string) (*skills.SkillDefinition, error) {
 	return nil, fmt.Errorf("no skill %q", name)
 }
 
+func (testWorld) All() []*skills.SkillDefinition { return nil }
+
 func (testWorld) ResolveSpecies(name string) (mobs.MobID, error) {
 	if name == "Wolf" {
 		return 12, nil

@@ -30,7 +30,6 @@ function el(tag, props = {}, children = []) {
 }
 
 const QUEST_SENTINELS = ['not_started', 'completed', 'running', 'not_completed'];
-const CONDITION_KINDS = ['minLevel', 'quest_at_stage', 'bloodline_ascensions', 'kills_this_life'];
 const GRANT_KINDS = ['teach_skill', 'offer_quest', 'advance_quest', 'grant_xp', 'travel_to', 'bind_restock', 'restock', 'fly'];
 const ROW_KINDS = ['', 'ascension_catalog', 'memorial_names', 'ascension_looks'];
 const OBJECTIVE_KINDS = ['kill', 'harvest', 'talk_to', 'reach'];
@@ -110,7 +109,17 @@ function idx() {
     skillMaxLevels: state.skillMaxLevels,
     recipes: state.recipes,
     sharedPhrases: state.sharedPhrases,
+    ...validatorVocabulary(),
   });
+}
+// The generated condition kinds and capability names (plan-character-entries
+// D15/D16), served by /api/data: the browser's half of vocabulary.mjs's
+// readValidatorVocabulary, so the form and the validator read one list.
+function validatorVocabulary() {
+  return {
+    conditionKinds: state.interactionVocabulary?.conditionKinds || [],
+    capabilities: state.skillVocabulary?.capabilities || [],
+  };
 }
 function factionDisplayName(name) {
   if (!name) return 'Hostile';
@@ -377,6 +386,7 @@ async function loadAll() {
   state.milestones = data.milestones;
   state.skills = data.skills;
   state.skillVocabulary = data.skillVocabulary;
+  state.interactionVocabulary = data.interactionVocabulary;
   state.skillIcons = data.skillIcons || {};
   state.skillFxBodies = data.skillFxBodies || [];
   if (data.skillFxPalette) state.skillFxPalette = data.skillFxPalette;
@@ -1230,8 +1240,8 @@ function conditionsSection(node, onChange) {
 
 function conditionRow(node, c, ci, onChange) {
   const wrap = el('div', { class: 'condition-row' });
-  wrap.appendChild(select(CONDITION_KINDS, c.kind, (v) => {
-    for (const k of ['value', 'quest', 'stage', 'species']) delete c[k];
+  wrap.appendChild(select(validatorVocabulary().conditionKinds, c.kind, (v) => {
+    for (const k of ['value', 'quest', 'stage', 'species', 'skill', 'capability']) delete c[k];
     c.kind = v; onChange();
   }, null, 'col-fixed-md'));
   if (c.kind === 'minLevel' || c.kind === 'bloodline_ascensions') {
@@ -1245,6 +1255,12 @@ function conditionRow(node, c, ci, onChange) {
   } else if (c.kind === 'kills_this_life') {
     wrap.appendChild(select(['', ...state.mobs.map((m) => m.raw.name)], c.species || '', (v) => { c.species = v; onChange(); }, (v) => v || '— species —'));
     wrap.appendChild(numberInput(c.value || 0, (v) => { c.value = v; onChange(); }, 'count'));
+  } else if (c.kind === 'skill_level') {
+    wrap.appendChild(select(['', ...[...state.skillNames].sort()], c.skill || '', (v) => { c.skill = v || undefined; onChange(); }, (v) => v || '— skill —'));
+    wrap.appendChild(numberInput(c.value || 0, (v) => { c.value = v; onChange(); }, 'level'));
+  } else if (c.kind === 'capability') {
+    // Has-only (plan-character-entries D14): the name is the whole condition.
+    wrap.appendChild(select(['', ...validatorVocabulary().capabilities], c.capability || '', (v) => { c.capability = v || undefined; onChange(); }, (v) => v || '— capability —'));
   }
   wrap.appendChild(el('button', { class: 'danger', onclick: () => { node.conditions.splice(ci, 1); onChange(); } }, '×'));
   return wrap;

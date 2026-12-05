@@ -22,6 +22,8 @@ const testThorns = skills.SkillID(7)
 
 type lookWorld struct{}
 
+func (lookWorld) All() []*skills.SkillDefinition { return nil }
+
 func (lookWorld) GetByName(name string) (*skills.SkillDefinition, error) {
 	if name == "Thorns" {
 		return &skills.SkillDefinition{ID: testThorns, Name: "Thorns", MaxLevel: 30}, nil

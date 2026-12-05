@@ -10,6 +10,10 @@ since have been closed. The authoritative full ledgers remain the plan-doc
 
 Entries are in the order they appeared (newest first, as of 2026-08-03).
 
+*(2026-12-05, the CE4 + CE5 wrap: the PLAYTEST VERSIONS B retune entry fell off the cap of three and moved here verbatim.)*
+
+- **Prior: PLAYTEST VERSIONS, B retuned + the live crowd check** ✅ DONE 2026-11-29, conf only, LIVE as `da673e13` (ledger: `docs/plan-playtest-versions.md` §11 "B retune"): B = damage 1.0, HP 1.3, crowd 0.05 / cap 0.25 [PLACEHOLDER]. Live check with 1-20 bot players: the rule and cap hold; 20 players = 47 % of a core. 1.3 is a PO pick past the sim bar. Tool: loadbot `-watch` (`devops/loadtest.md`); `crowd1128a_*` rows on live. **Schema: none · conf values only.**
+
 *(2026-12-03, the CE1-CE3 wrap: the PLAYTEST VERSIONS PV3 entry fell off the cap of three and moved here verbatim.)*
 
 - **Prior: PLAYTEST VERSIONS PV3, the swap runbook + the rehearsal** ✅ DONE 2026-11-28 `210da90d`, docs + one harness, no production code (ledger: `docs/plan-playtest-versions.md` §11 PV3): the swap runbook lives in `docs/plan-playtest-deploy.md` "Version swap (A ↔ B)" (B's block ready to paste, A = no `mob` block, a full deploy never `--content-only`, the `🎚️ tuning knobs` line tells A from B), linked from VS D9. Rehearsed locally A → B → A on port 2100 with one character (new `pv3-rehearsal.mjs`): median hit taken 8 → 10 → 8, B's wolf pools above A's ±10 % band. ⚑ Live went to B (17:47 UTC, `464f23a4`) before the runbook was written. **Schema: none.** Verified: knobs read right on all three boots, 0 ERROR · `pv2-crowd` 7/0/0 on B (third run; a join hang and a setup failure under host load before it).

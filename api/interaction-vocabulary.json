@@ -1,0 +1,11 @@
+{
+  "_comment": "GENERATED FILE, do not hand-edit: written by `UPDATE_INTERACTION_VOCABULARY=1 go test -count=1 ./pkg/aura/items/mobs/` (backend/pkg/aura/items/mobs/vocabulary_test.go), which is its single writer. Read by tools/content-editor (app.js, validate.mjs) for the condition kinds a gate may author. Not loaded by the game.",
+  "conditionKinds": [
+    "bloodline_ascensions",
+    "capability",
+    "kills_this_life",
+    "minLevel",
+    "quest_at_stage",
+    "skill_level"
+  ]
+}

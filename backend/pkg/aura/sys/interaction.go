@@ -1121,6 +1121,15 @@ func presentOptions(in *mobs.Interaction, node *mobs.InteractionNode, p learner,
 			continue
 		}
 
+		// D13: a row whose kind needs a capability this player lacks is shown
+		// locked, about the entry that would open it. ⚑ Ahead of EVERY
+		// kind-specific branch below (L17), or a gated travel, campfire or
+		// quest row would render open.
+		if g := missingCapability(opt, p); g != nil {
+			rows = append(rows, lockedCapabilityRow(oi, opt, g))
+			continue
+		}
+
 		if len(opt.Grants) == 0 {
 			rows = append(rows, model.ConversationOption{
 				OptionIndex: uint8(oi),
@@ -1166,10 +1175,6 @@ func presentOptions(in *mobs.Interaction, node *mobs.InteractionNode, p learner,
 			g := &opt.Grants[gi]
 			if g.Kind == mobs.GrantTravelTo {
 				rows = append(rows, travelRow(oi, gi, opt, g, travel))
-				continue
-			}
-			if g.Kind == mobs.GrantFly && !p.HasCapability(skills.CapabilityFly) {
-				rows = append(rows, lockedFlyRow(oi, opt, g))
 				continue
 			}
 			if g.Kind.IsCampfireKind() {
@@ -1290,11 +1295,26 @@ func travelRow(oi, gi int, opt *mobs.InteractionOption, g *mobs.InteractionGrant
 	}
 }
 
-// lockedFlyRow is the campfire's Fly row for a character without the fly
-// capability (plan-character-entries D3): greyed, inert, about the entry that
-// would open it (the loader resolves g.Skill to the lowest-id carrier), walled
-// by the skill_level reason the client already words. No new wire field.
-func lockedFlyRow(index int, opt *mobs.InteractionOption, g *mobs.InteractionGrant) model.ConversationOption {
+// missingCapability is the first grant on opt whose kind needs a capability
+// this player lacks (plan-character-entries D13), or nil. present and
+// applyGrant both ask it, once, before any kind-specific branch.
+func missingCapability(opt *mobs.InteractionOption, p learner) *mobs.InteractionGrant {
+	for gi := range opt.Grants {
+		g := &opt.Grants[gi]
+		if need := g.Kind.RequiredCapability(); need != skills.CapabilityNone && !p.HasCapability(need) {
+			return g
+		}
+	}
+	return nil
+}
+
+// lockedCapabilityRow is a row whose kind needs a capability the player lacks
+// (the Fly row, D3/D13): greyed, inert, about the entry that would open it (the
+// loader resolves g.Carrier to the lowest-id carrier), walled by that entry's
+// skill_level reason, which the client already words (R22). The reason comes
+// from the same mapping a `capability` condition uses (LockReasonOf), so the
+// two cannot drift. No new wire field.
+func lockedCapabilityRow(index int, opt *mobs.InteractionOption, g *mobs.InteractionGrant) model.ConversationOption {
 	row := model.ConversationOption{
 		OptionIndex: uint8(index),
 		GrantIndex:  0,
@@ -1302,9 +1322,11 @@ func lockedFlyRow(index int, opt *mobs.InteractionOption, g *mobs.InteractionGra
 		TextID:      opt.ID,
 		Locked:      true,
 	}
-	if g.Skill != nil {
-		row.SkillID = uint16(g.Skill.ID)
-		row.Locks = []model.LockReason{{Kind: model.LockSkillLevel, Skill: uint16(g.Skill.ID), Value: 1}}
+	if g.Carrier != nil {
+		row.SkillID = uint16(g.Carrier.ID)
+		row.Locks = []model.LockReason{model.LockReasonOf(mobs.InteractionCondition{
+			Kind: mobs.ConditionCapability, Capability: g.Kind.RequiredCapability(), SkillID: g.Carrier.ID,
+		})}
 	}
 	return row
 }
@@ -1424,6 +1446,11 @@ func applyGrant(in *mobs.Interaction, p learner, src RowSource, travel travelSea
 	if opt.Grants[0].Kind.IsQuestKind() && grant != 0 {
 		return "", nil, false
 	}
+	// The locked capability row's twin (D13): refused before any kind is
+	// dispatched, for every grant on the option (a bundle pays them all).
+	if missingCapability(opt, p) != nil {
+		return "", nil, false
+	}
 	g := &opt.Grants[grant]
 	switch {
 	case g.Kind == mobs.GrantTeachSkill:
@@ -1431,10 +1458,6 @@ func applyGrant(in *mobs.Interaction, p learner, src RowSource, travel travelSea
 	case g.Kind == mobs.GrantTravelTo:
 		return applyTravel(g, travel)
 	case g.Kind.IsCampfireKind():
-		// The locked Fly row's twin (D3): refused before the seam is asked.
-		if g.Kind == mobs.GrantFly && !p.HasCapability(skills.CapabilityFly) {
-			return "", nil, false
-		}
 		if travel == nil || !travel.Campfire(g.Kind) {
 			return "", nil, false
 		}
@@ -1626,6 +1649,12 @@ func conditionHolds(c mobs.InteractionCondition, p learner) bool {
 	case mobs.ConditionSkillLevel:
 		// An unresolved skill fails closed, the kills_this_life rule above.
 		if c.SkillID == 0 || p.SkillComponent().SkillLevel(c.SkillID) < c.Value {
+			return false
+		}
+	case mobs.ConditionCapability:
+		// Has-only (D14). An unresolved carrier fails closed, the same rule:
+		// the loader makes it unreachable. One spellbook walk (L15).
+		if c.SkillID == 0 || !p.HasCapability(c.Capability) {
 			return false
 		}
 	default:

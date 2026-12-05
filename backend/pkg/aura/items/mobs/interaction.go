@@ -257,11 +257,13 @@ type InteractionGrant struct {
 	LineID string
 	// Skill is the definition resolved at load for GrantTeachSkill — the same
 	// discipline as the skill loadout and the kill unlocks: an unknown name is
-	// a boot failure, never a runtime surprise. GrantFly carries the entry
-	// that opens it (the lowest-id fly carrier, plan-character-entries D3),
-	// which it names on a locked row and never hands over. nil for every
-	// other kind.
+	// a boot failure, never a runtime surprise. nil for every other kind.
 	Skill *skills.SkillDefinition
+	// Carrier is the entry that opens a kind with a RequiredCapability (the
+	// Fly row, plan-character-entries D3/D13): the lowest-id carrier, resolved
+	// at load, which a locked row names and which is never handed over. nil
+	// for every kind that needs no capability.
+	Carrier *skills.SkillDefinition
 
 	// Quest is the quest id an offer/advance drives; FromStage and ToStage are
 	// the branch edge an advance walks (C2). An offer may carry ToStage alone:
@@ -383,6 +385,9 @@ type InteractionCondition struct {
 	// two-field shape as Species for the same reason.
 	Skill   string
 	SkillID skills.SkillID
+	// Capability is ConditionCapability's parsed enum. Skill/SkillID then
+	// name its lowest-id carrier, filled in by ResolveSkillCondition.
+	Capability skills.Capability
 }
 
 // maxAddressableIndex is the highest option/grant index a row can carry (L4,
@@ -457,6 +462,19 @@ func (k GrantKind) IsQuestKind() bool {
 	return k == GrantOfferQuest || k == GrantAdvanceQuest
 }
 
+// RequiredCapability is the capability a player needs before a row of this
+// kind may be taken (plan-character-entries D13); CapabilityNone for every
+// kind that needs none. The loader resolves the kind's carrier onto
+// InteractionGrant.Carrier, and present and apply ask it once, ahead of every
+// kind-specific branch. A new gated kind is one case here; content never names
+// the capability on a grant (D2), so it cannot be forgotten.
+func (k GrantKind) RequiredCapability() skills.Capability {
+	if k == GrantFly {
+		return skills.CapabilityFly
+	}
+	return skills.CapabilityNone
+}
+
 // IsCampfireKind reports whether the kind is one of the campfire rows.
 func (k GrantKind) IsCampfireKind() bool {
 	return k == GrantBindRestock || k == GrantRestock || k == GrantFly
@@ -529,6 +547,14 @@ const (
 	// content, so the name rides the parse and ResolveSkillCondition fills in
 	// SkillID at load.
 	ConditionSkillLevel ConditionKind = "skill_level"
+
+	// ConditionCapability passes while a character entry gives the player
+	// Capability (plan-character-entries D14). Has-only: there is no "lacks"
+	// form, and an else-branch works by node order. Its lowest-id carrier is
+	// resolved onto Skill/SkillID at load, the skill_level shape, so the wall
+	// is that carrier's skill_level reason at value 1 (R22) and a capability
+	// nothing carries fails the load.
+	ConditionCapability ConditionKind = "capability"
 )
 
 // The stage sentinels a quest_at_stage condition may name instead of a stage
@@ -605,6 +631,7 @@ var conditionKinds = map[string]ConditionKind{
 	string(ConditionBloodlineAscensions): ConditionBloodlineAscensions,
 	string(ConditionKillsThisLife):       ConditionKillsThisLife,
 	string(ConditionSkillLevel):          ConditionSkillLevel,
+	string(ConditionCapability):          ConditionCapability,
 }
 
 // ParseConditionKind resolves an authored condition kind.
@@ -786,12 +813,13 @@ type jsonInteractionGrant struct {
 // that literal rather than aspirational — a second authored shape would be a
 // second vocabulary the day either side gained a kind.
 type JSONCondition struct {
-	Kind    string `json:"kind"`
-	Value   int    `json:"value"`
-	Quest   string `json:"quest"`
-	Stage   string `json:"stage"`
-	Species string `json:"species"`
-	Skill   string `json:"skill"`
+	Kind       string `json:"kind"`
+	Value      int    `json:"value"`
+	Quest      string `json:"quest"`
+	Stage      string `json:"stage"`
+	Species    string `json:"species"`
+	Skill      string `json:"skill"`
+	Capability string `json:"capability"`
 }
 
 // ParseCondition resolves and validates one authored condition. The error names
@@ -810,6 +838,28 @@ func ParseCondition(jc JSONCondition) (InteractionCondition, error) {
 		Stage:   jc.Stage,
 		Species: strings.TrimSpace(jc.Species),
 		Skill:   strings.TrimSpace(jc.Skill),
+	}
+	capability := strings.TrimSpace(jc.Capability)
+	if kind != ConditionCapability && capability != "" {
+		return InteractionCondition{}, fmt.Errorf("a %s condition reads no capability - drop the `capability` key", kind)
+	}
+	if kind == ConditionCapability {
+		if capability == "" {
+			return InteractionCondition{}, fmt.Errorf("capability needs a capability, one of %s",
+				strings.Join(skills.CapabilityNames(), "/"))
+		}
+		c, ok := skills.ParseCapability(capability)
+		if !ok {
+			return InteractionCondition{}, fmt.Errorf("capability %q must be one of %s", capability,
+				strings.Join(skills.CapabilityNames(), "/"))
+		}
+		// Has-only (R23): the entry is the whole question. A skill or a value
+		// here would be authored text nothing reads; the carrier is resolved.
+		if cond.Skill != "" || cond.Value != 0 {
+			return InteractionCondition{}, fmt.Errorf("a capability condition takes no skill or value - " +
+				"it passes while any entry carrying the capability is held")
+		}
+		cond.Capability = c
 	}
 	if kind == ConditionSkillLevel {
 		if cond.Skill == "" {
@@ -887,17 +937,28 @@ func parseGate(jcs []JSONCondition, mode string, sr SkillNamer) (Gate, error) {
 }
 
 // SkillNamer is the narrow half of skills.Registry a skill_level condition
-// resolves against.
+// resolves against; All lets a capability condition find its carriers.
 type SkillNamer interface {
 	GetByName(name string) (*skills.SkillDefinition, error)
+	All() []*skills.SkillDefinition
 }
 
 // ResolveSkillCondition fills in a skill_level condition's SkillID, and
 // refuses a skill no file defines or a level past the skill's cap (a gate that
-// never opens). Every other kind passes through untouched, so each surface
-// that parses conditions calls it on every one: dialogue nodes, ascension
-// entries and appearance items.
+// never opens). A capability condition gets its lowest-id carrier the same way,
+// and a capability nothing carries is refused for the same reason. Every
+// other kind passes through untouched, so each surface that parses conditions
+// calls it on every one: dialogue nodes, ascension entries and appearance
+// items.
 func ResolveSkillCondition(c *InteractionCondition, r SkillNamer) error {
+	if c.Kind == ConditionCapability {
+		carrier := capabilityCarrier(r, c.Capability)
+		if carrier == nil {
+			return fmt.Errorf("capability %q has no character entry carrying it: a gate that never opens", c.Capability)
+		}
+		c.Skill, c.SkillID = carrier.Name, carrier.ID
+		return nil
+	}
 	if c.Kind != ConditionSkillLevel {
 		return nil
 	}
@@ -940,8 +1001,17 @@ func ResolveCondition(c *InteractionCondition, sk SkillNamer, refs ConditionRefs
 		c.SpeciesID = id
 	case ConditionQuestAtStage:
 		return refs.CheckQuestStage(c.Quest, c.Stage)
-	case ConditionSkillLevel:
+	case ConditionSkillLevel, ConditionCapability:
 		return ResolveSkillCondition(c, sk)
+	}
+	return nil
+}
+
+// capabilityCarrier is the entry a capability gate names: the lowest-id
+// carrier (R22), or nil when nothing carries it.
+func capabilityCarrier(r SkillNamer, c skills.Capability) *skills.SkillDefinition {
+	if carriers := skills.CapabilityCarriers(r, c); len(carriers) > 0 {
+		return carriers[0]
 	}
 	return nil
 }
@@ -1524,15 +1594,15 @@ func (m *mobDefinition) mapGrant(where string, kind GrantKind, jg jsonInteractio
 		if jg.Quest != "" || jg.FromStage != "" || jg.ToStage != "" || jg.XP != 0 {
 			return g, fmt.Errorf("%s: a %s row hands over nothing - it takes no quest/stage/xp keys", where, kind)
 		}
-		// The Fly row is locked for a character without the fly capability
-		// (plan-character-entries D3) and names the entry that would open it:
-		// the lowest-id carrier. With no carrier it would be locked forever.
-		if kind == GrantFly {
-			carriers := skills.CapabilityCarriers(sr, skills.CapabilityFly)
-			if len(carriers) == 0 {
-				return g, fmt.Errorf("%s: a fly row needs a character entry carrying the fly capability, or no one could ever fly", where)
-			}
-			g.Skill = carriers[0]
+	}
+	// A kind that needs a capability (D13) is locked for a character without
+	// it and names the entry that would open it: the lowest-id carrier. With
+	// no carrier it would be locked forever.
+	if need := kind.RequiredCapability(); need != skills.CapabilityNone {
+		g.Carrier = capabilityCarrier(sr, need)
+		if g.Carrier == nil {
+			return g, fmt.Errorf("%s: a %s row needs a character entry carrying the %s capability, or no one could ever take it",
+				where, kind, need)
 		}
 	}
 	return g, nil

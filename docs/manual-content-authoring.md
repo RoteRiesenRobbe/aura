@@ -1224,6 +1224,21 @@ character *has*, not something it casts. It is a skill file with
 - Every capability must have a carrier (`TestContent_EveryCapabilityHasACarrier`),
   and a campfire Fly row refuses to load without one, so the lock can never
   become permanent.
+- **Gating on a capability** (CE5): a dialogue node or line, an ascension
+  entry or a site may author
+  `{"kind": "capability", "capability": "fly"}`. It is has-only: it passes
+  while any entry carrying the capability is held; there is no "lacks" form
+  (put the else-branch below it, by node order), and it takes no `skill` or
+  `value`. The loader resolves its lowest-id carrier, so the locked row reads
+  "learn Wisp Powder" (the carrier's `skill_level` wall at level 1), and a
+  capability nothing carries fails the load. A *row* that needs a capability is
+  declared in Go per grant kind (`GrantKind.RequiredCapability`: `fly` today),
+  never in content, so a granting row cannot forget it. ⚑ No shipped content
+  gates on a capability yet; one on an ascension reward or site needs a PO
+  ruling first (plan-character-entries L16).
+- A new capability also needs
+  `UPDATE_SKILL_VOCABULARY=1 go test -count=1 ./pkg/aura/skills/` (the
+  editor's dropdown reads `capabilities` from the fixture).
 
 ### Retiring a skill: never delete the file
 
@@ -1987,6 +2002,12 @@ forget:
   red and `npm run smoke` in `tools/content-editor/` reddens on the drift too.
   A skill save then runs no JS rule port at all: it is validated by the real
   loader through `aurad -validate` (the editor's save seam).
+- **Condition kinds are generated too** (plan-character-entries CE5): the
+  editor's condition form and `validate.mjs` read `conditionKinds` from
+  `api/interaction-vocabulary.json`, whose only writer is
+  `UPDATE_INTERACTION_VOCABULARY=1 go test -count=1 ./pkg/aura/items/mobs/`
+  (from `backend/`). A new kind reddens that pin until the fixture is
+  regenerated; its form row and its JS validator case are still hand work.
 
 ## Quick reference: what touches the wire?
 

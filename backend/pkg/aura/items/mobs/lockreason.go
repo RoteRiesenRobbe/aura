@@ -49,6 +49,10 @@ func LockReasonOf(c InteractionCondition) LockReason {
 		r.Kind, r.Species = LockKills, uint64(c.SpeciesID)
 	case ConditionSkillLevel:
 		r.Kind, r.Skill = LockSkillLevel, uint16(c.SkillID)
+	case ConditionCapability:
+		// R22: the carrier's skill_level wall at level 1, which the client
+		// already words ("learn Wisp Powder"). No new wire kind.
+		r.Kind, r.Skill, r.Value = LockSkillLevel, uint16(c.SkillID), 1
 	}
 	return r
 }

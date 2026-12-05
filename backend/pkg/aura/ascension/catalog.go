@@ -118,9 +118,10 @@ func (c Catalog) Remaining(taken []string) []Entry {
 }
 
 // skillResolver is the narrow half of skills.Registry the catalog needs,
-// following the quests speciesResolver precedent.
+// following the quests speciesResolver precedent: the same half a condition
+// resolves against (All finds a capability gate's carrier).
 type skillResolver interface {
-	GetByName(name string) (*skills.SkillDefinition, error)
+	mobs.SkillNamer
 }
 
 // gateResolver is what an entry's GATES need beyond the skill registry: a

@@ -44,7 +44,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateAll, buildIndex, validateInteraction, validateQuest, validateMob, validateFaction, validateRecipe, validateMilestones } from './validate.mjs';
 import { prettyJson } from './format.mjs';
-import { readSkillVocabulary } from './vocabulary.mjs';
+import { readInteractionVocabulary, readSkillVocabulary, readValidatorVocabulary } from './vocabulary.mjs';
 import { listJsonFiles } from './files.mjs';
 import { readSkillIcons } from './skill-icons.mjs';
 import { langStatus, validateCandidate } from './aurad-validate.mjs';
@@ -244,7 +244,7 @@ function saveOne({ kind, file, raw, isNew }) {
     list.push(target);
   }
 
-  const idx = buildIndex(mobs, quests, skillNames, { factionNames, entityTypes, skillMaxLevels, recipes, sharedPhrases: sharedPhrases(lang) });
+  const idx = buildIndex(mobs, quests, skillNames, { factionNames, entityTypes, skillMaxLevels, recipes, sharedPhrases: sharedPhrases(lang), ...readValidatorVocabulary(ROOT) });
   // A mob is validated at the mob level ALWAYS (tier/factors/body/skills/
   // unlocks), plus at the interaction level whenever it carries one — an NPC
   // is just a mob with an interaction block, never a separate schema.
@@ -268,7 +268,7 @@ function saveOne({ kind, file, raw, isNew }) {
   // Re-run the full pass post-write for warnings (e.g. "offered by nobody"),
   // informational only — never blocks a save.
   const milestones = readMilestonesEntry();
-  const full = validateAll(mobs, quests, skillNames, { factionNames, entityTypes, factions, recipes, milestones, skillMaxLevels, sharedPhrases: sharedPhrases(lang) });
+  const full = validateAll(mobs, quests, skillNames, { factionNames, entityTypes, factions, recipes, milestones, skillMaxLevels, sharedPhrases: sharedPhrases(lang), ...readValidatorVocabulary(ROOT) });
   // The saved object comes back re-hydrated: its new slugs and ids are what
   // the next save compares against.
   return { ok: true, warnings: full.warnings.map((w) => w.message), raw: target.raw, ...(texted ? owedAfterSave() : {}) };
@@ -299,13 +299,13 @@ function saveMilestones(raw) {
   const factionNames = factions.map((f) => f.raw.name);
   const entityTypes = readEntityTypes();
 
-  const idx = buildIndex(mobs, quests, skillNames, { factionNames, entityTypes, skillMaxLevels, recipes });
+  const idx = buildIndex(mobs, quests, skillNames, { factionNames, entityTypes, skillMaxLevels, recipes, ...readValidatorVocabulary(ROOT) });
   const errors = validateMilestones(raw, idx);
   if (errors.length > 0) return { ok: false, errors: errors.map((e) => e.message) };
 
   writeJson(MILESTONES_FILE, raw);
   const milestones = { file: path.relative(ROOT, MILESTONES_FILE).split(path.sep).join('/'), raw };
-  const full = validateAll(mobs, quests, skillNames, { factionNames, entityTypes, factions, recipes, milestones, skillMaxLevels });
+  const full = validateAll(mobs, quests, skillNames, { factionNames, entityTypes, factions, recipes, milestones, skillMaxLevels, ...readValidatorVocabulary(ROOT) });
   return { ok: true, warnings: full.warnings.map((w) => w.message) };
 }
 
@@ -330,6 +330,9 @@ const server = createServer(async (req, res) => {
       // takes down this whole response on purpose (C0 finding): a stale
       // vocabulary is a loud failure, not a Skills-tab-only one.
       const skillVocabulary = readSkillVocabulary(ROOT);
+      // The condition kinds a gate may author (plan-character-entries D15),
+      // same posture: a missing fixture takes the response down.
+      const interactionVocabulary = readInteractionVocabulary(ROOT);
       const ticksPerSecond = readTicksPerSecond();
       // The vendored glyph set the icon picker offers (C4, §B4.4), parsed off
       // the generated client artifact. ⚑ Same posture as the vocabulary above:
@@ -345,7 +348,7 @@ const server = createServer(async (req, res) => {
       return sendJson(res, 200, {
         mobs, quests, skills, skillNames, skillMaxLevels, factions, recipes,
         milestones: { file: milestones.file, raw: milestones.raw }, entityTypes,
-        skillVocabulary, skillIcons, ticksPerSecond, skillFxBodies, skillFxPalette,
+        skillVocabulary, interactionVocabulary, skillIcons, ticksPerSecond, skillFxBodies, skillFxPalette,
         // The shared phrases a dialogue line may name instead of its own text (D28).
         sharedPhrases: sharedPhrases(lang),
       });
@@ -361,7 +364,7 @@ const server = createServer(async (req, res) => {
       const factionNames = factions.map((f) => f.raw.name);
       const entityTypes = readEntityTypes();
       const milestones = readMilestonesEntry();
-      const { errors, warnings } = validateAll(mobs, quests, skillNames, { factionNames, entityTypes, factions, recipes, milestones, skillMaxLevels, sharedPhrases: sharedPhrases(lang) });
+      const { errors, warnings } = validateAll(mobs, quests, skillNames, { factionNames, entityTypes, factions, recipes, milestones, skillMaxLevels, sharedPhrases: sharedPhrases(lang), ...readValidatorVocabulary(ROOT) });
       return sendJson(res, 200, {
         errors: errors.map((e) => ({ file: e.file, message: e.message })),
         warnings: warnings.map((w) => ({ file: w.file, message: w.message })),

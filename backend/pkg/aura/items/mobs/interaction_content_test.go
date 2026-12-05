@@ -264,11 +264,12 @@ func TestContent_EveryGrantIsResolvedForItsKind(t *testing.T) {
 						// names the entry that opens it (plan-character-entries
 						// D3), which it never hands over.
 						if g.Kind == GrantFly {
-							require.NotNil(t, g.Skill, "%s: the Fly row names its entry", name)
-							assert.Equal(t, skills.CapabilityFly, g.Skill.Capability, "%s: the Fly row names a fly carrier", name)
+							require.NotNil(t, g.Carrier, "%s: the Fly row names its entry", name)
+							assert.Equal(t, skills.CapabilityFly, g.Carrier.Capability, "%s: the Fly row names a fly carrier", name)
 						} else {
-							assert.Nil(t, g.Skill, "%s: a campfire row teaches nothing", name)
+							assert.Nil(t, g.Carrier, "%s: a campfire row names no entry", name)
 						}
+						assert.Nil(t, g.Skill, "%s: a campfire row teaches nothing", name)
 						assert.Empty(t, g.Quest, "%s: a campfire row drives no quest", name)
 						assert.Zero(t, g.XP, "%s: a campfire row pays nothing", name)
 					default:

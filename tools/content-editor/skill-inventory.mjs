@@ -253,6 +253,8 @@ function gateText(gate) {
 function conditionText(c) {
   const bits = [c.kind];
   if (c.species) bits.push(c.species);
+  if (c.skill) bits.push(c.skill);
+  if (c.capability) bits.push(c.capability);
   if (c.quest) bits.push(c.quest);
   if (c.stage) bits.push(c.stage);
   if (c.value !== undefined) bits.push(String(c.value));

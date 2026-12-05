@@ -379,6 +379,14 @@ func lockReasons(gate mobs.Gate, p learner) []model.LockReason {
 			}
 		case model.LockSkillLevel:
 			r.Have = uint32(p.SkillComponent().SkillLevel(c.SkillID))
+			// A capability's wall names its carrier, but any carrier answers
+			// it: progress is the capability itself, 0 or 1.
+			if c.Kind == mobs.ConditionCapability {
+				r.Have = 0
+				if c.SkillID != 0 && p.HasCapability(c.Capability) {
+					r.Have = 1
+				}
+			}
 		}
 		out = append(out, r)
 	}
@@ -450,6 +458,15 @@ func describeCondition(c mobs.InteractionCondition, p learner) string {
 		// lock from the wire's skill id in its own language.
 		return fmt.Sprintf("%s %d (%d/%d)", skills.DeriveDisplayName(c.Skill), c.Value,
 			p.SkillComponent().SkillLevel(c.SkillID), c.Value)
+	case mobs.ConditionCapability:
+		// The old-client fallback again: the client words the carrier's
+		// skill_level lock ("learn Wisp Powder") from the wire. Same guard
+		// as conditionHolds, so the count and the wall agree.
+		have := 0
+		if c.SkillID != 0 && p.HasCapability(c.Capability) {
+			have = 1
+		}
+		return fmt.Sprintf("learn %s (%d/1)", skills.DeriveDisplayName(c.Skill), have)
 	default:
 		// Unreachable while the loader refuses an unknown kind at boot. It is
 		// spelled out rather than left to a bare default so a NEW kind lands here

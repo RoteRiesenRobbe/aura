@@ -1550,9 +1550,9 @@ func TestMapMobDefinition_ParsesTheCampfireRows(t *testing.T) {
 
 	// plan-character-entries D3: the Fly row names the entry that opens it, the
 	// lowest-id carrier of the fly capability, so a locked row can show it.
-	require.NotNil(t, opts[2].Grants[0].Skill)
-	assert.Equal(t, "WispPowder", opts[2].Grants[0].Skill.Name)
-	assert.Nil(t, opts[0].Grants[0].Skill, "bind and restock are about no skill")
+	require.NotNil(t, opts[2].Grants[0].Carrier)
+	assert.Equal(t, "WispPowder", opts[2].Grants[0].Carrier.Name)
+	assert.Nil(t, opts[0].Grants[0].Carrier, "bind and restock are about no skill")
 }
 
 // D2/D3: a Fly row in a world where nothing carries fly would be locked
@@ -1598,6 +1598,14 @@ func TestMapMobDefinition_RejectsMisshapenCampfireRows(t *testing.T) {
 
 // skillNames is the narrow skill lookup ResolveSkillCondition needs.
 type skillNames map[string]*skills.SkillDefinition
+
+func (n skillNames) All() []*skills.SkillDefinition {
+	out := make([]*skills.SkillDefinition, 0, len(n))
+	for _, def := range n {
+		out = append(out, def)
+	}
+	return out
+}
 
 func (n skillNames) GetByName(name string) (*skills.SkillDefinition, error) {
 	if def, ok := n[name]; ok {

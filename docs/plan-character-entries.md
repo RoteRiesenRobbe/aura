@@ -5,8 +5,9 @@ RULED 2026-11-04, R13-R15 RULED 2026-12-03 (R13 supersedes R8's level 5, R14 sup
 "the PO drafts"), D1-D12 APPROVED 2026-12-03. CE1-CE3 BUILT 2026-12-03, PO-tested locally
 2026-12-03 ("the rest works as expected"), DEPLOYED LIVE 2026-12-03 as `25e668ae` (R15);
 ledger §11.** Left: the PO's or Annie's rewrite of the chain text (R14). Layer 2 (D9)
-stays designed, not built. **REVIEW FOLLOW-UPS PLANNED 2026-12-05 (R16-R23, D13-D16):
-CE4 (tool reds, a misplaced comment) and CE5 (generic capability gates), §5.1.**
+stays designed, not built. **REVIEW FOLLOW-UPS (R16-R24, D13-D16) BUILT 2026-12-05 in one
+session: CE4 (tool reds, a misplaced comment) and CE5 (generic capability gates), §5.1,
+ledgers §11; no live behaviour change, ships with the next full deploy.**
 
 **Owns:** the `character` skill category (permanent, slotless spellbook entries), the
 capability key an entry can carry, and the lock on campfire Fly.
@@ -322,7 +323,7 @@ offer nodes and ascension catalog and site gates all accept it.
 **Deploy: one full deploy after CE3 (R15)**, with the R7 changelog note (L9). Live keeps
 today's free Fly until then.
 
-### 5.1 Review follow-ups (planned 2026-12-05)
+### 5.1 Review follow-ups (planned and built 2026-12-05)
 
 | # | Chunk | Contents | Size |
 |---|---|---|---|
@@ -514,7 +515,72 @@ All four RULED 2026-11-04 by the PO.
 
 ## 11. Chunk ledgers
 
-### CE5 - planned 2026-12-05, not built
+### CE5 - built 2026-12-05 (same session, after CE4's gate)
+
+**Red first.** The `Carrier` field added alone and the campfire fixture moved onto it:
+`TestPresent_TheFlyRowIsLockedWithoutTheCapability` went red (the reader still read
+`Skill`). New pins red before the code: `RequiredCapability` over every kind, the
+condition's parse/resolve/eval/lock/describe, the ascension gate, the fixture pin.
+
+**Built.** D13: `GrantKind.RequiredCapability()` (fly → fly, every other kind none);
+`InteractionGrant.Carrier` split from `Skill` (L14: every reader found by renaming the
+field and compiling with `-gcflags=-e`, tests included); `mapGrant` resolves a carrier for
+any gated kind after the kind switch, and a gated kind with no carrier fails the load. One
+check, `missingCapability(opt, p)`, sits ahead of every kind branch in `present` (before the
+quest, travel and campfire branches, L17) and ahead of the kind switch in `applyGrant`;
+`lockedFlyRow` is `lockedCapabilityRow`, and its wall comes from the same `LockReasonOf`
+mapping the condition uses. D14: `ConditionCapability` (`{"kind": "capability",
+"capability": "fly"}`), parsed against the closed enum (`skills.ParseCapability`; unknown
+or missing name refused, a `skill` or `value` on it refused, a `capability` key on another
+kind refused); `ResolveSkillCondition` puts the lowest-id carrier into `Skill`/`SkillID`
+and fails without one; `ResolveCondition` dispatches it, so ascension and appearance gates
+resolve it too. `SkillNamer` gained `All()` (the ascension `skillResolver` is now that
+interface; five test fakes widened). Eval is has-only and fails closed when unresolved;
+the lock is `LockSkillLevel` on the carrier, value 1, with `Have` answering the capability
+(0/1) rather than the carrier's level. `describeCondition`'s "learn Wisp Powder (0/1)" is
+the old-client English fallback, like the five other kinds: the current client words a
+locked row from the wire lock data whenever the row has a text id or skill name, so **no
+lang key** was added. D15: `api/interaction-vocabulary.json` (`conditionKinds`, sorted)
+from `items/mobs/vocabulary_test.go` under `UPDATE_INTERACTION_VOCABULARY=1`, with its
+staleness pin. D16: `validate.mjs` and `app.js` read the kinds (and the capability names)
+through `buildIndex`'s `extra` (`readValidatorVocabulary` on the server side, `/api/data`
+serves `interactionVocabulary` to the browser); the condition form and the validator gain
+`skill_level` (skill + level) and `capability` (the dropdown). The add-content skill and
+`manual-content-authoring.md` name both regen commands (L18) and the condition.
+
+**Pins.** CE1's four Fly-row test bodies are unchanged and pass. Three CE1 lines moved
+from `Skill` to `Carrier` with the field: the campfire fixture
+(`interaction_campfire_test.go:36`), the loader pin (`interaction_test.go`
+`ParsesTheCampfireRows`) and the content invariant (`interaction_content_test.go`, which
+now also asserts a Fly row teaches nothing). No shipped content uses the condition (L16);
+the optional debug-world node was not added.
+
+**Verified.** Go full suite 0 `FAIL`/`--- FAIL`/`panic` lines, 40 packages ok, `store` and
+`accounts` ran against `aura_test` · vitest 102 files / 2068 tests · typecheck clean ·
+`cp-defs` then `aurad -validate` 0 findings (embedded and `-content api`) · editor smoke 0
+findings · skill-inventory 0 problems · editor unit tests 0 findings (seam, save path) and
+`node --test` 6/5/4 pass · a `skill_level` and a `capability` node gate through the JS
+validator and the real seam: both clean; `capability: "swim"` refused by both with the
+same words · `ce3-fly-chain` 11/11 · `c3-flight-client` 40/44: the lock legs 00a ("Fly -
+locked: learn Wisp Powder") and 00b pass. The four reds: 0, 2a1 and 4e are recorded in its
+coverage row as red at HEAD before CE1; 6f is recorded there as venue-sensitive (the flyer
+lands on the fire, east is blocked); 5c, also recorded red, passed this run. An appearance
+item may parse the condition too (it shares `ResolveCondition`), but no test covers its
+unlock, so the manual does not offer it.
+
+**Review pass (before the commit).** An adversarial read of the whole diff found the CE4
+defect class once more: inserting `RequiredCapability` above `IsCampfireKind` left
+`IsCampfireKind`'s one-line doc on the new method (moved back), and
+`ResolveSkillCondition`'s doc still said it handled skill_level only (now names the
+capability). The JS validator was stricter than `ParseCondition`: it refused a blank
+`skill`, a `value: 0` or a blank `capability` key that Go reads as absent, and compared
+names untrimmed; it now trims and reads blank/zero as absent, as Go does. Re-verified
+after: Go full suite 0 `FAIL` lines, 40 packages ok, `store` + `accounts` against
+`aura_test` · `aurad` rebuilt, `-validate` 0 findings (embedded and `-content api`) ·
+smoke 0 · inventory 0 · `node --test` 1/6/1/5/4 pass · the seam probe again clean for both
+kinds, "swim" refused by both. Frontend untouched by the pass (vitest not re-run).
+**Schema: DB none · wire none · conf none · content none (vocabulary +1 condition kind) ·
+fixture +1 file · lang none.**
 
 ### CE4 - built 2026-12-05 (R24: same session as CE5, CE4 verified first)
 

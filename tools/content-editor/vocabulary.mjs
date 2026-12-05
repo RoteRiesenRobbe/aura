@@ -22,6 +22,32 @@ const REGEN = 'UPDATE_SKILL_VOCABULARY=1 go test -count=1 ./pkg/aura/skills/  (r
 // that have nothing to do with authoring a skill.
 const SHARED_KEYS = ['effectTypes', 'selectors', 'gateKeys', 'statNames'];
 
+const REGEN_INTERACTION = 'UPDATE_INTERACTION_VOCABULARY=1 go test -count=1 ./pkg/aura/items/mobs/  (run from backend/)';
+
+// The condition kinds a gate may author, from the generated
+// api/interaction-vocabulary.json (plan-character-entries D15), the same
+// generated-not-typed rule as the skill fixture. Throws on a missing file.
+export function readInteractionVocabulary(root) {
+  const fixturePath = path.join(root, 'api', 'interaction-vocabulary.json');
+  try {
+    const { conditionKinds } = JSON.parse(readFileSync(fixturePath, 'utf8'));
+    return { conditionKinds };
+  } catch (err) {
+    throw new Error(`cannot read ${fixturePath} (${err.message}) - it is a GENERATED file, regenerate it with: ${REGEN_INTERACTION}`);
+  }
+}
+
+// What the shared validator needs out of the two generated fixtures: the
+// condition kinds, and the capability names a `capability` condition may
+// name. Spread into buildIndex/validateAll's `extra` on the Node side; the
+// browser builds the same object from /api/data.
+export function readValidatorVocabulary(root) {
+  return {
+    conditionKinds: readInteractionVocabulary(root).conditionKinds,
+    capabilities: readSkillVocabulary(root).capabilities || [],
+  };
+}
+
 export function readSkillVocabulary(root) {
   const fixturePath = path.join(root, 'api', 'skill-vocabulary.json');
   const sharedPath = path.join(root, 'api', 'shared-constants.json');

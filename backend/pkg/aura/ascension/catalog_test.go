@@ -27,6 +27,14 @@ func (s stubSkills) GetByName(name string) (*skills.SkillDefinition, error) {
 	return nil, fmt.Errorf("skill %q not found", name)
 }
 
+func (s stubSkills) All() []*skills.SkillDefinition {
+	out := make([]*skills.SkillDefinition, 0, len(s))
+	for _, d := range s {
+		out = append(out, d)
+	}
+	return out
+}
+
 func allSkills() stubSkills {
 	return stubSkills{defFrostShield.Name: defFrostShield, defParalyze.Name: defParalyze}
 }

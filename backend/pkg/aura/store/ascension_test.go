@@ -857,6 +857,8 @@ func TestBloodlineDrivesTheCatalogFilter(t *testing.T) {
 // this test is about the KEY agreeing across the two halves, not about skills.
 type catalogTestSkills struct{}
 
+func (catalogTestSkills) All() []*skills.SkillDefinition { return nil }
+
 func (catalogTestSkills) GetByName(name string) (*skills.SkillDefinition, error) {
 	return &skills.SkillDefinition{Name: name}, nil
 }

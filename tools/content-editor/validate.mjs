@@ -14,7 +14,6 @@
 import { mobNameForms, SLUG_PATTERN } from './content-text.mjs';
 
 const QUEST_STAGE_SENTINELS = ['not_started', 'completed', 'running', 'not_completed'];
-const CONDITION_KINDS = ['minLevel', 'quest_at_stage', 'bloodline_ascensions', 'kills_this_life'];
 const CONDITIONS_MODES = ['all', 'any']; // mobs.ConditionModeAll/Any, hand-synced (plan-quest-dialogue.md L2)
 const GRANT_KINDS = ['teach_skill', 'offer_quest', 'advance_quest', 'grant_xp', 'travel_to', 'bind_restock', 'restock', 'fly'];
 const QUEST_KINDS = ['offer_quest', 'advance_quest'];
@@ -88,6 +87,11 @@ export function buildIndex(mobs, quests, skillNames, extra = {}) {
   const factionNames = new Set(extra.factionNames || []);
   const entityTypes = new Set(extra.entityTypes || []);
   const skillMaxLevels = new Map(Object.entries(extra.skillMaxLevels || {}));
+  // The condition kinds and capability names, from the generated fixtures
+  // (plan-character-entries D15): never a list typed here. null when the
+  // caller supplied none, which every authored condition then reports.
+  const conditionKinds = Array.isArray(extra.conditionKinds) ? extra.conditionKinds : null;
+  const capabilities = Array.isArray(extra.capabilities) ? extra.capabilities : null;
 
   // recipe id -> [{file, result}] sharing it, so a recipe can be checked
   // against every OTHER recipe's id (including a freshly-created one that
@@ -117,7 +121,7 @@ export function buildIndex(mobs, quests, skillNames, extra = {}) {
   }
   return {
     mobNames, mobDisplayNames, questsById, skills, dialogueEdgeFrom, offeredQuests, factionNames, entityTypes,
-    skillMaxLevels, recipeIdOwners,
+    skillMaxLevels, recipeIdOwners, conditionKinds, capabilities,
     // The shared phrases a dialogue item may name (D28); unknown when not given.
     sharedPhrases: extra.sharedPhrases,
   };
@@ -405,8 +409,12 @@ export function validateInteraction(mob, idx) {
       }
       for (const [ci, c] of (holder.conditions || []).entries()) {
         const cWho = `${who} condition ${ci}`;
-        if (!CONDITION_KINDS.includes(c.kind)) {
-          err(`${cWho}: kind "${c.kind}" must be one of ${CONDITION_KINDS.join('/')}`);
+        if (!idx.conditionKinds) {
+          err(`${cWho}: no condition vocabulary was supplied to the validator (api/interaction-vocabulary.json)`);
+          continue;
+        }
+        if (!idx.conditionKinds.includes(c.kind)) {
+          err(`${cWho}: kind "${c.kind}" must be one of ${idx.conditionKinds.join('/')}`);
           continue;
         }
         if (c.kind === 'quest_at_stage') {
@@ -424,6 +432,29 @@ export function validateInteraction(mob, idx) {
         }
         if (c.kind === 'bloodline_ascensions' && !(c.value > 0)) {
           err(`${cWho}: bloodline_ascensions needs a positive count`);
+        }
+        // mobs.ParseCondition + ResolveSkillCondition's checks, ported.
+        if (c.kind === 'skill_level') {
+          const skill = String(c.skill ?? '').trim();
+          if (!skill) err(`${cWho}: skill_level needs a skill`);
+          else if (!idx.skills.has(skill)) err(`${cWho}: skill_level names skill "${skill}", which no skill file defines`);
+          if (!(c.value > 0)) err(`${cWho}: skill_level needs a positive level`);
+          else if (idx.skillMaxLevels.has(skill) && c.value > idx.skillMaxLevels.get(skill)) {
+            err(`${cWho}: skill_level asks ${skill} for level ${c.value}, past its maxLevel ${idx.skillMaxLevels.get(skill)}`);
+          }
+        }
+        if (c.kind === 'capability') {
+          // Has-only (plan-character-entries D14): the name is the whole
+          // condition. Whether an entry carries it is the loader's check.
+          const name = String(c.capability ?? '').trim();
+          if (!name) err(`${cWho}: capability needs a capability`);
+          else if (idx.capabilities && !idx.capabilities.includes(name)) {
+            err(`${cWho}: capability "${c.capability}" must be one of ${idx.capabilities.join('/')}`);
+          }
+          // Go's rule: a blank skill and a zero value read as absent.
+          if (String(c.skill ?? '').trim() || (c.value ?? 0) !== 0) err(`${cWho}: a capability condition takes no skill or value`);
+        } else if (String(c.capability ?? '').trim()) {
+          err(`${cWho}: a ${c.kind} condition reads no capability - drop the key`);
         }
       }
     };

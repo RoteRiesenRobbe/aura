@@ -31,6 +31,26 @@ var capabilityNames = reverseNames(capabilityMap)
 
 func (c Capability) MarshalJSON() ([]byte, error) { return marshalEnum(capabilityNames, c) }
 
+// ParseCapability resolves a capability name against the closed set, for a
+// `capability` condition (D14). CapabilityNone is never a name.
+func ParseCapability(name string) (Capability, bool) {
+	c, ok := capabilityMap[name]
+	return c, ok
+}
+
+// CapabilityNames lists the closed set, sorted, for an error message.
+func CapabilityNames() []string {
+	names := make([]string, 0, len(capabilityMap))
+	for name := range capabilityMap {
+		names = append(names, name)
+	}
+	slices.Sort(names)
+	return names
+}
+
+// String is the authored name, for messages ("" for CapabilityNone).
+func (c Capability) String() string { return capabilityNames[c] }
+
 // IsCharacterEntry reports whether the skill is a character entry.
 func (d *SkillDefinition) IsCharacterEntry() bool {
 	return d != nil && d.Category == SkillCategoryCharacter
@@ -77,7 +97,7 @@ func (sc *SkillComponent) HasCapability(defs Registry, c Capability) bool {
 // CapabilityCarriers lists every skill carrying c, lowest id first: what a
 // locked row names as the entry it is about, and what a content test reads to
 // prove no capability is left without a way to earn it.
-func CapabilityCarriers(defs Registry, c Capability) []*SkillDefinition {
+func CapabilityCarriers(defs interface{ All() []*SkillDefinition }, c Capability) []*SkillDefinition {
 	if c == CapabilityNone {
 		return nil
 	}
