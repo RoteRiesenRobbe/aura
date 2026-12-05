@@ -210,9 +210,10 @@ const visualTriggersByCategory = vocabulary.visualTriggersByCategory || {};
 const visualCountMaxByKind = vocabulary.visualCountMaxByKind || {};
 const visualAppliedEffectTypes = vocabulary.visualAppliedEffectTypes || [];
 for (const category of vocabulary.categories) {
-  // A campfire trait has no moment to dress (Go's vocabulary_test.go): no row,
-  // and every layer on one is refused.
-  if (category === 'camp') continue;
+  // A campfire trait or a character entry has no moment to dress (Go's
+  // undressableCategories, generated into the fixture): no row, and every
+  // layer on one is refused.
+  if ((vocabulary.undressableCategories || []).includes(category)) continue;
   const moments = visualTriggersByCategory[category];
   if (!Array.isArray(moments) || moments.length === 0) {
     finding('api/skill-vocabulary.json', `visualTriggersByCategory has no row for category "${category}" - the builder could offer no moment on it (${REGEN_VOCABULARY})`);

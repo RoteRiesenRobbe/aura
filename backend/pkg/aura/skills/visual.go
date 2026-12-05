@@ -271,6 +271,14 @@ var (
 		"passive":     {"hit"},
 	}
 
+	// undressableCategories are the skill categories with no moment to dress,
+	// so no visualTriggersByCategory row: a campfire trait (camp.go) and a
+	// character entry (character.go) are held, never switched on, cast or hit
+	// with. Listed on its own rather than derived from the missing rows, so
+	// the pins that read it can catch a row that went missing by accident;
+	// the editor reads it from the generated vocabulary (plan-character-entries D15).
+	undressableCategories = []string{"camp", "character"}
+
 	// Lowercase only: the client compares and the editor will offer these as
 	// swatches, and two spellings of one colour is one spelling too many.
 	visualTintPattern = regexp.MustCompile(`^#[0-9a-f]{6}$`)

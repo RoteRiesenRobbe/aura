@@ -52,6 +52,17 @@ const ROOT = path.resolve(HERE, '..', '..');
 const API = path.join(ROOT, 'api');
 const OUT = path.join(ROOT, 'docs', 'content-skill-inventory.md');
 
+// The prose under a category's heading, where one needs saying. A category
+// without a line here still gets its table.
+const CATEGORY_NOTES = {
+  camp: 'Bought with campfire points (one per discovered fire), never equipped; each\n'
+    + 'file\'s `campTrait` block is what the camp reads at placement\n'
+    + '(`docs/plan-campfire-traits.md`).',
+  character: 'Permanent and slotless, maxLevel 1, no effects; an entry may carry one\n'
+    + '`capability`, which the game asks for instead of the entry\'s name\n'
+    + '(`docs/plan-character-entries.md`).',
+};
+
 const problems = [];
 const fail = (msg) => problems.push(msg);
 
@@ -285,11 +296,12 @@ function build() {
   const milestones = readMilestonesEntry();
   const ascensionGates = readAscensionGates();
 
-  // BOTH skill folders, one walk, one classification: a file directly under
-  // api/skills/ is a player skill, anything deeper is mob-embedded.
+  // BOTH skill folders, one walk, one classification: a file under
+  // api/skills/mobs/ is mob-embedded, everything else (api/skills/camp/ too)
+  // is a player skill.
   const all = readDir('skills').map((s) => ({
     ...s,
-    mobOnly: s.file.split('/').length > 3,
+    mobOnly: s.file.startsWith('api/skills/mobs/'),
   })).sort((a, b) => (a.raw.id ?? 0) - (b.raw.id ?? 0));
 
   const players = all.filter((s) => !s.mobOnly);
@@ -315,6 +327,7 @@ function build() {
     'id', 'name', 'displayName', 'icon', 'description', 'category', 'maxLevel',
     'cooldownTicks', 'cooldownTicksPerLevel', 'castTicks', 'castTicksPerLevel',
     'castInterruptedByDamage', 'targetFactions', 'effects', 'campTrait',
+    'packIcon', 'capability',
   ]);
   // 'legacy' is a retired flag, never shown to a reader; 'visual' is the VFX
   // layer list (plan-skill-vfx.md C0, authored in the editor's Visuals section
@@ -407,6 +420,9 @@ function render(ctx) {
 
   const isRig = (raw) => TEST_RIG_SKILLS.includes(raw.name);
   const isPrototype = (raw) => (raw.effects || []).some((e) => HIDDEN_EFFECT_TYPES.includes(e.type));
+  // A campfire trait is bought with campfire points, never placed in content:
+  // that IS its source, so it is neither "Cheat only" nor sourceless.
+  const isPointBought = (raw) => raw.category === 'camp';
 
   const sourcesCell = (raw) => {
     const { sources } = info.get(raw.name);
@@ -414,6 +430,7 @@ function render(ctx) {
     if (isRig(raw)) tags.push('**test rig**');
     if (isPrototype(raw)) tags.push('**prototype**');
     const texts = sources.map((s) => sourceText(s, ascensionGates));
+    if (!texts.length && isPointBought(raw)) texts.push('Campfire points');
     if (!texts.length) texts.push(`**Cheat only** (\`SKILL ${raw.name}\`)`);
     return cell([...texts, ...tags].join(' · '));
   };
@@ -422,13 +439,18 @@ function render(ctx) {
     s.raw.id,
     cell(renderName(s.raw)),
     s.raw.maxLevel ?? '',
-    cell(s.raw.icon ?? ''),
+    // The pack icon is drawn instead of the glyph where the atlases load, so
+    // both are shown: the glyph stays the fallback.
+    cell([s.raw.icon, s.raw.packIcon && `pack: ${s.raw.packIcon}`].filter(Boolean).join(' · ')),
     cell(renderCost(s.raw, vocabulary, ticksPerSecond)),
     cell(renderTiming(s.raw, vocabulary, ticksPerSecond)),
-    // A campfire trait has no effects; its campTrait block is its numbers.
+    // A campfire trait has no effects; its campTrait block is its numbers. A
+    // character entry has none either; its capability is what it does.
     cell(s.raw.campTrait
       ? `campTrait ${s.raw.campTrait.kind}${s.raw.campTrait.stat ? ` ${s.raw.campTrait.stat}` : ''}: +${s.raw.campTrait.perLevel} per level`
-      : renderEffects(s.raw, vocabulary, ticksPerSecond)),
+      : s.raw.capability
+        ? `capability ${s.raw.capability}`
+        : renderEffects(s.raw, vocabulary, ticksPerSecond)),
     cell((s.raw.targetFactions || []).join('/')),
     sourcesCell(s.raw),
     cell(s.raw.description ?? ''),
@@ -441,14 +463,28 @@ function render(ctx) {
   ].join('\n');
 
   const PLAYER_HEADER = ['ID', 'Name', 'MaxLv', 'Icon', 'Cost', 'Timing', 'Effects', 'Faction scope', 'Sources', 'Description'];
-  const byCategory = (cat) => players.filter((s) => s.raw.category === cat);
-  const auras = byCategory('active_aura');
-  const passives = byCategory('passive');
-  const cooldowns = byCategory('cooldown');
-  const camps = byCategory('camp');
+  // One table per category the generated vocabulary names (no hand-typed
+  // list, plan-character-entries D16): labelled ones first in CATEGORY_LABELS
+  // order, so the doc keeps reading auras, passives, cooldowns, then the rest.
+  const labelled = Object.keys(CATEGORY_LABELS);
+  const categories = [...vocabulary.categories].sort((a, b) => {
+    const ia = labelled.indexOf(a); const ib = labelled.indexOf(b);
+    return (ia < 0 ? labelled.length : ia) - (ib < 0 ? labelled.length : ib) || a.localeCompare(b);
+  });
+  for (const cat of categories) {
+    if (!CATEGORY_LABELS[cat]) fail(`skill category "${cat}" has no CATEGORY_LABELS entry (skill-presentation.mjs)`);
+  }
+  const byCategory = new Map(categories.map((cat) => [cat, players.filter((s) => s.raw.category === cat)]));
 
-  const uncategorised = players.filter((s) => !['active_aura', 'passive', 'cooldown', 'camp'].includes(s.raw.category));
+  const uncategorised = players.filter((s) => !vocabulary.categories.includes(s.raw.category));
   if (uncategorised.length) fail(`player skills with an unknown category: ${uncategorised.map((s) => s.raw.name).join(', ')}`);
+
+  const categorySections = categories.map((cat) => {
+    const rows = byCategory.get(cat);
+    const note = CATEGORY_NOTES[cat] ? `${CATEGORY_NOTES[cat]}\n\n` : '';
+    return `## ${CATEGORY_LABELS[cat] || cat} (${rows.length})\n\n${note}${table(PLAYER_HEADER, rows.map(playerRow))}`;
+  }).join('\n\n');
+  const categoryCounts = categories.map((cat) => `${byCategory.get(cat).length} ${(CATEGORY_LABELS[cat] || cat).toLowerCase()}`).join(', ');
 
   // --- mob-only table
   const mobRow = (s) => {
@@ -474,7 +510,7 @@ function render(ctx) {
     }
   }
 
-  const sourceless = players.filter((s) => info.get(s.raw.name).sources.length === 0);
+  const sourceless = players.filter((s) => !isPointBought(s.raw) && info.get(s.raw.name).sources.length === 0);
   const rigs = sourceless.filter((s) => isRig(s.raw));
   const protos = sourceless.filter((s) => isPrototype(s.raw) && !isRig(s.raw));
   const unplaced = sourceless.filter((s) => !isRig(s.raw) && !isPrototype(s.raw));
@@ -581,27 +617,9 @@ marked because the code already knows them: **test rig** (\`TEST_RIG_SKILLS\`,
 kitchen-sink rigs that must never gain a source) and **prototype** (a skill
 using an effect type in \`HIDDEN_EFFECT_TYPES\`, parked pending a verdict).
 
-**${all.length} skills = ${players.length} player (${auras.length} auras, ${passives.length} passives, ${cooldowns.length} cooldowns, ${camps.length} campfire traits) + ${mobSkills.length} mob-only.**
+**${all.length} skills = ${players.length} player (${categoryCounts}) + ${mobSkills.length} mob-only.**
 
-## ${CATEGORY_LABELS.active_aura} (${auras.length})
-
-${table(PLAYER_HEADER, auras.map(playerRow))}
-
-## ${CATEGORY_LABELS.passive} (${passives.length})
-
-${table(PLAYER_HEADER, passives.map(playerRow))}
-
-## ${CATEGORY_LABELS.cooldown} (${cooldowns.length})
-
-${table(PLAYER_HEADER, cooldowns.map(playerRow))}
-
-## ${CATEGORY_LABELS.camp} (${camps.length})
-
-Bought with campfire points (one per discovered fire), never equipped; each
-file's \`campTrait\` block is what the camp reads at placement
-(\`docs/plan-campfire-traits.md\`).
-
-${table(PLAYER_HEADER, camps.map(playerRow))}
+${categorySections}
 
 ## Mob-only skills (${mobSkills.length})
 

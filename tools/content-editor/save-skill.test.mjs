@@ -353,9 +353,16 @@ export function selfTestFindings() {
 
     const taunt = collectSkillReferences('Taunt', deps);
     if (!has(taunt.sources, 'RallyDrummer')) fail('collectSkillReferences(Taunt)', `RallyDrummer does not carry it (got ${JSON.stringify(taunt.sources.map((s) => s.label))})`);
-    if (!has(taunt.sources, 'CityGuard')) fail('collectSkillReferences(Taunt)', 'the CityGuard teaching grant is missing');
-    const teachRow = taunt.sources.find((s) => s.label.includes('CityGuard'));
-    if (teachRow && !teachRow.jump.nodeId) fail('collectSkillReferences(Taunt)', 'the teaching row carries no nodeId to jump to');
+
+    // A plain teaching row (no quest grant beside it): FrontCaptain teaches
+    // Vanguard. The CityGuard's Taunt row, which this used to read, went in PF2.
+    const vanguard = collectSkillReferences('Vanguard', deps);
+    const teachRow = vanguard.sources.find((s) => s.label.includes('FrontCaptain'));
+    if (!teachRow) fail('collectSkillReferences(Vanguard)', `the FrontCaptain teaching grant is missing (got ${JSON.stringify(vanguard.sources.map((s) => s.label))})`);
+    else {
+      if (teachRow.kind !== 'teach') fail('collectSkillReferences(Vanguard)', `the FrontCaptain row is kind ${JSON.stringify(teachRow.kind)}, not a plain teaching`);
+      if (!teachRow.jump.nodeId) fail('collectSkillReferences(Vanguard)', 'the teaching row carries no nodeId to jump to');
+    }
 
     const barrier = collectSkillReferences('Barrier', deps);
     if (!has(barrier.sources, 'Recipe #')) fail('collectSkillReferences(Barrier)', `no recipe source (got ${JSON.stringify(barrier.sources.map((s) => s.label))})`);

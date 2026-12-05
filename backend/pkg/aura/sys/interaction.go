@@ -1290,6 +1290,25 @@ func travelRow(oi, gi int, opt *mobs.InteractionOption, g *mobs.InteractionGrant
 	}
 }
 
+// lockedFlyRow is the campfire's Fly row for a character without the fly
+// capability (plan-character-entries D3): greyed, inert, about the entry that
+// would open it (the loader resolves g.Skill to the lowest-id carrier), walled
+// by the skill_level reason the client already words. No new wire field.
+func lockedFlyRow(index int, opt *mobs.InteractionOption, g *mobs.InteractionGrant) model.ConversationOption {
+	row := model.ConversationOption{
+		OptionIndex: uint8(index),
+		GrantIndex:  0,
+		Text:        opt.Text,
+		TextID:      opt.ID,
+		Locked:      true,
+	}
+	if g.Skill != nil {
+		row.SkillID = uint16(g.Skill.ID)
+		row.Locks = []model.LockReason{{Kind: model.LockSkillLevel, Skill: uint16(g.Skill.ID), Value: 1}}
+	}
+	return row
+}
+
 // lockedGateRow renders a row whose destination this player cannot reach yet,
 // with the destination's gate NAMED (plan-ascension-sites.md C2 / D2). shown is
 // false for every row that did not opt in, which is nearly all of them.
@@ -1313,25 +1332,6 @@ func travelRow(oi, gi int, opt *mobs.InteractionOption, g *mobs.InteractionGrant
 // ⚑ The gate is composed by describeConditions, shared with the ascension
 // catalog's own locked rows, so a site's price and a reward's price cannot drift
 // into two dialects.
-// lockedFlyRow is the campfire's Fly row for a character without the fly
-// capability (plan-character-entries D3): greyed, inert, about the entry that
-// would open it (the loader resolves g.Skill to the lowest-id carrier), walled
-// by the skill_level reason the client already words. No new wire field.
-func lockedFlyRow(index int, opt *mobs.InteractionOption, g *mobs.InteractionGrant) model.ConversationOption {
-	row := model.ConversationOption{
-		OptionIndex: uint8(index),
-		GrantIndex:  0,
-		Text:        opt.Text,
-		TextID:      opt.ID,
-		Locked:      true,
-	}
-	if g.Skill != nil {
-		row.SkillID = uint16(g.Skill.ID)
-		row.Locks = []model.LockReason{{Kind: model.LockSkillLevel, Skill: uint16(g.Skill.ID), Value: 1}}
-	}
-	return row
-}
-
 func lockedGateRow(in *mobs.Interaction, index int, opt *mobs.InteractionOption,
 	p learner) (model.ConversationOption, bool) {
 	if !opt.LockedWhenGated {

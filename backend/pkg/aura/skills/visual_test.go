@@ -645,9 +645,9 @@ func TestVisual_D2TriggersByCategory(t *testing.T) {
 // that category's layers through without anybody noticing.
 func TestVisual_EveryCategoryHasATriggerRow(t *testing.T) {
 	for name := range skillCategoryMap {
-		if name == "camp" || name == "character" {
+		if slices.Contains(undressableCategories, name) {
 			// A campfire trait or a character entry has no moment to dress
-			// (vocabulary_test.go).
+			// (visual.go).
 			assert.Empty(t, visualTriggersByCategory[name])
 			continue
 		}

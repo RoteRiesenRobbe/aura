@@ -5,7 +5,8 @@ RULED 2026-11-04, R13-R15 RULED 2026-12-03 (R13 supersedes R8's level 5, R14 sup
 "the PO drafts"), D1-D12 APPROVED 2026-12-03. CE1-CE3 BUILT 2026-12-03, PO-tested locally
 2026-12-03 ("the rest works as expected"), DEPLOYED LIVE 2026-12-03 as `25e668ae` (R15);
 ledger §11.** Left: the PO's or Annie's rewrite of the chain text (R14). Layer 2 (D9)
-stays designed, not built.
+stays designed, not built. **REVIEW FOLLOW-UPS PLANNED 2026-12-05 (R16-R23, D13-D16):
+CE4 (tool reds, a misplaced comment) and CE5 (generic capability gates), §5.1.**
 
 **Owns:** the `character` skill category (permanent, slotless spellbook entries), the
 capability key an entry can carry, and the lock on campfire Fly.
@@ -98,6 +99,33 @@ standings. This plan builds that category's first layer and designs the second.
   workable for the playtest and built as the durable system (D1-D4), not a one-off
   Fly switch.
 
+### 2.2 Rulings 2026-12-05 (review follow-ups, PO in chat)
+
+A review of `96571f45` found the game logic correct and three defects outside it: the
+content-editor tools went red (they keep hand-typed copies of the category list), a doc
+comment landed on the wrong function, and the Fly lock is wired Fly-only in four places.
+
+- **R16. Tool lists read from the generated vocabulary**, never a hand-typed copy: the next
+  category or condition kind needs no JS edit.
+- **R17. `capability` is a dropdown in the content editor**, its options generated from the
+  Go enum.
+- **R18. Future capabilities may gate all three kinds of thing**: conversation rows, world
+  access, NPC reactions ("good examples that could see the light of day; more might be
+  possible, it's not fully clear yet", PO). So the gate is generalised now: **a row lock
+  for granting rows AND a `capability` condition** (CE5).
+- **R19. The two pre-existing tool reds fold into CE4** (`packIcon` in the inventory, the
+  stale Taunt/CityGuard editor test), so both tools can come out green.
+- **R20. The fix lives in this plan** as CE4 + CE5.
+- **R21. The respec text is corrected, no code** (D1, L2 below): maxLevel 1 is what keeps
+  respec off an entry.
+- **R22. A capability lock names the entry**, as Fly's does today (the lowest-id carrier,
+  sent as the existing `SkillLevel` lock, "learn Wisp Powder"). Wire: none.
+- **R23. The condition is has-only.** No "lacks" form; an else-branch works by node order.
+  A granting row's capability is declared **in Go, per grant kind**; the editor's condition
+  kinds are **generated** (R16's rule, which also brings back the missing `skill_level`).
+- **R24. CE4 and CE5 are built in one session** (PO 2026-12-05), CE4 first. Each still ends
+  verified before the next starts, and each gets its own commit when the PO asks for them.
+
 ## 3. Design
 
 ### D1 - The `character` category
@@ -105,8 +133,11 @@ standings. This plan builds that category's first layer and designs the second.
 A new `SkillCategory` value `character` beside `camp` (`skills/definition.go:23-35`). An
 entry has `maxLevel` 1 (the loader refuses anything else in layer 1), costs no skill point
 (discovery IS level 1, which `Discover` already does), never enters a slot (server equip
-refuses it, the client cannot drag it), and is skipped by every respec (the CT1 R21
-pattern: `ResetSkillLevels` and `SpentPoints` ignore the category).
+refuses it, the client cannot drag it), and no respec can touch it. **Corrected 2026-12-05
+(R21):** this holds because an entry is exactly maxLevel 1, not through a category skip:
+`ResetSkillLevels` only lowers levels above 1, `LowerSkillLevel` stops at 1, and
+`BoundPoints(1, 1)` is 0, all pinned by `character_test.go`. Layer 2 must add a real
+category skip (the CT1 R21 pattern) if an entry ever goes above level 1.
 
 ### D2 - An entry may carry one capability
 
@@ -211,6 +242,67 @@ discovery, Recall, HOME or portals, grandfathering (R7), new NPCs, mobs or items
 chain (D12 uses what exists), a negated gate that hides the chain from an heir who flies
 (L10).
 
+### D13 - A grant kind may declare the capability it needs (R18, R23; CE5)
+
+`func (k GrantKind) RequiredCapability() skills.Capability`: `fly` → `CapabilityFly`, every
+other kind `CapabilityNone`. That one method replaces the four Fly-only spots CE1 left:
+
+- **Load** (`mapGrant`, `items/mobs/interaction.go:1530`): any kind with a required
+  capability resolves its lowest-id carrier, and the load fails when there is none. The
+  carrier gets its own field, `InteractionGrant.Carrier`; `Skill` goes back to meaning
+  "what `teach_skill` hands over" (L14).
+- **Present** (`presentOptions`, `sys/interaction.go:1171`): one check ahead of every
+  kind-specific branch; `lockedFlyRow` becomes `lockedCapabilityRow`.
+- **Apply** (`applyGrant`, `:1434`): the same check ahead of the kind switch.
+
+A new gated grant kind is one line in that method. Content never names the capability on a
+grant (D2), so it cannot be forgotten. `tryStartFlight` stays as it is: world gates (R18's
+"world access") call `HasCapability` directly in Go, which needs nothing new.
+
+### D14 - The `capability` condition (R18, R22, R23; CE5)
+
+`{"kind": "capability", "capability": "fly"}` in any condition list. Has-only: it passes
+while `HasCapability` is true. It is parsed by `ParseCondition`, so dialogue nodes, quest
+offer nodes and ascension catalog and site gates all accept it.
+
+- **Load:** the name resolves against the closed enum (an unknown name is refused), and
+  the lowest-id carrier's SkillID is resolved in the same pass as `ResolveSkillCondition`
+  (the two-field shape of `Skill`/`SkillID`). A capability with no carrier fails the load.
+- **Eval** (`conditionHolds`): `p.HasCapability(c.Capability)`. Fails closed when
+  unresolved, the `kills_this_life` rule.
+- **Wall** (R22): the existing `LockSkillLevel` reason on the carrier, value 1, so the
+  client already words it ("learn Wisp Powder"). Wire: none. `describeCondition` gets the
+  matching case.
+- A row reaches it through the existing `lockedWhenGated` on a navigation row. A granting
+  row cannot (the loader refuses `lockedWhenGated` there), which is why D13 exists.
+
+### D15 - Generated vocabulary, one source per list (R16, R17, R23)
+
+- `api/skill-vocabulary.json` gains `capabilities` (from `capabilityMap`) and
+  `undressableCategories` (camp, character). The latter comes from one Go var in the
+  skills package that `vocabulary_test.go` and `visual_test.go` both read, instead of
+  their two inline `camp || character` exemptions.
+- New fixture `api/interaction-vocabulary.json` with `conditionKinds`, generated from the
+  `conditionKinds` map by an `items/mobs` test under `UPDATE_INTERACTION_VOCABULARY=1`, the
+  skill vocabulary's pattern, with a staleness pin. It is a test fixture; aurad does not
+  load it.
+
+### D16 - What the tools read (R16, R17, R19)
+
+- `smoke.mjs:215` skips `undressableCategories` rather than `'camp'`.
+- `skill-inventory.mjs` builds one table per entry in `vocabulary.categories` (no
+  hand-typed list at `:450`); the character table shows the capability. `capability` and
+  `packIcon` render in their rows (the icon cell shows `packIcon` beside `icon`), so the
+  "neither renders nor skips" check passes.
+- `skill-presentation.mjs`: `capability: {control: 'select', options: 'capabilities',
+  section: 'category'}`, and `app.js` offers `capabilities` as a vocabulary list.
+- `app.js:33` and `validate.mjs:17` read `conditionKinds` from the new fixture. The
+  condition form and validator gain `skill_level` (skill + level) and `capability` (the
+  dropdown).
+- `save-skill.test.mjs:354-358`: the CityGuard stopped teaching Taunt in PF2 (`4dc4de15`).
+  Point the test at a teaching row that exists today, chosen by reading content at
+  execution.
+
 ## 4. What changes for the author
 
 - A character entry is a skill file with `category: character`, optional `capability`, no
@@ -229,6 +321,62 @@ chain (D12 uses what exists), a negated gate that hides the chain from an heir w
 
 **Deploy: one full deploy after CE3 (R15)**, with the R7 changelog note (L9). Live keeps
 today's free Fly until then.
+
+### 5.1 Review follow-ups (planned 2026-12-05)
+
+| # | Chunk | Contents | Size |
+|---|---|---|---|
+| CE4 | Review fixes | the misplaced comment, D15's skill-vocabulary half, D16's skill-tool half, R19's two old reds | S-M |
+| CE5 | Generic capability gates | D13, D14, D15's interaction fixture, D16's condition-kind half | M |
+
+Neither changes live behaviour; deploy with the next full deploy, not alone.
+
+### CE4 - Review fixes
+Needs: nothing.
+Deliverables:
+1. `sys/interaction.go:1300-1316`: move `lockedGateRow`'s doc block (from the ⛑ paragraph
+   through "two dialects") back onto `lockedGateRow`; `lockedFlyRow` keeps its own four
+   lines. CE5 renames it anyway; done here so CE4 is clean alone.
+2. D15 first half: the `undressableCategories` Go var plus `capabilities` and
+   `undressableCategories` in the fixture (`UPDATE_SKILL_VOCABULARY=1 go test -count=1
+   ./pkg/aura/skills/` from `backend/`).
+3. D16: smoke exemption, inventory per-category tables + `capability` + `packIcon`,
+   the `capability` dropdown, the Taunt test.
+4. The arb reformat in `96571f45` (1033+/199- in `frontend/src/lang/en/frontend.arb` for
+   three keys) stays: undoing it is another reformat. Recorded, no action.
+**Tests:** red first: the fixture pin fails before regeneration; both tools run red now
+(inventory 3 problems, smoke 3 findings) and must end with 0 problems and 0 findings.
+**Verify:** `node tools/content-editor/skill-inventory.mjs` writes the doc;
+`node tools/content-editor/smoke.mjs` 0 findings; Go `skills` package green.
+**In-game (PO):** none. **Editor look (PO):** open WispPowder in the content editor, see
+the `capability` dropdown, save, and the file is byte-identical.
+**Schema: DB none · wire none · conf none · content none · fixture +2 keys.**
+
+### CE5 - Generic capability gates
+Needs: CE4 (the `capabilities` list the condition form reads).
+Deliverables: D13 (method, `Carrier` field, one present check, one apply check,
+`lockedCapabilityRow`); D14 (condition kind, parse, resolve, eval, wall, describe); D15's
+interaction fixture; D16's condition-kind half; the add-content skill and
+`manual-content-authoring.md` gain the condition and both regen commands.
+**Tests, red first:**
+- `RequiredCapability` table: fly → fly, every other kind → none (iterate every kind).
+- A gated grant kind with no carrier fails the load (a fixture registry without
+  WispPowder).
+- The campfire Fly row stays locked/open exactly as CE1's pins say: those pins stay
+  unchanged and must pass. They are the refactor's net.
+- Condition: parse (unknown name refused, missing name refused); a no-carrier capability
+  refused at load; holds with and without the entry; `any` mode with it; the lock reason
+  is `SkillLevel` on the carrier, value 1.
+- An ascension gate carrying it parses and locks (shared vocabulary, L16).
+- The interaction fixture staleness pin.
+**Verify:** Go full suite, 0 FAIL counted by grep; `-validate`; `ce3-fly-chain` and
+`c3-flight-client` (lock legs) unchanged; editor smoke 0 findings.
+**In-game (PO):** the Fly row reads and behaves as before, locked and unlocked. No shipped
+content uses the condition yet (R18: none concrete), so its in-game look waits for its
+first content; a debug-world node may carry one for the PO to try.
+**Schema: DB none · wire none · conf none · content none (vocabulary +1 condition kind) ·
+fixture +1 file · lang none, unless `describeCondition` turns out to be player-facing
+(check at execution; if it is, the line goes through a lang key, en + de).**
 
 ### CE1 - Server foundation
 Needs: nothing (approved 2026-12-03; CT2 is done, R11 holds).
@@ -300,8 +448,9 @@ All four RULED 2026-11-04 by the PO.
 
 - **L1. Two gates, one question.** The row is cosmetic; `tryStartFlight`
   (`core/input.go:370`) is the real lock. Both read `HasCapability`, never a skill name.
-- **L2. Respec and points.** `ResetSkillLevels` and `SpentPoints` must skip the category,
-  or a reset unlearns Fly or the entry eats a skill point (CT1 R21 precedent).
+- **L2. Respec and points.** A reset must not unlearn Fly and an entry must not eat a skill
+  point. Today maxLevel 1 guarantees both (D1, corrected 2026-12-05); the moment an entry
+  may exceed level 1, `ResetSkillLevels` and `SpentPoints` need the camp-style skip.
 - **L3. Slots.** Server equip must refuse a character entry; the client drag guard alone is
   not enough.
 - **L4. `Discover` runs the recipe cascade** (`ApplyRecipeCascade`): the ingredient refusal
@@ -332,6 +481,20 @@ All four RULED 2026-11-04 by the PO.
   rows join his node without stealing the greeting from his existing quest states.
 - **L9. Deploy notice.** R7 takes Fly from every live character: say so in the changelog
   on the deploy that ships CE1.
+- **L14. `InteractionGrant.Skill` is overloaded since CE1** (the taught skill for
+  `teach_skill`, the carrier for `fly`). CE5 splits it into `Carrier`; grep every reader of
+  `g.Skill` (present, apply, the editor's reference collector) before the split.
+- **L15. Per-tick cost.** `conditionsPass` runs per tick per conversing player; a
+  `capability` condition adds one spellbook walk each. Fine at today's sizes; if a node
+  stacks several, cache per tick, not per condition.
+- **L16. The ascension catalog shares the condition vocabulary**, so a capability-gated
+  reward or site becomes authorable at CE5. Pin that it parses and words its lock; do not
+  ship one without a PO ruling.
+- **L17. Order in `presentOptions`.** The capability check must come before the travel and
+  campfire branches, or a gated travel row would render open.
+- **L18. Regen commands.** Two generated fixtures now: name both in the add-content skill
+  next to `-validate`, or the next new category or condition kind reddens the editor smoke
+  again.
 
 ## 9. Schema impact
 
@@ -350,6 +513,45 @@ All four RULED 2026-11-04 by the PO.
 (the gift step will list this entry like any reward) · `archive/plan-flight-paths.md`.
 
 ## 11. Chunk ledgers
+
+### CE5 - planned 2026-12-05, not built
+
+### CE4 - built 2026-12-05 (R24: same session as CE5, CE4 verified first)
+
+**Red first.** `skill-inventory.mjs` 3 problems (`packIcon` and `capability` neither
+rendered nor skipped; WispPowder an unknown category), `smoke.mjs` 3 findings (no
+`visualTriggersByCategory` row for `character`; no `SKILL_PRESENTATION` entry for
+`capability`; the stale CityGuard/Taunt teaching row). The skills fixture pin failed on the
+two new keys before regeneration.
+
+**Built.** `lockedGateRow`'s doc block moved back off `lockedFlyRow`
+(`sys/interaction.go`). `undressableCategories` (camp, character) is one var in
+`skills/visual.go`, read by `vocabulary_test.go` and `visual_test.go`; the fixture gains
+`capabilities` and `undressableCategories`. Smoke skips the fixture's
+`undressableCategories`. The inventory builds one table per `vocabulary.categories` entry
+(labels from `CATEGORY_LABELS`, which gains `character`; a category without a label fails
+the run), with a generated count line and per-category notes; the icon cell shows
+`packIcon` beside `icon`; an entry's effects cell shows its capability. `capability` is a
+`select` over `capabilities` in the editor's category block for a character entry (blank
+deletes the key). The editor test's teaching row is now FrontCaptain → Vanguard (a plain
+`teach`, read from content); Taunt keeps its RallyDrummer check.
+
+**Found on the way.** The inventory classified every file below `api/skills/` as mob-only,
+so the six campfire traits sat in the mob table and the camp table read 0; the split is now
+`api/skills/mobs/` only, and a camp trait's source reads "Campfire points" instead of
+"Cheat only". A full save of `damage.json` rewrites its hand-laid `visual` block onto one
+line (semantically equal, older than this chunk, not touched). Camp files cannot be saved
+from the Skills tab (the path guard allows `api/skills/<slug>.json` only), also older.
+
+**Verified.** inventory 0 problems (writes the doc) · smoke 0 findings · Go `skills` +
+`sys` ok (`-count=1`) · `go build ./...` · WispPowder through `saveSkill` with the real
+seam: saved, byte-identical. **Review pass (before the commit):** the camp category was
+typed twice in the inventory (the "Campfire points" source and the sourceless filter), now
+one `isPointBought` helper; `CATEGORY_LABELS`'s comment still claimed the plan's sidebar
+order (Auras · Cooldowns · Passives), but the sidebar reads the fixture's order and the key
+order is only the inventory's table order, so the comment now says that. Inventory 0
+problems, smoke 0 findings after it. **Schema: DB none · wire none · conf none · content
+none · fixture +2 keys.**
 
 ### CE1 + CE2 + CE3 - built together 2026-12-03 `96571f45`, PO-tested locally 2026-12-03
 

@@ -67,6 +67,9 @@ export const SKILL_PRESENTATION = {
   // A campfire trait's block (plan-campfire-traits D2). No builder in v1 (the
   // plan's section 4): hand-authored JSON, kept intact by the editor.
   campTrait: { control: 'text', hidden: true },
+  // A character entry's one capability (plan-character-entries D2, D16): the
+  // closed Go enum, offered from the generated vocabulary. Blank omits the key.
+  capability: { control: 'select', options: 'capabilities', section: 'category', hint: 'What holding this entry lets the character do (the game asks HasCapability, never the name). Only legal on a character entry.' },
   visual: { control: 'visual', hint: 'The skill VFX layer list (plan-skill-vfx.md C0), drawn by the Visuals section from LAYER_PRESENTATION. A skill with no layers omits the key.' },
   effects: { control: 'effects' },
 };
@@ -233,10 +236,11 @@ export const EFFECT_TYPE_NOTES = {
   tick_rate: { text: '⚑ Guardrail-frozen for NEW player content in both directions (cmd/aurad content guards); Haste is the one shipped user.' },
 };
 
-// Sidebar and header labels for the fixture's categories, in the plan's
-// display order (Auras · Cooldowns · Passives). Keyed by the authored
-// category name.
-export const CATEGORY_LABELS = { active_aura: 'Auras', cooldown: 'Cooldowns', passive: 'Passives', camp: 'Campfire traits' };
+// Sidebar and header labels for the fixture's categories, keyed by the
+// authored category name. The editor's sidebar takes its order from the
+// fixture; this key order is the inventory doc's table order
+// (skill-inventory.mjs), which a category with no label here fails.
+export const CATEGORY_LABELS = { active_aura: 'Auras', passive: 'Passives', cooldown: 'Cooldowns', camp: 'Campfire traits', character: 'Character entries' };
 
 // The effect type a fresh effect card starts on, by skill category (§B4.5).
 // Lives here rather than in app.js so C4's "+ New skill" flow reads the same

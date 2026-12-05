@@ -85,6 +85,11 @@ type skillVocabulary struct {
 	VisualTriggersByCategory map[string][]string `json:"visualTriggersByCategory"`
 	VisualCountMaxByKind     map[string]int      `json:"visualCountMaxByKind"`
 	VisualAppliedEffectTypes []string            `json:"visualAppliedEffectTypes"`
+	// The character-entry vocabulary (plan-character-entries D15): the closed
+	// capability enum the editor offers as a dropdown, and the categories the
+	// layer builder offers no moment on.
+	Capabilities          []string `json:"capabilities"`
+	UndressableCategories []string `json:"undressableCategories"`
 }
 
 // topLevelKeys reflects skillDefinition's json tags in struct order: the 16
@@ -180,11 +185,10 @@ func buildSkillVocabulary(t *testing.T) skillVocabulary {
 	// the editor could author no look on it), every moment named is a real
 	// trigger, a count ceiling only makes sense on a kind that reads `count`,
 	// and every applied type must be a named effect type.
-	// A campfire trait (camp.go) is never switched on, cast or hit with: it has
-	// no moment to dress, so it has no row and every visual layer on one is
-	// refused by the same legality check. A character entry (character.go) is
-	// the same: always held, never cast.
-	dressable := slices.DeleteFunc(sortedKeys(skillCategoryMap), func(c string) bool { return c == "camp" || c == "character" })
+	// An undressable category (visual.go: camp, character) has no moment to
+	// dress, so it has no row and every visual layer on one is refused by the
+	// same legality check.
+	dressable := slices.DeleteFunc(sortedKeys(skillCategoryMap), func(c string) bool { return slices.Contains(undressableCategories, c) })
 	require.ElementsMatch(t, dressable, mapKeys(visualTriggersByCategory),
 		"visualTriggersByCategory must name exactly the dressable skill categories")
 	for category, moments := range visualTriggersByCategory {
@@ -208,6 +212,11 @@ func buildSkillVocabulary(t *testing.T) skillVocabulary {
 		appliedTypes = append(appliedTypes, name)
 	}
 	slices.Sort(appliedTypes)
+	undressable := slices.Clone(undressableCategories)
+	slices.Sort(undressable)
+	for _, c := range undressable {
+		require.Contains(t, skillCategoryMap, c, "undressableCategories names %q, which is not a skill category", c)
+	}
 
 	return skillVocabulary{
 		Comment:          vocabularyComment,
@@ -235,6 +244,8 @@ func buildSkillVocabulary(t *testing.T) skillVocabulary {
 		VisualTriggersByCategory: visualTriggersByCategory,
 		VisualCountMaxByKind:     visualCountMaxByKind,
 		VisualAppliedEffectTypes: appliedTypes,
+		Capabilities:             sortedKeys(capabilityMap),
+		UndressableCategories:    undressable,
 	}
 }
 

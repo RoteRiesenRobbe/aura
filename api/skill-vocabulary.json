@@ -793,5 +793,12 @@
     "hot_aura",
     "instant_dot",
     "instant_hot"
+  ],
+  "capabilities": [
+    "fly"
+  ],
+  "undressableCategories": [
+    "camp",
+    "character"
   ]
 }
