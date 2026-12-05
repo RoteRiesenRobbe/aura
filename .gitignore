@@ -32,6 +32,9 @@ frontend/package-lock.json
 # read by eye, so the scripts shoot deliberately and every run overwrites them.
 # Ignored rather than swept, so `git status` after a harness run stays readable.
 /.claude/skills/verify/*.png
+# The scripts write those paths relative to the working directory, so a run
+# started in backend/ lands them under backend/.claude/ instead.
+/backend/.claude/skills/verify/*.png
 scripts/__pycache__/
 
 # Tiled writes a per-user session file next to the project (open files, zoom,
@@ -47,3 +50,7 @@ frontend/icons-prebuilt/
 **/icons/atlas-*.png
 **/icons/icons.json
 frontend/node_modules/.cache/aura-icon-pack-hashes.json
+
+# vitest's results cache, written when it is started from the repo root
+# instead of frontend/.
+.vite/
