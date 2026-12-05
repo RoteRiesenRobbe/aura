@@ -13222,6 +13222,39 @@
           "angle": 0,
           "respawnTicks": 3600,
           "respawnVariancePct": 0.1
+        },
+        {
+          "mob": "DireWolf",
+          "x": -162.93,
+          "y": 22.7,
+          "angle": 5.3,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 3,
+          "idleSpeedFactor": 0.6,
+          "level": 9
+        },
+        {
+          "mob": "DireWolf",
+          "x": -163.43,
+          "y": 27.7,
+          "angle": 2.21,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 3,
+          "idleSpeedFactor": 0.6,
+          "level": 10
+        },
+        {
+          "mob": "DireWolf",
+          "x": -161.43,
+          "y": 31.2,
+          "angle": 0.24,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 3,
+          "idleSpeedFactor": 0.6,
+          "level": 10
         }
       ],
       "exits": [
@@ -22158,64 +22191,614 @@
       },
       "spawns": [
         {
-          "mob": "Bandit",
-          "x": -129.47,
-          "y": -48.42,
-          "angle": 2.69,
+          "mob": "EliteBandit",
+          "x": -105.29,
+          "y": -86,
+          "angle": 2.91,
           "respawnTicks": 1800,
           "respawnVariancePct": 0.2,
           "wanderRadius": 2,
-          "level": 6
+          "level": 15
+        },
+        {
+          "mob": "Bandit",
+          "x": -106.43,
+          "y": -88.78,
+          "angle": 2.21,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 15
         },
         {
           "mob": "BanditRanged",
-          "x": -127.94,
-          "y": -49.09,
-          "angle": 1.85,
+          "x": -103.35,
+          "y": -83.71,
+          "angle": 4.38,
           "respawnTicks": 1800,
           "respawnVariancePct": 0.2,
           "wanderRadius": 2,
-          "level": 5
+          "level": 15
         },
         {
-          "mob": "Bear",
-          "x": -107.35,
-          "y": -38.66,
-          "angle": 4.58,
+          "mob": "EliteBandit",
+          "x": -127.79,
+          "y": -81.5,
+          "angle": 4.13,
           "respawnTicks": 1800,
           "respawnVariancePct": 0.2,
           "wanderRadius": 2,
-          "level": 7
+          "level": 15
+        },
+        {
+          "mob": "BanditPyromancer",
+          "x": -129.99,
+          "y": -79.46,
+          "angle": 1.88,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 15
         },
         {
           "mob": "Bandit",
-          "x": -130.54,
-          "y": -47.89,
-          "angle": 5.52,
+          "x": -126.33,
+          "y": -84.12,
+          "angle": 5.63,
           "respawnTicks": 1800,
           "respawnVariancePct": 0.2,
           "wanderRadius": 2,
-          "level": 7
+          "level": 15
+        },
+        {
+          "mob": "EliteBandit",
+          "x": -169.79,
+          "y": -90.5,
+          "angle": 5.63,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 15
+        },
+        {
+          "mob": "RallyDrummer",
+          "x": -167.79,
+          "y": -92.74,
+          "angle": 4.39,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 16
         },
         {
           "mob": "Bandit",
-          "x": -129.8,
-          "y": -49.49,
-          "angle": 5.52,
+          "x": -171,
+          "y": -87.75,
+          "angle": 1.87,
           "respawnTicks": 1800,
           "respawnVariancePct": 0.2,
           "wanderRadius": 2,
-          "level": 7
+          "level": 15
+        },
+        {
+          "mob": "EliteBandit",
+          "x": -145.79,
+          "y": -83,
+          "angle": 4.97,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 15
+        },
+        {
+          "mob": "Bandit",
+          "x": -148.45,
+          "y": -81.61,
+          "angle": 5.24,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 15
         },
         {
           "mob": "BanditHealer",
-          "x": -129.2,
-          "y": -49.76,
+          "x": -143.69,
+          "y": -85.14,
+          "angle": 6.15,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 15
+        },
+        {
+          "mob": "EliteBandit",
+          "x": -121.79,
+          "y": -98,
+          "angle": 2.91,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 16
+        },
+        {
+          "mob": "Bandit",
+          "x": -124.76,
+          "y": -97.61,
+          "angle": 1.33,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 16
+        },
+        {
+          "mob": "BanditRanged",
+          "x": -119.08,
+          "y": -99.29,
+          "angle": 4.34,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 16
+        },
+        {
+          "mob": "EliteBandit",
+          "x": -105.29,
+          "y": -98,
+          "angle": 5.26,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 16
+        },
+        {
+          "mob": "BanditPyromancer",
+          "x": -103.49,
+          "y": -95.6,
+          "angle": 5.07,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 16
+        },
+        {
+          "mob": "Bandit",
+          "x": -107.74,
+          "y": -99.73,
+          "angle": 6.24,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 16
+        },
+        {
+          "mob": "EliteBandit",
+          "x": -136.79,
+          "y": -75.5,
+          "angle": 3.35,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 15
+        },
+        {
+          "mob": "RallyDrummer",
+          "x": -137.53,
+          "y": -78.41,
+          "angle": 1.57,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 15
+        },
+        {
+          "mob": "Bandit",
+          "x": -135.19,
+          "y": -72.96,
           "angle": 0.37,
           "respawnTicks": 1800,
           "respawnVariancePct": 0.2,
           "wanderRadius": 2,
-          "level": 6
+          "level": 15
+        },
+        {
+          "mob": "EliteBandit",
+          "x": -96.29,
+          "y": -77,
+          "angle": 3.3,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 15
+        },
+        {
+          "mob": "Bandit",
+          "x": -96.07,
+          "y": -79.99,
+          "angle": 4.74,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 15
+        },
+        {
+          "mob": "BanditHealer",
+          "x": -95.57,
+          "y": -74.09,
+          "angle": 2.63,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 15
+        },
+        {
+          "mob": "Bandit",
+          "x": -139.79,
+          "y": -48.5,
+          "angle": 1.41,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "Bandit",
+          "x": -137.66,
+          "y": -50.61,
+          "angle": 1.74,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "BanditRanged",
+          "x": -141.16,
+          "y": -45.83,
+          "angle": 3.97,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "Bandit",
+          "x": -120.29,
+          "y": -54.5,
+          "angle": 0.59,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "BanditHealer",
+          "x": -119.59,
+          "y": -51.58,
+          "angle": 2.25,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "BanditRanged",
+          "x": -121.86,
+          "y": -57.06,
+          "angle": 3.78,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "BanditPyromancer",
+          "x": -157.79,
+          "y": -60.5,
+          "angle": 4.7,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "Bandit",
+          "x": -155.63,
+          "y": -62.58,
+          "angle": 5.36,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "BanditRanged",
+          "x": -159.2,
+          "y": -57.85,
+          "angle": 0.69,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "RallyDrummer",
+          "x": -163.79,
+          "y": -44,
+          "angle": 2.33,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "Bandit",
+          "x": -166.79,
+          "y": -43.89,
+          "angle": 0.87,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "Bandit",
+          "x": -160.97,
+          "y": -45.03,
+          "angle": 3.64,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "Bandit",
+          "x": -103.79,
+          "y": -48.5,
+          "angle": 2.33,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "BanditRanged",
+          "x": -102.55,
+          "y": -51.23,
+          "angle": 3.14,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "BanditPyromancer",
+          "x": -104.12,
+          "y": -45.52,
+          "angle": 3.79,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "Bandit",
+          "x": -120.29,
+          "y": -68,
+          "angle": 3.06,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "Bandit",
+          "x": -117.35,
+          "y": -68.61,
+          "angle": 3.42,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "BanditRanged",
+          "x": -122.89,
+          "y": -66.51,
+          "angle": 3.95,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "Bandit",
+          "x": -115.79,
+          "y": -44,
+          "angle": 0.81,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "BanditHealer",
+          "x": -112.79,
+          "y": -44.11,
+          "angle": 0.94,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "BanditRanged",
+          "x": -118.61,
+          "y": -42.97,
+          "angle": 3.97,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "BanditPyromancer",
+          "x": -139.79,
+          "y": -57.5,
+          "angle": 5.52,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "Bandit",
+          "x": -142.42,
+          "y": -56.05,
+          "angle": 1.9,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "BanditRanged",
+          "x": -137.74,
+          "y": -59.69,
+          "angle": 6.07,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "RallyDrummer",
+          "x": -165.29,
+          "y": -68,
+          "angle": 1.08,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "Bandit",
+          "x": -167.34,
+          "y": -70.19,
+          "angle": 2.39,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 15
+        },
+        {
+          "mob": "Bandit",
+          "x": -162.66,
+          "y": -66.55,
+          "angle": 4.4,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "Bandit",
+          "x": -177.29,
+          "y": -42.5,
+          "angle": 4.45,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "BanditRanged",
+          "x": -175.19,
+          "y": -44.64,
+          "angle": 5.14,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "BanditPyromancer",
+          "x": -178.63,
+          "y": -39.82,
+          "angle": 2.94,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "Bandit",
+          "x": -94.79,
+          "y": -51.5,
+          "angle": 1.2,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "Bandit",
+          "x": -94.72,
+          "y": -48.5,
+          "angle": 5.51,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "BanditRanged",
+          "x": -95.78,
+          "y": -54.33,
+          "angle": 3.64,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 14
+        },
+        {
+          "mob": "Bandit",
+          "x": -136.79,
+          "y": -38,
+          "angle": 4.72,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "BanditHealer",
+          "x": -139.76,
+          "y": -38.39,
+          "angle": 0.59,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "BanditRanged",
+          "x": -133.84,
+          "y": -38.54,
+          "angle": 3.25,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
+        },
+        {
+          "mob": "Bear",
+          "x": -154.79,
+          "y": -48.5,
+          "angle": 3.95,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 2,
+          "level": 13
         }
       ],
       "bindPoints": [

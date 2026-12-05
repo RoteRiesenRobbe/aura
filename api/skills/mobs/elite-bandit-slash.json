@@ -1,5 +1,5 @@
 {
-  "_comment": "An elite bandit's slash: 17.5 HP plus 2.5 per level to the nearest enemy within a 1.2-unit ring every 40 ticks, with a 25% chance to crit for double damage. The radius keeps the elite's reach inside the player's own melee range, matching its facetank identity. All values placeholder.",
+  "_comment": "An elite bandit's slash: 11.7 HP plus 1.67 per level to the nearest enemy within a 1.2-unit ring every 40 ticks, with a 25% chance to crit for double damage. The radius keeps the elite's reach inside the player's own melee range, matching its facetank identity. All values placeholder.",
   "id": 123,
   "name": "EliteBanditSlash",
   "category": "active_aura",
@@ -14,8 +14,8 @@
       "type": "damage_aura",
       "radius": 1.2,
       "radiusPerLevel": 0.0,
-      "damageHP": 17.5,
-      "damageHPPerLevel": 2.5,
+      "damageHP": 11.7,
+      "damageHPPerLevel": 1.67,
       "critChance": 0.25,
       "critFactor": 2.0,
       "variance": 0.15,

@@ -7,7 +7,7 @@
   "tier": "normal",
   "curveLevel": 5,
   "factors": {
-    "baseMaxHealth": 108,
+    "baseMaxHealth": 70,
     "maxHealthVariance": 0.1,
     "speed": 0.55,
     "deltaPhi": 0.1,
