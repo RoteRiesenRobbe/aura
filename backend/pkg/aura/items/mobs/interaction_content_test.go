@@ -176,6 +176,9 @@ var expectedConversants = []string{
 	// The vertical slice's SH (plan-vertical-slice.md §5.6, R38): the nature
 	// trainer in Dionsburg, beside the Emberkeeper.
 	"CircleDruid",
+	// The vertical slice's VS2 (plan-vertical-slice.md): the playtest border
+	// sign, a talking object that calls out on approach (ambient).
+	"PlaytestBorder",
 }
 
 func conversants(t *testing.T) map[string]*MobDefinition {
@@ -318,8 +321,15 @@ func TestContent_AuthoredTrees(t *testing.T) {
 	// The TownCrier was the NPC D18 exists for (it called out as you passed).
 	// The POs removed the hail (plan-vertical-slice.md F13): no conversant
 	// carries ambient lines now; the field and its presenter stay, covered by
-	// their unit tests. The greeting inside the dialogue stays.
+	// their unit tests. The greeting inside the dialogue stays. The one walk-by
+	// line since is the playtest border sign's (plan-vertical-slice.md VS2,
+	// PO 2026-12-06): it exists to call out "END OF PLAYTEST AREA".
+	assert.NotEmpty(t, found["PlaytestBorder"].Interaction.Ambient,
+		"the playtest border calls out as you approach (VS2)")
 	for name, def := range found {
+		if name == "PlaytestBorder" {
+			continue
+		}
 		assert.Empty(t, def.Interaction.Ambient,
 			"%s calls out as you pass; F13 removed the game's only walk-by line", name)
 	}

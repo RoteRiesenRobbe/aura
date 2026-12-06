@@ -333,6 +333,8 @@
   "conv.MinerGuildAssociate.ore-coal-good-building-stone": "Ore, coal, good building stone. The guild digs it, I sell it.",
   "conv.MinerGuildAssociate.rocks-in-your-way": "Rocks in your way? A pickaxe will see you through.",
   "conv.PirateDeckhand.ahoy-matey-you-actually-made": "Ahoy matey, you actually made it through that hellish swamp?",
+  "conv.PlaytestBorder.end-of-playtest-area": "END OF PLAYTEST AREA",
+  "conv.PlaytestBorder.you-have-reached-the-end": "You have reached the end of the playtest area. Come back here later.",
   "conv.PortalHome.it-leads-to-the-campfire": "It leads to the caster's campfire.",
   "conv.PortalSummon.it-leads-to-whoever-opened": "It leads to the one who opened it.",
   "conv.Reinhard.a-lost-shipment": "A lost shipment",

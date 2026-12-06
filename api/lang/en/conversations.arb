@@ -1336,6 +1336,14 @@
   "@conv.PirateDeckhand.ahoy-matey-you-actually-made": {
     "description": "Pirate Deckhand speaks this in the conversation, node \"root\", line 1."
   },
+  "conv.PlaytestBorder.end-of-playtest-area": "END OF PLAYTEST AREA",
+  "@conv.PlaytestBorder.end-of-playtest-area": {
+    "description": "Playtest Border calls this out to a player walking past (speech bubble)."
+  },
+  "conv.PlaytestBorder.you-have-reached-the-end": "You have reached the end of the playtest area. Come back here later.",
+  "@conv.PlaytestBorder.you-have-reached-the-end": {
+    "description": "Playtest Border speaks this in the conversation, node \"root\", line 1."
+  },
   "conv.PortalHome.it-leads-to-the-campfire": "It leads to the caster's campfire.",
   "@conv.PortalHome.it-leads-to-the-campfire": {
     "description": "Portal Home speaks this in the conversation, node \"root\", line 2."

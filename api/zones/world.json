@@ -14904,6 +14904,18 @@
           "respawnVariancePct": 0.2,
           "wanderRadius": 0.5,
           "idleSpeedFactor": 0.3
+        },
+        {
+          "mob": "PlaytestBorder",
+          "x": -48.5,
+          "y": 38,
+          "angle": 0
+        },
+        {
+          "mob": "PlaytestBorder",
+          "x": -89.5,
+          "y": 92.9,
+          "angle": 0
         }
       ],
       "bindPoints": [
@@ -21542,6 +21554,12 @@
           "respawnVariancePct": 0.2,
           "wanderRadius": 2,
           "level": 18
+        },
+        {
+          "mob": "PlaytestBorder",
+          "x": 27.6,
+          "y": -16.9,
+          "angle": 0
         }
       ],
       "exits": [
@@ -24424,6 +24442,12 @@
           "respawnVariancePct": 0.2,
           "wanderRadius": 2,
           "level": 10
+        },
+        {
+          "mob": "PlaytestBorder",
+          "x": -49.4,
+          "y": -38.5,
+          "angle": 0
         }
       ],
       "bindPoints": [
@@ -32645,6 +32669,18 @@
           "respawnVariancePct": 0.2,
           "wanderRadius": 2,
           "level": 15
+        },
+        {
+          "mob": "PlaytestBorder",
+          "x": -136.8,
+          "y": 110.5,
+          "angle": 0
+        },
+        {
+          "mob": "PlaytestBorder",
+          "x": -103.2,
+          "y": 110.5,
+          "angle": 0
         }
       ],
       "exitAreas": [

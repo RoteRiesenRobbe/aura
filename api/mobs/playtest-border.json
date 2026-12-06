@@ -1,0 +1,37 @@
+{
+  "_comment": "The playtest border marker (plan-vertical-slice.md VS2): a talking sign placed on the far side of every road or tunnel that leaves the playtest area. It calls out once as a player walks into range (ambient) and repeats the message on E. It blocks nothing; it only tells players they have left the slice. Same shape as forest-sign.json (townsfolk, speed 0, collisionLayer 97, xpFactor 0), reusing the Signpost art drawn larger through body.radius. Radius and range are [PLACEHOLDER]. Remove the placements to reopen a region.",
+  "id": 142,
+  "name": "PlaytestBorder",
+  "type": "MOB",
+  "entityType": "Signpost",
+  "faction": "townsfolk",
+  "role": "creature",
+  "tier": "normal",
+  "curveLevel": 1,
+  "factors": {
+    "baseMaxHealth": 200,
+    "xpFactor": 0,
+    "speed": 0
+  },
+  "body": {
+    "radius": 1.0,
+    "collisionLayer": 97,
+    "collisionMask": 16,
+    "aggroRadius": 1.0
+  },
+  "skills": [],
+  "interaction": {
+    "range": 4.0,
+    "ambient": [
+      {"id": "end-of-playtest-area"}
+    ],
+    "nodes": [
+      {
+        "id": "root",
+        "lines": [
+          {"id": "you-have-reached-the-end"}
+        ]
+      }
+    ]
+  }
+}

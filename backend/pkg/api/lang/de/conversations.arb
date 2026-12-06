@@ -333,6 +333,8 @@
   "conv.Miner.what-happened-down-there": "Was ist da unten passiert?",
   "conv.MinerGuildAssociate.ore-coal-good-building-stone": "Erz, Kohle, guter Baustein. Die Gilde gräbt es aus, ich verkaufe es.",
   "conv.MinerGuildAssociate.rocks-in-your-way": "Steine im Weg? Mit einer Spitzhacke kommst du durch.",
+  "conv.PlaytestBorder.end-of-playtest-area": "ENDE DES TESTGEBIETS",
+  "conv.PlaytestBorder.you-have-reached-the-end": "Du hast das Ende des Testgebiets erreicht. Komm später wieder her.",
   "conv.PortalHome.it-leads-to-the-campfire": "Es führt zum Lagerfeuer des Zaubernden.",
   "conv.PortalSummon.it-leads-to-whoever-opened": "Es führt zu dem, der es geöffnet hat.",
   "conv.PirateDeckhand.ahoy-matey-you-actually-made": "Ahoi, Kumpel, du hast es tatsächlich durch diesen höllischen Sumpf geschafft?",

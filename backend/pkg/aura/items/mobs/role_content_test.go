@@ -138,7 +138,9 @@ func TestContent_AuthoredRoleCensus(t *testing.T) {
 	// Associate (talkable) and the Young Wolf (fighting creature): 109 -> 111.
 	// + SH (plan-vertical-slice.md R38): the Druid of the Circle, the standing
 	// talkable-NPC shape: 111 -> 112.
-	assert.Len(t, byRole[RoleCreature], 112, "everything else is a creature")
+	// + VS2 (plan-vertical-slice.md): the playtest border sign, a talking
+	// object: 112 -> 113.
+	assert.Len(t, byRole[RoleCreature], 113, "everything else is a creature")
 	assert.Len(t, byRole, 2, "no def carries a role outside the two")
 }
 
