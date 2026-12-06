@@ -880,6 +880,34 @@ The level-1 yardstick: Hendrik teaches Spear Throw at level 1 (25 damage, radius
 - ⚑ **The list order is tested:** `c2a-ascension-site` and
   `TestAscensionSites_AtLeastOneOrdersItsRewardsItself` read it; any removal re-runs both.
 
+**Measured (2026-12-06, VS4 step 5, the heir walk's simulated half).** The simharness
+now takes a cooldown (`-player-cooldown Name[:level]`, pressed whenever ready and a mob is
+in reach). A level-1 player, 100 HP, crit 0.05, 200 fights each; time to kill, median:
+
+| Loadout at level 1 | Boar 3 | Boar 5 | Young Wolf 4 |
+|---|---|---|---|
+| Damage (free at 1) | 8.0 s | 10.7 s | 9.3 s |
+| Damage + Spear Throw (Hendrik, level 1) | 6.7 s | 8.0 s | 6.7 s |
+| Short Spear + Spear Throw (Hendrik, level 1) | 8.0 s | 9.3 s (115/200 won) | 8.0 s |
+| Damage + Envenom (gift) | 6.7 s | 8.0 s | 6.7 s |
+| Damage + Rime Burst (gift) | 6.7 s | 8.0 s | 6.7 s |
+| Frostbite (gift) | 8.0 s | 10.7 s | 9.3 s |
+| Damage + Keen Eye (gift, crit 0.07) | 8.0 s | 10.7 s | 9.3 s |
+| Blight (gift) | lost 200/200 | lost 200/200 | lost 200/200 |
+
+- **No gift beats the level-1 kit.** Envenom and Rime Burst match Damage + Spear Throw;
+  Frostbite and Keen Eye change nothing measurable here.
+- **Blight at level 1 is the weakest pick, not the strongest:** with a 1,000-HP pool it
+  needs 14.6 s for the level-3 Boar (Damage 8.0 s), the boar kills a 100-HP heir in about
+  14 s; at level 5 it reaches 8.6 s. An heir who picks it still holds Damage and can switch.
+  R54 (keep) stands on the numbers.
+- **The handover, in the browser** (`c2a-ascension-site`, 51/52, the red is the known WebGL
+  console error): after the ceremony the heir is created and joins at level 1
+  (`XP 0/300`), holds Rime Burst at 1/5, and wakes 0.2 u from where a fresh character
+  wakes (the city stone authors no heirHome).
+- **Left for a person:** feel and pacing of the heir's first stretch; folded into the
+  playtest unless the PO wants a look first.
+
 ### 5.8 VS-F1: the Orc Warlord at the south gate (designed 2026-12-06, R58-R61)
 
 **Today:** the encounter (`backend/pkg/aura/encounter/warlord.go`) reads four anchors of

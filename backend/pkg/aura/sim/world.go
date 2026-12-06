@@ -1,8 +1,8 @@
 package sim
 
 import (
-	"github.com/RoteRiesenRobbe/aura/pkg/aura/lang"
 	"fmt"
+	"github.com/RoteRiesenRobbe/aura/pkg/aura/lang"
 	"math"
 	"math/rand"
 	"net/http"
@@ -65,6 +65,14 @@ func NewWorld(sc Scenario, seed int64) *World {
 		regenTick = DefaultRegenTick
 	}
 
+	registry := soloRegistry{sc.Player.Aura.definition(1, "Harvest")}
+	if cd := sc.Player.Cooldown; cd != nil {
+		if cd.Def.ID == registry[0].ID {
+			panic(fmt.Sprintf("sim: cooldown %q shares skill ID %d with the synthetic aura", cd.Def.Name, cd.Def.ID))
+		}
+		registry = append(registry, cd.Def)
+	}
+
 	g := &simGame{
 		entities: make(map[uint64]model.BasicEntity),
 		config: &cfg.GameConfig{
@@ -97,7 +105,7 @@ func NewWorld(sc Scenario, seed int64) *World {
 		// The synthetic aura rides the start-loadout name player.New looks up
 		// (Harvest — né TurnipPull — since the C1 peasant start) — the payload is still the
 		// scenario's damage aura, only the lookup name follows the live game.
-		registry: soloRegistry{sc.Player.Aura.definition(1, "Harvest")},
+		registry: registry,
 	}
 
 	// The minimal real system set, added exactly like core.NewGameWith —
@@ -137,6 +145,10 @@ func NewWorld(sc Scenario, seed int64) *World {
 	// "nothing active" so an idle player does not fight back.
 	if sc.PlayerAuraActive {
 		pl.SkillComponent().SetActiveAura(0)
+	}
+	if cd := sc.Player.Cooldown; cd != nil {
+		pl.SkillComponent().EquipCooldown(0, cd.Def, cd.Level)
+		pl.SkillComponent().Discover(cd.Def.ID)
 	}
 	g.AddEntity(pl)
 
@@ -188,8 +200,28 @@ func NewWorld(sc Scenario, seed int64) *World {
 
 // Step advances the world one fixed tick, at the same dt the live loop uses.
 func (w *World) Step() {
+	w.pressCooldown()
 	w.game.World.Update(constant.StepMillis)
 	w.game.tick++
+}
+
+// pressCooldown is the sim player's one input: cooldown slot 0, pressed when
+// it is ready and a living mob stands within its reach, so no cast is wasted
+// into thin air (the live player path consumes a cooldown fired at nothing).
+func (w *World) pressCooldown() {
+	sc := w.Player.SkillComponent()
+	es := sc.CooldownSlots[0]
+	if es == nil || sc.SlotCooldownRemaining(0) > 0 || len(sc.PendingCooldowns) > 0 {
+		return
+	}
+	reach := es.EffectiveRadius()
+	at := w.Player.Position()
+	for _, m := range w.Mobs {
+		if m.Health() > 0 && m.Position().DistanceTo(at) <= reach {
+			sc.RequestCooldownActivation(0)
+			return
+		}
+	}
 }
 
 // simGame is the sim's model.Game: just enough for the systems and entity
@@ -276,26 +308,30 @@ func (g *simGame) RemoveEntity(e ecs.BasicEntity) {
 
 // soloRegistry is a skills.Registry over exactly one definition — the
 // synthetic player aura, registered under the name player.New looks up.
-type soloRegistry struct {
-	def *skills.SkillDefinition
-}
+// soloRegistry serves the player's skills: the synthetic aura first, then an
+// authored cooldown when the scenario carries one.
+type soloRegistry []*skills.SkillDefinition
 
 func (r soloRegistry) Get(id skills.SkillID) (*skills.SkillDefinition, error) {
-	if id == r.def.ID {
-		return r.def, nil
+	for _, def := range r {
+		if def.ID == id {
+			return def, nil
+		}
 	}
 	return nil, fmt.Errorf("skill ID %d not found", id)
 }
 
 func (r soloRegistry) GetByName(name string) (*skills.SkillDefinition, error) {
-	if name == r.def.Name {
-		return r.def, nil
+	for _, def := range r {
+		if def.Name == name {
+			return def, nil
+		}
 	}
 	return nil, fmt.Errorf("skill %q not found", name)
 }
 
 func (r soloRegistry) All() []*skills.SkillDefinition {
-	return []*skills.SkillDefinition{r.def}
+	return r
 }
 
 // nopClient satisfies model.Client for the headless player: no queued
@@ -315,8 +351,8 @@ func (nopClient) NextRespec() *model.Respec                   { return nil }
 func (nopClient) NextUseUtility() *model.UseUtility           { return nil }
 func (nopClient) NextStartFlight() *model.StartFlight         { return nil }
 func (nopClient) SendMessage([]byte) error                    { return nil }
-func (nopClient) SendUnlock(uint64, lang.Message) error             { return nil }
-func (nopClient) SendJournal(lang.Message) error                    { return nil }
+func (nopClient) SendUnlock(uint64, lang.Message) error       { return nil }
+func (nopClient) SendJournal(lang.Message) error              { return nil }
 func (nopClient) Close()                                      {}
 func (nopClient) UUID() uuid.UUID                             { return uuid.Nil }
 

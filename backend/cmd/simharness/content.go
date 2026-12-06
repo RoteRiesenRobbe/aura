@@ -265,44 +265,67 @@ func loadPresets(contentDir string, mobLevel int) ([]mobPreset, []playerAuraPres
 	return presets, players, nil
 }
 
-// playerAuraSpecByName derives one player skill's damage-aura numbers at an
-// arbitrary skill level — the CLI's -player-aura path (the explorer dropdown
-// rides loadPresets instead).
-func playerAuraSpecByName(contentDir, ref string) (sim.AuraSpec, error) {
+// skillByRef resolves a Name[:level] flag value against the authored skills.
+// flagName only labels the errors.
+func skillByRef(contentDir, flagName, ref string) (*skills.SkillDefinition, int, error) {
 	name, level := ref, 1
 	if i := strings.LastIndex(ref, ":"); i >= 0 {
 		var err error
 		name = ref[:i]
 		level, err = strconv.Atoi(ref[i+1:])
 		if err != nil || level < 1 {
-			return sim.AuraSpec{}, fmt.Errorf("-player-aura %q: level must be a positive integer", ref)
+			return nil, 0, fmt.Errorf("%s %q: level must be a positive integer", flagName, ref)
 		}
 	}
 
 	c, err := contentFS(contentDir)
 	if err != nil {
-		return sim.AuraSpec{}, err
+		return nil, 0, err
 	}
 	fr, err := factions.RegistryFromFS(c.factions)
 	if err != nil {
-		return sim.AuraSpec{}, fmt.Errorf("loading factions: %w", err)
+		return nil, 0, fmt.Errorf("loading factions: %w", err)
 	}
 	sr, err := skills.RegistryFromFS(c.skills, fr)
 	if err != nil {
-		return sim.AuraSpec{}, fmt.Errorf("loading skills: %w", err)
+		return nil, 0, fmt.Errorf("loading skills: %w", err)
 	}
 	def, err := sr.GetByName(name)
 	if err != nil {
-		return sim.AuraSpec{}, err
+		return nil, 0, err
 	}
 	if level > def.MaxLevel {
-		return sim.AuraSpec{}, fmt.Errorf("-player-aura %q: %s caps at level %d", ref, def.Name, def.MaxLevel)
+		return nil, 0, fmt.Errorf("%s %q: %s caps at level %d", flagName, ref, def.Name, def.MaxLevel)
+	}
+	return def, level, nil
+}
+
+// playerAuraSpecByName derives one player skill's damage-aura numbers at an
+// arbitrary skill level — the CLI's -player-aura path (the explorer dropdown
+// rides loadPresets instead).
+func playerAuraSpecByName(contentDir, ref string) (sim.AuraSpec, error) {
+	def, level, err := skillByRef(contentDir, "-player-aura", ref)
+	if err != nil {
+		return sim.AuraSpec{}, err
 	}
 	spec, err := auraSpecOf(def, level, 1)
 	if err != nil {
 		return sim.AuraSpec{}, fmt.Errorf("-player-aura %q: %w", ref, err)
 	}
 	return spec, nil
+}
+
+// playerCooldownByName is the CLI's -player-cooldown path: the authored
+// cooldown itself, run as loaded (plan-vertical-slice.md VS4).
+func playerCooldownByName(contentDir, ref string) (*sim.CooldownSpec, error) {
+	def, level, err := skillByRef(contentDir, "-player-cooldown", ref)
+	if err != nil {
+		return nil, err
+	}
+	if def.Category != skills.SkillCategoryCooldown {
+		return nil, fmt.Errorf("-player-cooldown %q: %s is not a cooldown", ref, def.Name)
+	}
+	return &sim.CooldownSpec{Name: def.Name, Level: level, Def: def}, nil
 }
 
 // placementsInput is the -placements CLI surface, gathered so main.go stays a

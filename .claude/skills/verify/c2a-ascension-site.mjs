@@ -54,7 +54,7 @@ import { execFileSync } from 'child_process';
 import { readFileSync } from 'fs';
 import { createRequire } from 'module';
 import { join } from 'path';
-import { joinAsNewCharacter } from './lib/join.mjs';
+import { harnessCharacterName, joinAsNewCharacter } from './lib/join.mjs';
 
 const workdir = process.env.AURA_RUN_DIR || join(process.env.HOME, '.cache/aurahunter-run');
 const require = createRequire(join(workdir, 'noop.js'));
@@ -99,6 +99,7 @@ const EMPTY_PICK = 'Ascend without a reward';
 // having bought it. The client renders DISPLAY names, so it arrives spaced.
 // The two authored rows this script drives, one per state (C3 step 4).
 const GATED_ROW = 'Frost Shield';   // gated: bloodline_ascensions >= 3
+const GIFT_ID = 143;                // RimeBurst's skill id, api/skills/rime-burst.json
 const UNGATED_ROW = 'Rime-Burst';   // ungated, and a displayName override
 const REPICK_ROW = 'Frostbite';     // a second ungated reward, for the re-pick leg (AC1)
 const CONFIRM_ROW = 'Ascend.';      // the summary's Confirm (plan-ascension-ceremony.md D6)
@@ -131,6 +132,9 @@ await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 120_000 });
 const characterName = await joinAsNewCharacter(page, 'stone');
 await page.waitForFunction(() => !!window.game?.character, null, { timeout: 120_000 });
 await page.waitForSelector('#console_command', { state: 'attached', timeout: 60_000 });
+// Where a fresh character wakes, before any WARP: the city stone authors no
+// heirHome, so its heir must wake here too (plan-vertical-slice.md VS4).
+const freshSpawn = await page.evaluate(() => ({ x: window.game.character.getX(), y: window.game.character.getY() }));
 
 // The develop panel is a large draggable table over the right-hand side; a real
 // mouse click under it hits the table instead of the element, silently.
@@ -722,6 +726,36 @@ if (ungatedRow) {
       tiles.includes(PICKED_PORTRAIT) && !worn.includes(PICKED_PORTRAIT) && !tiles.includes('crowned-heir'),
       tiles.join(' '));
     await page.screenshot({ path: `.claude/skills/verify/c2a-heir-${label}.png` });
+
+    // ⭐ THE HEIR IN THE WORLD (plan-vertical-slice.md VS4, the heir walk's
+    // mechanical half). c1-bloodline-seed proves a hand-inserted row reaches a
+    // join; this proves the CEREMONY's row does: the heir created on the screen
+    // above joins at level 1, wakes where a fresh character wakes (the city
+    // stone authors no heirHome), and finds the gift in the spellbook at 1.
+    const heirName = harnessCharacterName('heir');
+    // ⚑ window.game.character is the ANCESTOR until the heir's player arrives:
+    // the façade is only reassigned on a new player, so waiting for "a
+    // character" passes at once on the stale one. Wait for a different object.
+    await page.evaluate(() => { window.__ancestor = window.game?.character; });
+    await page.fill('#characterCreation .characterNameInput', heirName);
+    await page.click('#characterCreation .characterCreateSubmit');
+    await page.waitForSelector('#accountScreens.hidden', { state: 'attached', timeout: 120_000 });
+    await page.waitForFunction(() => !!window.game?.character && window.game.character !== window.__ancestor,
+      null, { timeout: 120_000 });
+    await page.waitForSelector(`#spellbookList li[data-skill-id="${GIFT_ID}"]`, { state: 'attached', timeout: 30_000 })
+      .catch(() => {});
+    const heir = await page.evaluate((id) => ({
+      x: window.game.character.getX(),
+      y: window.game.character.getY(),
+      xp: document.querySelector('#xpBar .barText')?.textContent?.trim() ?? '',
+      gift: document.querySelector(`#spellbookList li[data-skill-id="${id}"] .skillLevel`)?.textContent?.trim() ?? '',
+    }), GIFT_ID);
+    check('⭐ the heir joins at level 1 (VS4)', /^XP 0\/300$/.test(heir.xp), heir.xp || '(no XP bar)');
+    check('⭐ ...with the gift in the spellbook at level 1 (VS4)', /^1\/\d+$/.test(heir.gift),
+      heir.gift ? `${UNGATED_ROW} ${heir.gift}` : `no ${UNGATED_ROW} row`);
+    const woke = Math.hypot(heir.x - freshSpawn.x, heir.y - freshSpawn.y) / 120;
+    check('...and wakes where a fresh character wakes (no heirHome on this stone)', woke <= 3,
+      `${woke.toFixed(1)} u from the fresh spawn (${(freshSpawn.x / 120).toFixed(1)}, ${(freshSpawn.y / 120).toFixed(1)})`);
   } catch (e) {
     // Dump what the creation screen holds before anyone theorises.
     const dom = await page.evaluate(() => {

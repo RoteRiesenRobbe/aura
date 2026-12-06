@@ -160,6 +160,7 @@ func main() {
 	playerCritChance := flag.Float64("player-crit-chance", 0, "player crit chance [0,1]")
 	playerCritFactor := flag.Float64("player-crit-factor", 0, "player crit multiplier (pair with crit chance)")
 	playerAura := flag.String("player-aura", "", "prefill the player aura from an authored skill, Name[:level] (e.g. Vanguard:5); overrides the -player-dmg/-tick/-radius/-variance/-crit flags (damage effect only — C5)")
+	playerCooldown := flag.String("player-cooldown", "", "equip an authored cooldown in slot 0, Name[:level] (e.g. SpearThrow:1); the player fires it whenever it is ready and a mob is in reach")
 
 	// Mob — defaults mirror api/mobs/saber-tooth-cat.json + its aura, all
 	// [PLACEHOLDER].
@@ -252,6 +253,14 @@ func main() {
 			spec.MaxTargets = 1
 		}
 		player.Aura = spec
+	}
+	if *playerCooldown != "" {
+		cd, err := playerCooldownByName(*contentDir, *playerCooldown)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "%v\n", err)
+			os.Exit(1)
+		}
+		player.Cooldown = cd
 	}
 	// Validated here rather than deep in the world builder: this is where a
 	// typo can still be reported to the person who typed it (chunk 2).

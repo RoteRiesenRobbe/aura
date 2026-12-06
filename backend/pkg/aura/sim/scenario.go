@@ -223,6 +223,20 @@ type PlayerSpec struct {
 	// authored factor. 0 = none — the sim stays explicit-input; scenarios
 	// mirroring the live game set the conf value (0.05).
 	CritChance float32 `json:"critChance,omitempty"`
+	// Cooldown is one authored cooldown in slot 0, nil = none. The sim presses
+	// it the moment it is ready and a mob stands in its reach, the best a
+	// player can do with it (plan-vertical-slice.md VS4: the heir's gifts).
+	Cooldown *CooldownSpec `json:"cooldown,omitempty"`
+}
+
+// CooldownSpec is a real authored cooldown at a level. Unlike AuraSpec it is
+// not synthetic: Def runs through the SkillSystem as loaded, so any cooldown
+// effect the game fires (instant damage, instant dot) is measured as played.
+// Name and Level are what the report shows.
+type CooldownSpec struct {
+	Name  string                  `json:"name"`
+	Level int                     `json:"level"`
+	Def   *skills.SkillDefinition `json:"-"`
 }
 
 // MobSpec is the synthetic mob: pool, movement/acquisition geometry and one

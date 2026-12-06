@@ -241,7 +241,7 @@ Run the harnesses whose "Re-run when" column matches what you changed BEFORE wri
 | `c0-honest-plate.mjs` | nameplate gray boundary equals the server pay boundary |  | `Welcome`'s gray fields, `codec.Welcome`, ... |
 | `c2-world-walk.mjs` | placed world matches the placement table across ten rating bands |  | `api/zones/world.json` spawn levels, `scripts/world-place.py`'s table, ... |
 | `c3-zone-editor-level.mjs` | zone editor authoring a per-spawn level |  | `ZoneSpawn`, `getZoneAsJSON`/`fromJSON`, the spawn tool panel, `drawSpawnMarker`, ... |
-| `c2a-ascension-site.mjs` | ascension site end to end up to the pick |  | `api/mobs/ascension-stone.json`, its `world.json` spawn, ... |
+| `c2a-ascension-site.mjs` | ascension site end to end: the pick, the ceremony, and the heir's first join (level 1, the gift at 1, the start spot; VS4) |  | `api/mobs/ascension-stone.json`, its `world.json` spawn, ... |
 | `c3-memorial-catalog.mjs` | memorial and its two live-world gates |  | `api/mobs/memorial-stone.json` + its `world.json` spawn, `sys/memorial_rows.go`, ... |
 | `pf2-slice-world.mjs` | vertical slice PF2 on the LIVE world: memorial vs stone, Pickaxe teacher, crab quest end to end |  | `api/mobs/memorial-stone.json` + `miner-guild-associate.json` + `captain-brack.json` and their `world.json` spawns, `api/quests/crabs-in-the-hammocks.json` |
 | `vs2-playtest-border.mjs` | vertical slice VS2: the six border signs call out on approach and answer E |  | `api/mobs/playtest-border.json` + its `world.json` spawns, the ambient rising edge |

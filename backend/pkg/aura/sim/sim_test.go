@@ -11,6 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/items/mobs"
+	"github.com/RoteRiesenRobbe/aura/pkg/aura/skills"
 )
 
 // exactPlayer deals exactly 10 HP every 3rd tick, no rolls.
@@ -192,4 +193,44 @@ func TestRunFight_RuinousCostCanKillTheCaster(t *testing.T) {
 	// The never-kill clamp holds even here: paying leaves the caster at the
 	// 1-HP floor, never below (L4).
 	assert.EqualValues(t, 1, w.Player.VitalSigns().Health)
+}
+
+// simBurst is a cooldown that deals hp to every enemy within 1.5, every 300
+// ticks, no rolls: the shape of Spear Throw, Rime Burst and Damage Burst.
+func simBurst(hp float32) *CooldownSpec {
+	return &CooldownSpec{Name: "SimBurst", Level: 1, Def: &skills.SkillDefinition{
+		ID: 50, Name: "SimBurst", Category: skills.SkillCategoryCooldown, MaxLevel: 1, CooldownTicks: 300,
+		Effects: []skills.EffectDef{{
+			Type: skills.EffectTypeInstantDamage, Radius: 1.5, TargetsEnemies: true,
+			Damage: &skills.DamageParams{HP: hp},
+		}},
+	}}
+}
+
+// A player cooldown is pressed the moment it is ready and a mob is in its
+// reach (plan-vertical-slice.md VS4, the heir's gifts): a 40-HP burst kills
+// the 40-HP turret on the first tick, where the aura alone needs 12.
+func TestRunFight_PlayerCooldownFiresWhenReady(t *testing.T) {
+	p := exactPlayer()
+	p.Cooldown = simBurst(40)
+
+	r := RunFight(TTK(p, turretMob(0, 1), 0.5), 1)
+
+	assert.Equal(t, OutcomeMobDied, r.Outcome)
+	assert.Less(t, r.Ticks, 12, "the burst must land before the aura's fourth hit")
+}
+
+// The burst re-fires on its cooldown, not every tick: 15 HP bursts against
+// 40 HP with the aura off would need three casts, 300 ticks apart.
+func TestRunFight_PlayerCooldownWaitsForItsCooldown(t *testing.T) {
+	p := exactPlayer()
+	p.Cooldown = simBurst(15)
+	sc := TTK(p, turretMob(0, 1), 0.5)
+	sc.PlayerAuraActive = false // the burst alone (any aura hit deals at least 1 HP)
+
+	r := RunFight(sc, 1)
+
+	assert.Equal(t, OutcomeMobDied, r.Outcome)
+	assert.GreaterOrEqual(t, r.Ticks, 600, "three casts sit 300 ticks apart")
+	assert.Less(t, r.Ticks, 700)
 }
