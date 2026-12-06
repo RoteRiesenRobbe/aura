@@ -24,5 +24,8 @@
   },
   "skills": [
     { "skillName": "BearSwipe", "level": 1 }
+  ],
+  "unlocks": [
+    { "skillName": "Tough", "chance": 0.2 }
   ]
 }

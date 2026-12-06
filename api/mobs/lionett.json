@@ -37,7 +37,8 @@
           {
             "id": "about-the-seaweed",
             "next": "brew_running"
-          }
+          },
+          { "stock": "ask-teach", "next": "teachings" }
         ]
       },
       {
@@ -103,6 +104,24 @@
         ],
         "lines": [
           {"id": "youll-find-seaweed"}
+        ]
+      },
+      {
+        "id": "teachings",
+        "lines": [
+          {"stock": "offer-teach"}
+        ],
+        "options": [
+          {
+            "grants": [
+              {
+                "stock": "teach-skill",
+                "kind": "teach_skill",
+                "skill": "Revive",
+                "requiredLevel": 6
+              }
+            ]
+          }
         ]
       }
     ]

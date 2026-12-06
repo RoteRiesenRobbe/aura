@@ -80,8 +80,8 @@ var expectedQuests = map[string]string{
 	"dire-wolves-in-the-forest":   "Dire Wolves in the Forest",
 	"kobolds-on-the-road":         "Kobolds in the Forest",
 	"spiders-in-the-diggings":     "Spiders in the Diggings",
-	"dire-wolves-at-the-camp":     "Dire Wolves at the Camp",
-	"bandits-at-the-shrine":       "Bandits at the Shrine",
+	"dire-wolves-at-the-camp":     "Two Dire Wolf Packs",
+	"bandits-at-the-shrine":       "Bandits on the Bluff",
 	"alpha-wolves-at-the-village": "Alpha Wolves at the Village",
 	"bears-at-the-walls":          "Bears at the Walls",
 	"thin-the-orc-line":           "Thin the Orc Line",
@@ -418,7 +418,7 @@ func TestContent_QuestXPBudget(t *testing.T) {
 		"kobolds-on-the-road":         645,  // L9 kobolds
 		"spiders-in-the-diggings":     930,  // L11 spiders
 		"dire-wolves-at-the-camp":     930,  // L11 dire wolves
-		"bandits-at-the-shrine":       1250, // L12–13 bandits (split the pair)
+		"bandits-at-the-shrine":       1337, // L13 bandits, ½ × 300 × 1.2¹² (SH moved the quest to the Bluff)
 		"alpha-wolves-at-the-village": 1900, // L15 alpha wolves
 		"bears-at-the-walls":          2300, // L16 bears
 		"thin-the-orc-line":           4800, // L20 elite orcs
@@ -485,18 +485,20 @@ func TestContent_QuestXPBudget(t *testing.T) {
 	}, total)
 }
 
-// EntanglingRoots (docs/plan-grandfather-knot.md §3.5) is QUEST-ONLY, the
-// Lantern rule: Grandfather Knot's turn-in row is its single source. It is also
+// EntanglingRoots (docs/plan-grandfather-knot.md §3.5) was QUEST-ONLY, the
+// Lantern rule, until the vertical slice's SH (plan-vertical-slice.md R38, PO
+// 2026-12-06) gave the Druid of the Circle a teach row at 11: two sources now,
+// Grandfather Knot's turn-in and her row, and never a kill drop. It is also
 // a ROOT at every level — instant_slow at 1.0 — so a level can only ever buy
 // duration, never a weaker hold; a re-price that drops the fraction below 1
 // turns the reward into an ordinary slow.
-func TestContent_EntanglingRootsIsQuestOnlyAndRootsAtEveryLevel(t *testing.T) {
+func TestContent_EntanglingRootsSourcesAndRootsAtEveryLevel(t *testing.T) {
 	mr, _ := contentRegistries(t)
 
 	var sources []string
 	for _, def := range mr.Mobs() {
 		for _, u := range def.Unlocks {
-			assert.NotEqual(t, "EntanglingRoots", u.Skill.Name, "%s: the quest is the only source", def.Name)
+			assert.NotEqual(t, "EntanglingRoots", u.Skill.Name, "%s: never a kill drop", def.Name)
 		}
 		if def.Interaction == nil {
 			continue
@@ -517,7 +519,9 @@ func TestContent_EntanglingRootsIsQuestOnlyAndRootsAtEveryLevel(t *testing.T) {
 					continue
 				}
 				sources = append(sources, def.Name)
-				assert.Equal(t, "the-sleeping-roots", turnInOf, "it rides the quest's turn-in row")
+				if def.Name == "GrandfatherKnot" {
+					assert.Equal(t, "the-sleeping-roots", turnInOf, "his source rides the quest's turn-in row")
+				}
 
 				require.Len(t, taught.Effects, 1)
 				e := taught.Effects[0]
@@ -529,7 +533,7 @@ func TestContent_EntanglingRootsIsQuestOnlyAndRootsAtEveryLevel(t *testing.T) {
 			}
 		}
 	}
-	assert.Equal(t, []string{"GrandfatherKnot"}, sources, "exactly one row in the world grants EntanglingRoots")
+	assert.ElementsMatch(t, []string{"GrandfatherKnot", "CircleDruid"}, sources, "exactly two rows in the world grant EntanglingRoots")
 }
 
 // Grandfather Knot's two quests walked off the REAL registry and the REAL rows'

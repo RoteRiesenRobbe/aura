@@ -96,6 +96,7 @@
             "id": "the-crabs-are-dealt",
             "grants": [
               { "id": "first-good-nights-sleep", "kind": "advance_quest", "quest": "crabs-in-the-hammocks", "fromStage": "report", "toStage": "done" },
+              { "kind": "teach_skill", "skill": "Onward", "requiredLevel": 1 },
               { "kind": "grant_xp", "xp": 1765 }
             ]
           },

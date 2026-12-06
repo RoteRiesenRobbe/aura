@@ -100,6 +100,16 @@
                 "requiredLevel": 10
               }
             ]
+          },
+          {
+            "grants": [
+              {
+                "stock": "teach-skill",
+                "kind": "teach_skill",
+                "skill": "Sanctuary",
+                "requiredLevel": 12
+              }
+            ]
           }
         ]
       }

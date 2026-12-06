@@ -192,6 +192,10 @@
   "@conv.CaveMouth.cold-air-rises-out": {
     "description": "Cave Mouth speaks this in the conversation, node \"root\", line 2."
   },
+  "conv.CircleDruid.i-teach-the-magic": "I teach the magic of root, thorn and storm. Come back as you grow, I'll have more for you.",
+  "@conv.CircleDruid.i-teach-the-magic": {
+    "description": "Circle Druid speaks this in the conversation, node \"root\", line 1."
+  },
   "conv.CityGuard.about-the-bears": "About the bears...",
   "@conv.CityGuard.about-the-bears": {
     "description": "A row the player picks when talking to City Guard (node \"root\"), written as the player's own words."
@@ -276,71 +280,27 @@
   "@conv.Emberkeeper.about-the-bandits": {
     "description": "A row the player picks when talking to Emberkeeper (node \"root\"), written as the player's own words."
   },
-  "conv.Emberkeeper.anything-new-around-here": "Anything new around here?",
-  "@conv.Emberkeeper.anything-new-around-here": {
-    "description": "A row the player picks when talking to Emberkeeper (node \"root\"), written as the player's own words."
-  },
-  "conv.Emberkeeper.ask-about-a-place": "Ask about a place.",
-  "@conv.Emberkeeper.ask-about-a-place": {
-    "description": "Emberkeeper speaks this in the conversation, node \"directions\", line 1."
-  },
-  "conv.Emberkeeper.bandits-hide-in-the-dark": "Bandits hide in the dark forest.",
-  "@conv.Emberkeeper.bandits-hide-in-the-dark": {
-    "description": "Emberkeeper speaks this in the conversation, node \"news\", line 1."
-  },
-  "conv.Emberkeeper.campfires-are-scattered-around": "Rest at a campfire, and that's where you'll wake if you fall.",
-  "@conv.Emberkeeper.campfires-are-scattered-around": {
-    "description": "Emberkeeper speaks this in the conversation, node \"dir_fires\", line 1."
-  },
-  "conv.Emberkeeper.downhill-past-the-broken-fence": "Downhill, past the broken fence.",
-  "@conv.Emberkeeper.downhill-past-the-broken-fence": {
-    "description": "Emberkeeper speaks this in the conversation, node \"dir_mill\", line 1."
-  },
   "conv.Emberkeeper.i-killed-the-6-bandits": "I killed the 6 bandits.",
   "@conv.Emberkeeper.i-killed-the-6-bandits": {
     "description": "A row the player picks when talking to Emberkeeper (node \"bandits_running\"), written as the player's own words."
   },
-  "conv.Emberkeeper.kill-6-bandits": "Kill 6 bandits from the camp east of here, then come back to me.",
+  "conv.Emberkeeper.kill-6-bandits": "Bandits have taken over Wrecker's Bluff, north of the Deep Woods. Kill 6 of them and come back to me.",
   "@conv.Emberkeeper.kill-6-bandits": {
     "description": "Emberkeeper speaks this in the conversation, node \"bandits\", line 1."
   },
-  "conv.Emberkeeper.kill-6-bandits-2": "Kill 6 bandits from the camp east of here, then come back to me.",
+  "conv.Emberkeeper.kill-6-bandits-2": "Wrecker's Bluff is north of the Deep Woods. Kill 6 bandits there, then come back to me.",
   "@conv.Emberkeeper.kill-6-bandits-2": {
     "description": "Emberkeeper speaks this in the conversation, node \"bandits_on_it\", line 1."
   },
-  "conv.Emberkeeper.north-where-the-hills-close": "North, between the hills. Bring a light, it's dark there.",
-  "@conv.Emberkeeper.north-where-the-hills-close": {
-    "description": "Emberkeeper speaks this in the conversation, node \"dir_tunnel\", line 1."
-  },
-  "conv.Emberkeeper.other-fires-like-yours": "Other fires like yours.",
-  "@conv.Emberkeeper.other-fires-like-yours": {
-    "description": "A row the player picks when talking to Emberkeeper (node \"directions\"), written as the player's own words."
-  },
-  "conv.Emberkeeper.the-bandits": "Are the bandits gone from the shrine?",
+  "conv.Emberkeeper.the-bandits": "How are things on the Bluff?",
   "@conv.Emberkeeper.the-bandits": {
     "description": "Emberkeeper speaks this in the conversation, node \"bandits_running\", line 1."
-  },
-  "conv.Emberkeeper.the-camp-is-east": "The camp is east of here.",
-  "@conv.Emberkeeper.the-camp-is-east": {
-    "description": "Emberkeeper speaks this in the conversation, node \"news\", line 2."
-  },
-  "conv.Emberkeeper.the-mill": "The mill.",
-  "@conv.Emberkeeper.the-mill": {
-    "description": "A row the player picks when talking to Emberkeeper (node \"directions\"), written as the player's own words."
-  },
-  "conv.Emberkeeper.the-tunnel-north": "The tunnel north.",
-  "@conv.Emberkeeper.the-tunnel-north": {
-    "description": "A row the player picks when talking to Emberkeeper (node \"directions\"), written as the player's own words."
   },
   "conv.Emberkeeper.welcome-back-traveller": "Welcome back, traveller.",
   "@conv.Emberkeeper.welcome-back-traveller": {
     "description": "Emberkeeper speaks this in the conversation, node \"root\", line 1."
   },
-  "conv.Emberkeeper.where-can-i-find": "Where can I find...",
-  "@conv.Emberkeeper.where-can-i-find": {
-    "description": "A row the player picks when talking to Emberkeeper (node \"root\"), written as the player's own words."
-  },
-  "conv.Emberkeeper.you-can-rest-at-my": "You can rest at my fire.",
+  "conv.Emberkeeper.you-can-rest-at-my": "I teach fire magic. Come back as you grow stronger and I'll show you more.",
   "@conv.Emberkeeper.you-can-rest-at-my": {
     "description": "Emberkeeper speaks this in the conversation, node \"root\", line 1."
   },
@@ -1636,11 +1596,11 @@
   "@conv.Shaman.i-killed-the-6-dire": {
     "description": "A row the player picks when talking to Shaman (node \"direwolves_running\"), written as the player's own words."
   },
-  "conv.Shaman.kill-6-dire-wolves-around": "Kill 6 dire wolves around my camp, then come back to me.",
+  "conv.Shaman.kill-6-dire-wolves-around": "Dire wolves hunt in these woods, away from the road. One pack runs west of here, another north of the main road. Kill 6 and come back to me.",
   "@conv.Shaman.kill-6-dire-wolves-around": {
     "description": "Shaman speaks this in the conversation, node \"direwolves\", line 1."
   },
-  "conv.Shaman.kill-6-dire-wolves-around-2": "Kill 6 dire wolves around my camp, then come back to me.",
+  "conv.Shaman.kill-6-dire-wolves-around-2": "One pack runs west of here, the other north of the main road. Kill 6, then come back to me.",
   "@conv.Shaman.kill-6-dire-wolves-around-2": {
     "description": "Shaman speaks this in the conversation, node \"direwolves_on_it\", line 1."
   },

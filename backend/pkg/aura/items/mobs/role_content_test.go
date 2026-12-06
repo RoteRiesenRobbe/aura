@@ -136,7 +136,9 @@ func TestContent_AuthoredRoleCensus(t *testing.T) {
 	// Frog, Bog Snake and Lake Crab (fighting creatures): 100 -> 109.
 	// + the vertical slice's PF2 (plan-vertical-slice.md): the Miner Guild
 	// Associate (talkable) and the Young Wolf (fighting creature): 109 -> 111.
-	assert.Len(t, byRole[RoleCreature], 111, "everything else is a creature")
+	// + SH (plan-vertical-slice.md R38): the Druid of the Circle, the standing
+	// talkable-NPC shape: 111 -> 112.
+	assert.Len(t, byRole[RoleCreature], 112, "everything else is a creature")
 	assert.Len(t, byRole, 2, "no def carries a role outside the two")
 }
 

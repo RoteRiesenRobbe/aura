@@ -1,0 +1,50 @@
+{
+  "_comment": "The nature trainer: teaches the nature-damage line plus two utility cooldowns, gated 8-13. Standing talkable-NPC shape (hermit.json): faction townsfolk, collisionLayer 96, role creature + speed 0, xpFactor 0. Shares the Hermit sprite; her bust is a speciesPortraits entry in Graphics.ts. All values [PLACEHOLDER].",
+  "id": 141,
+  "name": "CircleDruid",
+  "type": "MOB",
+  "entityType": "Hermit",
+  "faction": "townsfolk",
+  "role": "creature",
+  "tier": "normal",
+  "curveLevel": 1,
+  "factors": {
+    "baseMaxHealth": 200,
+    "xpFactor": 0,
+    "speed": 0
+  },
+  "body": {
+    "radius": 0.35,
+    "collisionLayer": 96,
+    "collisionMask": 16,
+    "aggroRadius": 1.0
+  },
+  "skills": [],
+  "interaction": {
+    "range": 2.0,
+    "nodes": [
+      {
+        "id": "root",
+        "lines": [
+          {"id": "i-teach-the-magic"}
+        ],
+        "options": [
+          { "stock": "ask-teach", "next": "teachings" }
+        ]
+      },
+      {
+        "id": "teachings",
+        "lines": [
+          {"stock": "offer-teach"}
+        ],
+        "options": [
+          { "grants": [{ "stock": "teach-skill", "kind": "teach_skill", "skill": "LightningStrike", "requiredLevel": 8 }] },
+          { "grants": [{ "stock": "teach-skill", "kind": "teach_skill", "skill": "Thorns", "requiredLevel": 10 }] },
+          { "grants": [{ "stock": "teach-skill", "kind": "teach_skill", "skill": "EntanglingRoots", "requiredLevel": 11 }] },
+          { "grants": [{ "stock": "teach-skill", "kind": "teach_skill", "skill": "Blight", "requiredLevel": 12 }] },
+          { "grants": [{ "stock": "teach-skill", "kind": "teach_skill", "skill": "NaturesSwiftness", "requiredLevel": 13 }] }
+        ]
+      }
+    ]
+  }
+}

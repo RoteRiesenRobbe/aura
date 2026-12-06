@@ -81,6 +81,16 @@
                 "requiredLevel": 1
               }
             ]
+          },
+          {
+            "grants": [
+              {
+                "stock": "teach-skill",
+                "kind": "teach_skill",
+                "skill": "Vanish",
+                "requiredLevel": 8
+              }
+            ]
           }
         ]
       },

@@ -14,7 +14,7 @@ and nobody owes a regeneration as part of a content edit. Run the command
 whenever you want a current picture. The content tree, the loader and its tests
 are the truth about what the game does; this page never is.
 
-Generated 2026-12-05 from api/ at 2ec8bd52.
+Generated 2026-12-06 from api/ at d1c6861b.
 
 Every number here is **[PLACEHOLDER]** by project rule. Per-ability design
 intent lives in `content-auras.md` / `content-passives.md` /
@@ -51,7 +51,7 @@ using an effect type in `HIDDEN_EFFECT_TYPES`, parked pending a verdict).
 | 7 | Reaper | 10 | lorc/bleeding-wound · pack: scythe | 1.26% +0.1633%/L of max |  | damage_aura: radius 1.5 u, tick interval 40t (1.33 s), selector nearest, max targets 1, enemies, damage HP 12 +1.5556/L, damage tags bleed, execute below fraction 35%, execute bonus factor ×2, berserker max bonus factor ×1 |  | Drop: AlphaWolf 0.35 |  |
 | 29 | Rejuvenation | 5 | delapouite/healing · pack: glowing-leaf | 3.06% +0.765%/L of max |  | hot_aura: radius 2.5 u +0.1/L, tick interval 60t (2 s), heal HP 4 +1/L, hot ticks 6, hot tick interval 60t (2 s) |  | Drop: OrcWarlord 0.25 |  |
 | 30 | Paladin | 5 | delapouite/knight-banner · pack: paladin-helm | 0.75% +0.1625%/L of max · 0.2% +0.0992%/L of max |  | damage_aura: radius 1 u, tick interval 40t (1.33 s), selector nearest, max targets 1, enemies, damage HP 10 +2.5/L, damage tags physical · heal_aura: radius 1 u, tick interval 40t (1.33 s), selector lowest_health, max targets 1, heal HP 2.6667 +1.3333/L |  | Recipe: Damage 5 + Heal 5 |  |
-| 40 | FireWard | 5 | lorc/bordered-shield · pack: hooded-fire | 1.8% +0.225%/L of max |  | resist_aura: radius 1.5 u, tick interval 30t (1 s), allies, resist tags fire, resist factor ×0.6 -0.05/L, self |  | Drop: FireElemental 0.35 |  |
+| 40 | FireWard | 5 | lorc/bordered-shield · pack: hooded-fire | 1.8% +0.225%/L of max |  | resist_aura: radius 1.5 u, tick interval 30t (1 s), allies, resist tags fire, resist factor ×0.6 -0.05/L, self |  | Drop: FireElemental 0.35 · NPC: Emberkeeper @L11 |  |
 | 41 | Harvest | 5 | lorc/scythe · pack: sickle-wheat |  |  | damage_aura: radius 1 u, tick interval 40t (1.33 s), selector nearest, max targets 1, enemies, damage HP 14 +3.2/L, gate key harvest, variance 15% |  | NPC: Benjamin @L1 · NPC: Benjamin @L1 · NPC: Reinhard @L1 |  |
 | 44 | Berserker | 5 | lorc/broadsword · pack: frenzy-swirl | 0.82% +0.195%/L of max |  | damage_aura: radius 1 u, tick interval 40t (1.33 s), selector nearest, max targets 1, enemies, damage HP 11 +2.6/L, damage tags physical, variance 15%, berserker max bonus factor ×1 |  | Drop: AlphaBear 0.15 · Drop: DireBear 0.15 |  |
 | 45 | LongRangeStrike | 10 | lorc/broadsword · pack: longbow-shot | 2% +0.32%/L of max |  | damage_aura: radius 2.6 u +0.0444/L, tick interval 40t (1.33 s), selector nearest, max targets 1, enemies, damage HP 9 +1.4444/L, damage tags physical, variance 15% |  | Drop: DireWolf 0.2 |  |
@@ -66,11 +66,11 @@ using an effect type in `HIDDEN_EFFECT_TYPES`, parked pending a verdict).
 | 70 | Aegis | 3 | lorc/bordered-shield · pack: magic-shield | 8% +1%/L of max |  | resist_aura: radius 1.5 u, tick interval 90t (3 s), selector nearest, max targets 1 +1/L, allies, resist tags *, resist factor ×0, buffLifetimeMatchesInterval |  | **Cheat only** (`SKILL Aegis`) |  |
 | 71 | FlyYouFools | 5 | lorc/wingfoot · pack: fleeing | 3% +0.4%/L of max |  | speed_aura: radius 2.5 u, tick interval 30t (1 s), allies, speed factor ×1.3 +0.05/L |  | **Cheat only** (`SKILL FlyYouFools`) |  |
 | 73 | OmniAura | 5 | lorc/star-swirl · pack: magic-burst | 0.2% +0.05%/L of max · 0.2% of max |  | damage_aura: radius 2.5 u, tick interval 40t (1.33 s), selector nearest, max targets 3 +1/L, enemies, damage HP 3 +0.25/L, damage tags fire, variance 15%, structures, structure damage fraction 50%, execute below fraction 20%, execute bonus factor ×1.5, berserker max bonus factor ×0.5, crit chance 10% +2%/L, crit factor ×2, lifesteal fraction 10% · dot_aura: radius 2.5 u, tick interval 40t (1.33 s), selector nearest, max targets 2, enemies, damage HP 1 +0.25/L, damage tags poison, variance 10%, dot ticks 3, dot tick interval 30t (1 s) · slow_aura: radius 2.5 u, tick interval 40t (1.33 s), enemies, slow fraction 30% +2%/L · heal_aura: radius 2.5 u, tick interval 40t (1.33 s), selector lowest_health, max targets 1, heal HP 5 +0.5/L, variance 10% · hot_aura: radius 2.5 u, tick interval 40t (1.33 s), selector nearest, max targets 2, heal HP 3 +0.3/L, hot ticks 3, hot tick interval 30t (1 s) · shield_aura: radius 2.5 u, tick interval 40t (1.33 s), allies, shield HP 10 +1/L, self · resist_aura: radius 2.5 u, tick interval 40t (1.33 s), allies, resist tags *, resist factor ×0.5, self · speed_aura: radius 2.5 u, tick interval 40t (1.33 s), allies, speed factor ×1.3 +0.05/L · light_aura: radius 3 u +0.25/L |  | **Cheat only** (`SKILL OmniAura`) · **test rig** |  |
-| 76 | LightningStrike | 10 | lorc/star-swirl · pack: lightning-skull | 1.16% +0.1867%/L of max |  | damage_aura: radius 2.6 u +0.0444/L, tick interval 40t (1.33 s), selector nearest, max targets 3, enemies, damage HP 4 +0.65/L, damage tags nature, variance 15% |  | **Cheat only** (`SKILL LightningStrike`) |  |
-| 78 | Firebolt | 10 | carl-olsen/flame · pack: fireball | 1.16% +0.1867%/L of max |  | damage_aura: radius 2.6 u +0.0444/L, tick interval 40t (1.33 s), selector nearest, max targets 1, enemies, damage HP 9 +1.4444/L, damage tags fire, variance 15% |  | **Cheat only** (`SKILL Firebolt`) |  |
+| 76 | LightningStrike | 10 | lorc/star-swirl · pack: lightning-skull | 1.16% +0.1867%/L of max |  | damage_aura: radius 2.6 u +0.0444/L, tick interval 40t (1.33 s), selector nearest, max targets 3, enemies, damage HP 4 +0.65/L, damage tags nature, variance 15% |  | NPC: CircleDruid @L8 |  |
+| 78 | Firebolt | 10 | carl-olsen/flame · pack: fireball | 1.16% +0.1867%/L of max |  | damage_aura: radius 2.6 u +0.0444/L, tick interval 40t (1.33 s), selector nearest, max targets 1, enemies, damage HP 9 +1.4444/L, damage tags fire, variance 15% |  | NPC: Emberkeeper @L8 |  |
 | 79 | OverchargeAura | 5 | lorc/life-tap · pack: lightning-skull | 1% +0.1%/L of max |  | damage_aura: radius 2.5 u, tick interval 40t (1.33 s), selector nearest, max targets 1, enemies, damage HP 8 +1/L, damage tags physical, variance 15% · stat_multiplier: stat movementSpeed, stat bonus -30% · stat_multiplier: stat maxHealth, stat bonus -20% · stat_multiplier: stat damageReduction, stat bonus -25% · stat_multiplier: stat costReduction, stat bonus -50% |  | **Cheat only** (`SKILL OverchargeAura`) · **test rig** |  |
 | 141 | Frostbite | 10 | lorc/snowflake-1 · pack: frozen-hand |  |  | damage_aura: radius 1 u, tick interval 40t (1.33 s), selector nearest, max targets 1, enemies, damage HP 14 +0.2222/L, damage tags frost, variance 15% |  | Ascension via AscensionStone |  |
-| 142 | Blight | 10 | lorc/vine-leaf · pack: poison-cloud | 0.78% +0.195%/L of max |  | dot_aura: radius 1 u, tick interval 20t (0.67 s), selector nearest, max targets 1, enemies, damage HP 10.5 +2.6111/L, damage tags nature, dot ticks 3, dot tick interval 60t (2 s) |  | Ascension via AscensionStone (kills_this_life DireWolf 20) |  |
+| 142 | Blight | 10 | lorc/vine-leaf · pack: poison-cloud | 0.78% +0.195%/L of max |  | dot_aura: radius 1 u, tick interval 20t (0.67 s), selector nearest, max targets 1, enemies, damage HP 10.5 +2.6111/L, damage tags nature, dot ticks 3, dot tick interval 60t (2 s) |  | NPC: CircleDruid @L12 · Ascension via AscensionStone (kills_this_life DireWolf 20) |  |
 | 145 | Venomward | 5 | lorc/bordered-shield · pack: hooded-nature | 1.8% +0.225%/L of max |  | resist_aura: radius 1.5 u, tick interval 30t (1 s), allies, resist tags poison, resist factor ×0.6 -0.05/L, self |  | Ascension via AscensionStone |  |
 | 146 | Hoarfrost | 5 | lorc/snowflake-1 · pack: ice-aura | 0.84% +0.18%/L of max |  | damage_aura: radius 1 u, tick interval 40t (1.33 s), selector nearest, max targets 1, enemies, damage HP 6.5 +3.375/L, damage tags frost, variance 15% · slow_aura: radius 1 u, tick interval 40t (1.33 s), enemies, slow fraction 10% +10%/L |  | Recipe: Frostbite 5 + FrostShield 5 |  |
 | 158 | Bulwark | 10 | lorc/bordered-shield · pack: stone-shield | 1.2% +0.12%/L of max · 1% +0.1%/L of max |  | damage_aura: radius 1.5 u, tick interval 40t (1.33 s), selector nearest, max targets 2, enemies, damage HP 8 +0.8/L, damage tags physical, variance 15% · stat_aura: radius 1.5 u, tick interval 40t (1.33 s), selector nearest, max targets 4, allies, stat damageReduction, stat bonus 10% +1%/L, self · stat_multiplier: stat threat, stat bonus 50% +5%/L |  | **Cheat only** (`SKILL Bulwark`) |  |
@@ -81,16 +81,16 @@ using an effect type in `HIDDEN_EFFECT_TYPES`, parked pending a verdict).
 
 | ID | Name | MaxLv | Icon | Cost | Timing | Effects | Faction scope | Sources | Description |
 |---|---|---|---|---|---|---|---|---|---|
-| 11 | Tough | 5 | lorc/bordered-shield · pack: plate-armor |  |  | stat_multiplier: stat damageReduction, stat bonus 10% +5%/L |  | Drop: Orc 0.2 · Drop: Troll 0.4 |  |
+| 11 | Tough | 5 | lorc/bordered-shield · pack: plate-armor |  |  | stat_multiplier: stat damageReduction, stat bonus 10% +5%/L |  | Drop: Bear 0.2 · Drop: Orc 0.2 · Drop: Troll 0.4 |  |
 | 42 | Hardy | 5 | sbed/health-increase · pack: torso |  |  | stat_multiplier: stat maxHealth, stat bonus 8% +4%/L |  | Drop: AlphaBoar 0.15 · Drop: EliteWolf 0.2 |  |
 | 43 | ThickHide | 5 | lorc/bordered-shield · pack: thick-skin |  |  | resist_passive: resist tags physical, resist factor ×0.85 -0.025/L |  | Drop: AlphaBear 0.25 · Drop: AlphaBoar 0.25 · Drop: DireBear 0.2 |  |
-| 46 | Torch | 5 | lorc/lantern-flame · pack: lantern |  |  | light_aura: radius 2.5 u +0.25/L, light colour #ffc98a, flicker · stat_multiplier: stat movementSpeed, stat bonus -20% |  | NPC: Emberkeeper @L1 · Quest: oil-for-the-lamps via Lamplighter |  |
+| 46 | Torch | 5 | lorc/lantern-flame · pack: lantern |  |  | light_aura: radius 2.5 u +0.25/L, light colour #ffc98a, flicker · stat_multiplier: stat movementSpeed, stat bonus -20% |  | Quest: oil-for-the-lamps via Lamplighter |  |
 | 47 | Antivenom | 5 | lorc/bordered-shield · pack: antidote-vial |  |  | resist_passive: resist tags poison, resist factor ×0.7 -0.05/L |  | Drop: VenomSpider 0.25 |  |
 | 60 | KeenEye | 5 | lorc/muscle-up · pack: crosshair |  |  | stat_multiplier: stat critChance, stat bonus 2% +2%/L |  | Drop: AlphaWolf 0.12 · Drop: DireWolf 0.1 · Drop: EliteWolf 0.2 · Ascension via AscensionStone · Ascension via FrontAscensionStone |  |
 | 65 | Discipline | 5 | lorc/meditation · pack: meditation |  |  | stat_multiplier: stat costReduction, stat bonus 6% +3%/L |  | MS L5 |  |
-| 67 | FireShield | 5 | lorc/shield-reflect · pack: hooded-flame |  |  | retaliate_damage: damage HP 3 +1/L, damage tags fire |  | **Cheat only** (`SKILL FireShield`) |  |
+| 67 | FireShield | 5 | lorc/shield-reflect · pack: hooded-flame |  |  | retaliate_damage: damage HP 3 +1/L, damage tags fire |  | NPC: Emberkeeper @L13 |  |
 | 74 | OmniPassive | 5 | lorc/star-swirl · pack: arcane-scroll |  |  | stat_multiplier: stat movementSpeed, stat bonus 15% +2%/L · stat_multiplier: stat maxHealth, stat bonus 20% +2%/L · stat_multiplier: stat damageReduction, stat bonus 15% +2%/L · stat_multiplier: stat critChance, stat bonus 10% +2%/L · stat_multiplier: stat damageDealt, stat bonus 25% +2%/L · stat_multiplier: stat costReduction, stat bonus 25% +2%/L · resist_passive: resist tags fire/poison, resist factor ×0.7 -0.05/L · retaliate_slow: slow fraction 30% +5%/L, slow duration ticks 150t (5 s) · retaliate_damage: damage HP 5 +1/L, damage tags frost · light_aura: radius 2 u +0.25/L |  | **Cheat only** (`SKILL OmniPassive`) · **test rig** |  |
-| 136 | Strong | 5 | lorc/muscle-up · pack: flex |  |  | stat_multiplier: stat damageDealt, stat bonus 4% +2%/L |  | **Cheat only** (`SKILL Strong`) |  |
+| 136 | Strong | 5 | lorc/muscle-up · pack: flex |  |  | stat_multiplier: stat damageDealt, stat bonus 4% +2%/L |  | Quest: the-alpha-bear via Fritz |  |
 | 139 | FrostShield | 5 | lorc/shield-reflect · pack: ice-rune-shield |  |  | retaliate_slow: slow fraction 10% +5%/L, slow duration ticks 150t (5 s) |  | Drop: Troll 0.2 · Ascension via AscensionStone (bloodline_ascensions 3) · Ascension via FrontAscensionStone (bloodline_ascensions 3) |  |
 | 176 | FenTonic | 5 | lorc/poison-bottle · pack: antidote-vial |  |  | resist_passive: resist tags miasma, resist factor ×0.6 -0.1/L |  | Quest: the-spider-queen via Fennick |  |
 | 178 | BeltLantern | 5 | lorc/lantern-flame · pack: lantern |  |  | light_aura: radius 2.5 u +0.25/L, light colour #ffc98a, flicker |  | NPC: Fennick @L7 |  |
@@ -103,7 +103,7 @@ using an effect type in `HIDDEN_EFFECT_TYPES`, parked pending a verdict).
 | 10 | Swift | 5 | lorc/wingfoot · pack: running-man | 1.5% +0.375%/L of max | CD 600t (20 s) -30/L | speed_burst: speed factor ×1.5 +0.05/L, speed duration ticks 150t (5 s) +15/L, self |  | Drop: AlphaWolf 0.15 · Drop: DireWolf 0.12 · Drop: EliteWolf 0.25 · Drop: Wolf 0.04 · Drop: YoungWolf 0.04 |  |
 | 20 | NovaBurst | 5 | carl-olsen/flame · pack: blast-rings | 1.99% +0.2225%/L of max · 1.66% +0.2%/L of max | CD 300t (10 s) -10/L | instant_damage: radius 2 u +0.05/L, enemies, damage HP 18 +2/L, damage tags fire · instant_dot: radius 2 u +0.05/L, enemies, damage HP 5 +0.6/L, damage tags fire, dot ticks 3, dot tick interval 30t (1 s) |  | Drop: BanditPyromancer 0.3 |  |
 | 21 | FirstAid | 5 | delapouite/healing · pack: bandages | 0% of max | CD 900t (30 s) | self_heal: heal fraction of max 20% +2.5%/L |  | NPC: VillageHealer @L2 · Quest: a-healthy-brew via Lionett |  |
-| 22 | Ignite | 5 | carl-olsen/flame · pack: burning-knight | 1.84% +0.2325%/L of max | CD 300t (10 s) -10/L | instant_dot: radius 1.5 u +0.05/L, enemies, damage HP 6.3 +0.8/L, damage tags fire, dot ticks 3, dot tick interval 30t (1 s) |  | NPC: Emberkeeper @L7 |  |
+| 22 | Ignite | 5 | carl-olsen/flame · pack: burning-knight | 1.84% +0.2325%/L of max | CD 300t (10 s) -10/L | instant_dot: radius 1.5 u +0.05/L, enemies, damage HP 6.3 +0.8/L, damage tags fire, dot ticks 3, dot tick interval 30t (1 s) |  | NPC: Emberkeeper @L9 |  |
 | 23 | SummonTotem | 5 | lorc/totem-head · pack: totem-blue | 2% +0.375%/L of max | CD 450t (15 s) | spawn: spawn mob Totem, TTL ticks 300t (10 s) +30/L, power per owner level 5% |  | NPC: Shaman @L5 |  |
 | 24 | SummonCompanion | 5 | lorc/totem-head · pack: hound-pair | 5% +0.75%/L of max | CD 2400t (80 s) | spawn: spawn mob Companion, TTL ticks 1800t (60 s) +150/L, power per owner level 5%, follows |  | NPC: Dog |  |
 | 25 | Taunt | 5 | lorc/shouting · pack: angry-face | 1% +0.25%/L of max | CD 300t (10 s) -10/L | taunt: radius 2 u, enemies, threat margin 50 |  | Drop: RallyDrummer 1 |  |
@@ -111,7 +111,7 @@ using an effect type in `HIDDEN_EFFECT_TYPES`, parked pending a verdict).
 | 27 | Barrier | 5 | lorc/energy-shield · pack: red-bubble | 1.95% +0.2425%/L of max | CD 300t (10 s) -10/L | instant_shield: radius 1.5 u +0.05/L, allies, shield HP 20 +2.5/L, shield duration ticks 300t (10 s), self |  | Recipe: Hardy 3 + Tough 3 |  |
 | 28 | Recall | 1 | lorc/return-arrow · pack: rune-ring | 5% of max | CD 9000t (300 s) · cast 300t (10 s) · interruptible | recall |  | **Cheat only** (`SKILL Recall`) |  |
 | 31 | Recover | 5 | delapouite/healing · pack: heartbeat | 2% +0.25%/L of max | CD 1200t (40 s) -50/L | instant_hot: radius 2 u, heal fraction of max 3% +0.5%/L, hot ticks 9, hot tick interval 60t (2 s), self |  | Drop: DireBear 0.25 · NPC: Shaman @L4 |  |
-| 32 | Revive | 1 | lorc/ankh · pack: rising-hand | 10% of max | CD 600t (20 s) · cast 150t (5 s) · interruptible | revive: radius 3 u, revive health fraction 30% |  | NPC: VillageHealer @L8 |  |
+| 32 | Revive | 1 | lorc/ankh · pack: rising-hand | 10% of max | CD 600t (20 s) · cast 150t (5 s) · interruptible | revive: radius 3 u, revive health fraction 30% |  | NPC: Lionett @L6 · NPC: VillageHealer @L8 |  |
 | 33 | Dash | 5 | lorc/wingfoot · pack: dash-swirl | 1% +0.25%/L of max | CD 300t (10 s) | dash: dash distance 2.5 u +0.25/L |  | Drop: EliteWolf 0.2 |  |
 | 34 | Haste | 1 | lorc/stopwatch · pack: clock | 3% of max | CD 300t (10 s) | tick_rate: tick rate factor ×0.5, tick rate duration ticks 90t (3 s) |  | MS L7 |  |
 | 49 | DamageBurst | 5 | lorc/broadsword · pack: crit-blade | 2.14% +0.2425%/L of max | CD 300t (10 s) -10/L | instant_damage: radius 1.5 u +0.05/L, enemies, damage HP 22 +2.5/L, damage tags physical/bleed |  | Drop: EliteBandit 0.5 |  |
@@ -122,10 +122,10 @@ using an effect type in `HIDDEN_EFFECT_TYPES`, parked pending a verdict).
 | 61 | FireTotem | 5 | lorc/totem-head · pack: totem-fire | 2% +0.375%/L of max | CD 450t (15 s) | spawn: spawn mob FireTotem, TTL ticks 300t (10 s) +30/L, power per owner level 5% |  | Drop: GreaterFireElemental 0.5 |  |
 | 62 | Calm | 5 | delapouite/peace-dove · pack: praying | 1.5% +0.375%/L of max | CD 600t (20 s) | calm: radius 4 u, enemies, calm ticks 300t (10 s) +30/L | wildlife_prey/wildlife_predator | NPC: Hermit @L10 |  |
 | 63 | CharmBeast | 5 | lorc/charm · pack: mind-control | 5% +0.75%/L of max | CD 3600t (120 s) | charm: radius 4 u, selector nearest, max targets 1, enemies, charm ticks 1800t (60 s) +150/L | wildlife_prey/wildlife_predator | NPC: Hermit @L10 |  |
-| 64 | BindElemental | 5 | lorc/charm · pack: mind-eye | 5% +0.75%/L of max | CD 4200t (140 s) | charm: radius 3.5 u, selector nearest, max targets 1, enemies, charm ticks 1200t (40 s) +100/L | elemental | NPC: Emberkeeper @L15 |  |
+| 64 | BindElemental | 5 | lorc/charm · pack: mind-eye | 5% +0.75%/L of max | CD 4200t (140 s) | charm: radius 3.5 u, selector nearest, max targets 1, enemies, charm ticks 1200t (40 s) +100/L | elemental | **Cheat only** (`SKILL BindElemental`) |  |
 | 68 | Retribution | 5 | lorc/shield-reflect · pack: deflect | 2% +0.25%/L of max | CD 900t (30 s) -60/L | retaliate_burst: reflect fraction 20% +5%/L, reflect duration ticks 300t (10 s), damage tags fire, self |  | **Cheat only** (`SKILL Retribution`) |  |
-| 69 | Sanctuary | 3 | lorc/bordered-shield · pack: cross-shield | 4% +0.5%/L of max | CD 900t (30 s) | instant_resist: radius 1.5 u, selector nearest, max targets 1 +1/L, allies, resist tags *, resist factor ×0, resist duration ticks 150t (5 s) |  | **Cheat only** (`SKILL Sanctuary`) |  |
-| 72 | Onward | 5 | lorc/wingfoot · pack: charge | 3% +0.4%/L of max | CD 900t (30 s) -60/L | speed_burst: radius 3 u, speed factor ×1.4 +0.05/L, speed duration ticks 150t (5 s) +15/L, allies |  | **Cheat only** (`SKILL Onward`) |  |
+| 69 | Sanctuary | 3 | lorc/bordered-shield · pack: cross-shield | 4% +0.5%/L of max | CD 900t (30 s) | instant_resist: radius 1.5 u, selector nearest, max targets 1 +1/L, allies, resist tags *, resist factor ×0, resist duration ticks 150t (5 s) |  | NPC: Hermit @L12 |  |
+| 72 | Onward | 5 | lorc/wingfoot · pack: charge | 3% +0.4%/L of max | CD 900t (30 s) -60/L | speed_burst: radius 3 u, speed factor ×1.4 +0.05/L, speed duration ticks 150t (5 s) +15/L, allies |  | Quest: crabs-in-the-hammocks via CaptainBrack |  |
 | 75 | OmniStrike | 5 | lorc/star-swirl · pack: arcane-orb | 1% +0.1%/L of max · 0.5% of max · 1% of max | CD 300t (10 s) -10/L · cast 30t (1 s) | instant_damage: radius 2.5 u +0.1/L, selector nearest, max targets 3 +1/L, enemies, damage HP 15 +2/L, damage tags fire, variance 15%, structures, structure damage fraction 50%, execute below fraction 25%, execute bonus factor ×1.5, berserker max bonus factor ×0.5, crit chance 15%, crit factor ×2, lifesteal fraction 20% · instant_dot: radius 2.5 u, enemies, damage HP 4 +0.5/L, damage tags poison, dot ticks 4, dot tick interval 30t (1 s) · stun: radius 2.5 u, selector nearest, max targets 1 +1/L, enemies, stun ticks 60t (2 s) +6/L · instant_slow: radius 2.5 u, enemies, slow fraction 30% +5%/L, slow duration ticks 120t (4 s) +12/L · calm: radius 4 u, enemies, calm ticks 300t (10 s) +30/L · charm: radius 4 u, selector nearest, max targets 1, enemies, charm ticks 600t (20 s) +60/L · detaunt: radius 3 u, enemies · taunt: radius 3 u, enemies, threat margin 50 · self_heal: heal fraction of max 8% +1%/L, variance 10% · instant_hot: radius 2.5 u, allies, heal HP 3 +0.3/L, hot ticks 4, hot tick interval 30t (1 s), self · instant_shield: radius 2.5 u, allies, shield HP 15 +2/L, shield duration ticks 300t (10 s), self · instant_resist: radius 2.5 u, allies, resist tags *, resist factor ×0, resist duration ticks 90t (3 s), self · speed_burst: radius 2.5 u, speed factor ×1.5 +0.05/L, speed duration ticks 150t (5 s) +15/L, allies, self · lifesteal_burst: lifesteal fraction 30% +5%/L, lifesteal duration ticks 150t (5 s) · retaliate_burst: reflect fraction 25% +5%/L, reflect duration ticks 300t (10 s), damage tags fire, self · spawn: spawn mob Totem, TTL ticks 300t (10 s) +30/L, power per owner level 5% · dash: dash distance 2 u +0.25/L | aligned/bandit/elemental/human_army/kobold/orc/spider/townsfolk/troll/wildlife_predator/wildlife_prey | **Cheat only** (`SKILL OmniStrike`) · **test rig** |  |
 | 77 | WhirlingAxes | 5 | lorc/scythe · pack: spinning-slash | 4.87% +0.5525%/L of max | CD 240t (8 s) -10/L | instant_damage: radius 2 u +0.05/L, enemies, damage HP 44 +5/L, damage tags physical |  | **Cheat only** (`SKILL WhirlingAxes`) |  |
 | 140 | Paralyze | 5 | delapouite/knocked-out-stars · pack: stone-hand | 3% +0.5%/L of max | CD 900t (30 s) | stun: radius 2.5 u, selector nearest, max targets 1, enemies, stun ticks 90t (3 s) +6/L |  | Drop: GiantSpider 0.2 |  |
@@ -136,14 +136,14 @@ using an effect type in `HIDDEN_EFFECT_TYPES`, parked pending a verdict).
 | 150 | ThrowMine | 1 | lorc/land-mine · pack: fire-trap | 3.65% of max | CD 300t (10 s) | projectile: spawn mob ProjectileBomb, forward units 1 u, TTL ticks 900t (30 s), arm ticks 45t (1.5 s) |  | **Cheat only** (`SKILL ThrowMine`) · **prototype** |  |
 | 151 | ThrowBomb | 1 | lorc/land-mine · pack: bomb | 3.65% of max | CD 300t (10 s) | projectile: spawn mob ProjectileBomb, forward units 3 u, TTL ticks 46t (1.53 s), arm ticks 45t (1.5 s) |  | **Cheat only** (`SKILL ThrowBomb`) · **prototype** |  |
 | 152 | SummonSpider | 5 | delapouite/knocked-out-stars · pack: spiders | 5% +0.75%/L of max |  | spawn: spawn mob Spider, TTL ticks 1800t (60 s) +150/L, power per owner level 5%, follows |  | **Cheat only** (`SKILL SummonSpider`) |  |
-| 157 | EntanglingRoots | 5 | lorc/vine-leaf · pack: root-boot | 3% +0.4%/L of max | CD 600t (20 s) | instant_slow: radius 2.5 u, selector nearest, max targets 3, enemies, slow fraction 100%, slow duration ticks 90t (3 s) +9/L |  | Quest: the-sleeping-roots via GrandfatherKnot |  |
+| 157 | EntanglingRoots | 5 | lorc/vine-leaf · pack: root-boot | 3% +0.4%/L of max | CD 600t (20 s) | instant_slow: radius 2.5 u, selector nearest, max targets 3, enemies, slow fraction 100%, slow duration ticks 90t (3 s) +9/L |  | NPC: CircleDruid @L11 · Quest: the-sleeping-roots via GrandfatherKnot |  |
 | 159 | Demoralize | 5 | lorc/shouting · pack: battle-cry | 2% +0.2%/L of max | CD 600t (20 s) | instant_stat: radius 3 u, enemies, stat damageDealt, stat bonus -15% -2%/L, stat duration ticks 300t (10 s) |  | **Cheat only** (`SKILL Demoralize`) |  |
 | 160 | Charge | 5 | lorc/wingfoot · pack: sprinter | 2% +0.2%/L of max | CD 450t (15 s) | charge: radius 6 u +0.5/L · stun: radius 1 u, selector nearest, max targets 1, enemies, stun ticks 30t (1 s) |  | **Cheat only** (`SKILL Charge`) |  |
-| 161 | Thorns | 5 | lorc/vine-leaf · pack: thorn-spiral | 2% +0.25%/L of max | CD 900t (30 s) | retaliate_burst: radius 4 u, reflect fraction 25% +5%/L, reflect duration ticks 300t (10 s), damage tags nature, allies, self |  | **Cheat only** (`SKILL Thorns`) |  |
-| 162 | NaturesSwiftness | 1 | lorc/star-swirl · pack: tree-face |  | CD 1800t (60 s) | empower: empowerInstant, empowerFree, empower duration ticks 450t (15 s) |  | **Cheat only** (`SKILL NaturesSwiftness`) |  |
+| 161 | Thorns | 5 | lorc/vine-leaf · pack: thorn-spiral | 2% +0.25%/L of max | CD 900t (30 s) | retaliate_burst: radius 4 u, reflect fraction 25% +5%/L, reflect duration ticks 300t (10 s), damage tags nature, allies, self |  | NPC: CircleDruid @L10 |  |
+| 162 | NaturesSwiftness | 1 | lorc/star-swirl · pack: tree-face |  | CD 1800t (60 s) | empower: empowerInstant, empowerFree, empower duration ticks 450t (15 s) |  | NPC: CircleDruid @L13 |  |
 | 165 | BurstingTotem | 1 | lorc/totem-head · pack: wind-totem |  | CD 450t (15 s) | spawn: spawn mob BurstTotem, TTL ticks 90t (3 s) |  | **Cheat only** (`SKILL BurstingTotem`) |  |
 | 166 | Terrify | 3 | lorc/shouting · pack: fear-face | 3% of max | CD 600t (20 s) | fear: radius 4 u, selector nearest, max targets 1, enemies, fear ticks 120t (4 s) +15/L |  | **Cheat only** (`SKILL Terrify`) |  |
-| 168 | Vanish | 1 | delapouite/invisible · pack: invisible-rogue | 3% of max | CD 1800t (60 s) | stealth: stealth duration ticks 600t (20 s) |  | **Cheat only** (`SKILL Vanish`) |  |
+| 168 | Vanish | 1 | delapouite/invisible · pack: invisible-rogue | 3% of max | CD 1800t (60 s) | stealth: stealth duration ticks 600t (20 s) |  | NPC: Henrik @L8 |  |
 | 173 | SpearThrow | 5 | lorc/broadsword · pack: spear-thrust | 2.2% +0.25%/L of max | CD 300t (10 s) -10/L | instant_damage: radius 2.6 u, selector nearest, max targets 1, enemies, damage HP 25 +3/L, damage tags physical, variance 15% |  | NPC: Henrik @L1 |  |
 
 ## Campfire traits (6)
@@ -199,10 +199,10 @@ is not placed yet, or dead content.
 | 117 | SpiderBite | 5 |  | damage_aura: radius 1 u, tick interval 30t (1 s), selector nearest, max targets 1, enemies, damage HP 7 +1.2/L, variance 15%, lifesteal fraction 40% | Spider L1 |
 | 118 | VenomSpit | 5 |  | dot_aura: radius 1 u, tick interval 50t (1.67 s), selector nearest, max targets 1, enemies, damage HP 5 +1/L, damage tags poison, variance 15%, dot ticks 4, dot tick interval 45t (1.5 s) | BogSnake L1 · GiantScorpion L1 · VenomSpider L1 |
 | 119 | PoisonPoolAura | 5 |  | damage_aura: radius 1.1 u, tick interval 20t (0.67 s), selector all, enemies, damage HP 5 +1/L, damage tags poison, variance 15% | PoisonPool L1 |
-| 120 | BanditBlades | 5 |  | damage_aura: radius 1 u, tick interval 25t (0.83 s), selector nearest, max targets 2, enemies, damage HP 11.25 +1.88/L, damage tags physical/bleed, variance 15% | Bandit L1 · Marauder L3 · Mercenary L1 · Skeleton L1 |
+| 120 | BanditBlades | 5 |  | damage_aura: radius 1 u, tick interval 25t (0.83 s), selector nearest, max targets 2, enemies, damage HP 8.4 +1.41/L, damage tags physical/bleed, variance 15% | Bandit L1 · Marauder L3 · Mercenary L1 · Skeleton L1 |
 | 121 | BanditVolley | 5 |  | damage_aura: radius 2.5 u, tick interval 60t (2 s), selector nearest, max targets 1, enemies, damage HP 10 +1.62/L, variance 15% | BanditRanged L1 · MercenaryCrossbowman L1 · SkeletonArcher L1 |
 | 122 | BanditHeal | 5 |  | heal_aura: radius 1 u, tick interval 60t (2 s), selector lowest_health, max targets 1, heal HP 14 +4/L | BanditHealer L1 · CultAcolyte L1 |
-| 123 | EliteBanditSlash | 5 |  | damage_aura: radius 1.2 u, tick interval 40t (1.33 s), selector nearest, max targets 1, enemies, damage HP 17.5 +2.5/L, variance 15%, crit chance 25%, crit factor ×2 | DeathKnight L1 · EliteBandit L1 · MercenaryCaptain L1 |
+| 123 | EliteBanditSlash | 5 |  | damage_aura: radius 1.2 u, tick interval 40t (1.33 s), selector nearest, max targets 1, enemies, damage HP 11.7 +1.67/L, variance 15%, crit chance 25%, crit factor ×2 | DeathKnight L1 · EliteBandit L1 · MercenaryCaptain L1 |
 | 124 | RallyDrum | 5 |  | shield_aura: radius 4 u, tick interval 30t (1 s), allies, shield HP 15 +4/L | RallyDrummer L1 · ShieldbearerCompanion L1 |
 | 125 | SoldierBlades | 5 |  | damage_aura: radius 1 u, tick interval 25t (0.83 s), selector nearest, max targets 2, enemies, damage HP 9 +1.5/L, variance 15% | ArmySoldier L1 · SoldierCompanion L1 |
 | 126 | OrcCleave | 5 |  | damage_aura: radius 1.3 u, tick interval 35t (1.17 s), selector nearest, max targets 3, enemies, damage HP 16 +2.5/L, variance 15% | DragonkinWarrior L1 · Orc L1 |
@@ -237,15 +237,15 @@ Counts are source ROWS across the 100 player skills, so a skill with two
 teachers counts twice.
 
 - **Milestone:** 3
-- **Kill drop:** 33
-- **NPC teaching:** 23
-- **Quest reward:** 5
+- **Kill drop:** 34
+- **NPC teaching:** 32
+- **Quest reward:** 7
 - **Recipe:** 11
 - **Ascension:** 13
 
-### Cheat only (31)
+### Cheat only (23)
 
-- **Unplaced (25)**, finished abilities with no source yet: Aegis, Bloodthirst, Bulwark, BurstingTotem, Charge, Demoralize, FireShield, FireVulnerability, Firebolt, FlyYouFools, LightningStrike, NaturesSwiftness, Onward, OpenPortal, PullThrough, Recall, Retribution, Sanctuary, Strong, SummonSpider, Terrify, Thorns, Vanish, WhirlingAxes, Wild
+- **Unplaced (17)**, finished abilities with no source yet: Aegis, BindElemental, Bloodthirst, Bulwark, BurstingTotem, Charge, Demoralize, FireVulnerability, FlyYouFools, OpenPortal, PullThrough, Recall, Retribution, SummonSpider, Terrify, WhirlingAxes, Wild
 - **Test rigs (4)**, tooling that must never gain a source: OmniAura, OmniPassive, OmniStrike, OverchargeAura
 - **Prototypes (2)**, parked with delete among the verdicts on offer: ThrowBomb, ThrowMine
 
@@ -263,15 +263,17 @@ teachers counts twice.
 - **Barrier** = Hardy 3 + Tough 3 (every ingredient has a source: yes)
 - **Hoarfrost** = Frostbite 5 + FrostShield 5 (every ingredient has a source: yes)
 
-### NPC teachings (23 across 14 teachers)
+### NPC teachings (32 across 16 teachers)
 
 - **Benjamin**: Harvest @L1 · Harvest @L1
+- **CircleDruid**: Blight @L12 · EntanglingRoots @L11 · LightningStrike @L8 · NaturesSwiftness @L13 · Thorns @L10
 - **Dog**: SummonCompanion
-- **Emberkeeper**: BindElemental @L15 · Ignite @L7 · Immolate @L12 · Torch @L1
+- **Emberkeeper**: FireShield @L13 · FireWard @L11 · Firebolt @L8 · Ignite @L9 · Immolate @L12
 - **Fennick**: BeltLantern @L7
 - **FrontCaptain**: Vanguard @L15
-- **Henrik**: ShortSpear @L1 · SpearThrow @L1
-- **Hermit**: Calm @L10 · CharmBeast @L10 · Heal @L3
+- **Henrik**: ShortSpear @L1 · SpearThrow @L1 · Vanish @L8
+- **Hermit**: Calm @L10 · CharmBeast @L10 · Heal @L3 · Sanctuary @L12
+- **Lionett**: Revive @L6
 - **Miner**: Pickaxe @L4
 - **MinerGuildAssociate**: Pickaxe
 - **Reinhard**: Harvest @L1
@@ -288,11 +290,13 @@ teachers counts twice.
 | L5 | Discipline |
 | L7 | Haste |
 
-### Quest rewards (5)
+### Quest rewards (7)
 
 - **EntanglingRoots**: `the-sleeping-roots`, on the turn-in row at GrandfatherKnot
 - **FenTonic**: `the-spider-queen`, on the turn-in row at Fennick
 - **FirstAid**: `a-healthy-brew`, on the turn-in row at Lionett
+- **Onward**: `crabs-in-the-hammocks`, on the turn-in row at CaptainBrack
+- **Strong**: `the-alpha-bear`, on the turn-in row at Fritz
 - **Torch**: `oil-for-the-lamps`, on the turn-in row at Lamplighter
 - **WispPowder**: `powder-for-pim`, on the turn-in row at Gnome1
 
@@ -310,7 +314,7 @@ other half of a turn-in row's payout.
 - `a-lost-shipment`: 370 XP at Tobias
 - `alpha-wolves-at-the-village`: 1900 XP at VillageHealer
 - `back-to-the-pen`: 180 XP at Hans
-- `bandits-at-the-shrine`: 1250 XP at Emberkeeper
+- `bandits-at-the-shrine`: 1337 XP at Emberkeeper
 - `bears-at-the-walls`: 2300 XP at CityGuard
 - `boars-in-the-field`: 285 XP at Reinhard
 - `clear-the-grove`: 600 XP at GrandfatherKnot

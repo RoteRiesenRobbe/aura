@@ -13255,6 +13255,56 @@
           "wanderRadius": 3,
           "idleSpeedFactor": 0.6,
           "level": 10
+        },
+        {
+          "mob": "DireWolf",
+          "x": -170,
+          "y": -8,
+          "angle": 0.4,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 3,
+          "idleSpeedFactor": 0.6,
+          "level": 10
+        },
+        {
+          "mob": "DireWolf",
+          "x": -168,
+          "y": -9,
+          "angle": 2.1,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 3,
+          "idleSpeedFactor": 0.6,
+          "level": 11
+        },
+        {
+          "mob": "DireWolf",
+          "x": -166,
+          "y": -8,
+          "angle": 3.9,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 3,
+          "idleSpeedFactor": 0.6,
+          "level": 10
+        },
+        {
+          "mob": "DireWolf",
+          "x": -164.5,
+          "y": -10.5,
+          "angle": 5.2,
+          "respawnTicks": 1800,
+          "respawnVariancePct": 0.2,
+          "wanderRadius": 3,
+          "idleSpeedFactor": 0.6,
+          "level": 11
+        },
+        {
+          "mob": "Shaman",
+          "x": -149.5,
+          "y": 27,
+          "angle": 0
         }
       ],
       "exits": [
@@ -18554,6 +18604,18 @@
           "mob": "MinerGuildAssociate",
           "x": -44.6,
           "y": -23.4,
+          "angle": 0
+        },
+        {
+          "mob": "Emberkeeper",
+          "x": -24.8,
+          "y": 29.6,
+          "angle": 0
+        },
+        {
+          "mob": "CircleDruid",
+          "x": -35.6,
+          "y": 27.4,
           "angle": 0
         }
       ],

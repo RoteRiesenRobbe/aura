@@ -1,5 +1,5 @@
 {
-  "_comment": "Lore and teaching NPC by the road in the standing talkable-NPC shape (role creature + speed 0, faction townsfolk, collisionLayer 96, xpFactor 0). Shares the Hermit sprite (entityType override). Teaches Recover and SummonTotem; offers and turns in dire-wolves-at-the-camp. All values [PLACEHOLDER].",
+  "_comment": "Lore and teaching NPC: teaches Recover and SummonTotem, offers and turns in dire-wolves-at-the-camp. Standing talkable-NPC shape (role creature + speed 0, faction townsfolk, collisionLayer 96, xpFactor 0). Shares the Hermit sprite; his bust is a speciesPortraits entry in Graphics.ts. All values [PLACEHOLDER].",
 
   "id": 59,
   "name": "Shaman",

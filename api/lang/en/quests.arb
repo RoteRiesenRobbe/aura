@@ -120,7 +120,7 @@
     "description": "Quest title of \"back-to-the-pen\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.bandits-at-the-shrine.cull.journal": "Kill 6 bandits at the camp east of the shrine.",
+  "quest.bandits-at-the-shrine.cull.journal": "Kill 6 bandits on Wrecker's Bluff, north of the Deep Woods.",
   "@quest.bandits-at-the-shrine.cull.journal": {
     "description": "Journal (diary) entry of quest \"bandits-at-the-shrine\", stage \"cull\": written in the player's voice, first person."
   },
@@ -136,7 +136,7 @@
   "@quest.bandits-at-the-shrine.done.journal": {
     "description": "Journal (diary) entry of quest \"bandits-at-the-shrine\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.bandits-at-the-shrine.report.journal": "The bandits are dead. Report back to the Emberkeeper at the shrine.",
+  "quest.bandits-at-the-shrine.report.journal": "The bandits are dead. Report back to the Emberkeeper in the mage tower in Dionsburg.",
   "@quest.bandits-at-the-shrine.report.journal": {
     "description": "Journal (diary) entry of quest \"bandits-at-the-shrine\", stage \"report\": written in the player's voice, first person."
   },
@@ -144,7 +144,7 @@
   "@quest.bandits-at-the-shrine.report.tracker": {
     "description": "Tracker line of quest \"bandits-at-the-shrine\", stage \"report\": the one objective line shown under the quest title."
   },
-  "quest.bandits-at-the-shrine.title": "Bandits at the Shrine",
+  "quest.bandits-at-the-shrine.title": "Bandits on the Bluff",
   "@quest.bandits-at-the-shrine.title": {
     "description": "Quest title of \"bandits-at-the-shrine\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
@@ -265,7 +265,7 @@
     "description": "Quest title of \"crabs-in-the-hammocks\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.dire-wolves-at-the-camp.cull.journal": "Kill 6 dire wolves around the Shaman's camp.",
+  "quest.dire-wolves-at-the-camp.cull.journal": "Kill 6 dire wolves in the Deep Woods, away from the road. One pack hunts west of the Shaman, the other north of the main road.",
   "@quest.dire-wolves-at-the-camp.cull.journal": {
     "description": "Journal (diary) entry of quest \"dire-wolves-at-the-camp\", stage \"cull\": written in the player's voice, first person."
   },
@@ -281,7 +281,7 @@
   "@quest.dire-wolves-at-the-camp.done.journal": {
     "description": "Journal (diary) entry of quest \"dire-wolves-at-the-camp\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.dire-wolves-at-the-camp.report.journal": "The dire wolves are dead. Report back to the Shaman at his fire.",
+  "quest.dire-wolves-at-the-camp.report.journal": "The dire wolves are dead. Report back to the Shaman where the side path ends, south of the main road.",
   "@quest.dire-wolves-at-the-camp.report.journal": {
     "description": "Journal (diary) entry of quest \"dire-wolves-at-the-camp\", stage \"report\": written in the player's voice, first person."
   },
@@ -289,7 +289,7 @@
   "@quest.dire-wolves-at-the-camp.report.tracker": {
     "description": "Tracker line of quest \"dire-wolves-at-the-camp\", stage \"report\": the one objective line shown under the quest title."
   },
-  "quest.dire-wolves-at-the-camp.title": "Dire Wolves at the Camp",
+  "quest.dire-wolves-at-the-camp.title": "Two Dire Wolf Packs",
   "@quest.dire-wolves-at-the-camp.title": {
     "description": "Quest title of \"dire-wolves-at-the-camp\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30

@@ -177,7 +177,8 @@ func TestContent_XPFactorZeroSpeciesAreNotPrey(t *testing.T) {
 	// + Hedda, Fennick, Captain Brack, the Pirate Deckhand, the SunkChest
 	// (content-zone-7-swamp.md 6b): 60 -> 65.
 	// + the Miner Guild Associate (plan-vertical-slice.md PF2, F29): 65 -> 66.
-	assert.Len(t, free, 66, "every xpFactor-0 species: %v", free)
+	// + the Druid of the Circle (plan-vertical-slice.md SH, R38): 66 -> 67.
+	assert.Len(t, free, 67, "every xpFactor-0 species: %v", free)
 
 	// ⚑ Exactly TWO structures pay anything, and both are harvest targets: the
 	// Turnip at 0.05 (PO 2026-08-05, the one §3.4 curation pulled into C1 —

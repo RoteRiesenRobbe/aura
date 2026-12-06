@@ -196,6 +196,7 @@
             "id": "the-alpha-bear-is-dead",
             "grants": [
               { "id": "then-we-can-go-back", "kind": "advance_quest", "quest": "the-alpha-bear", "fromStage": "report", "toStage": "done" },
+              { "kind": "teach_skill", "skill": "Strong", "requiredLevel": 1 },
               { "kind": "grant_xp", "xp": 774 }
             ]
           },

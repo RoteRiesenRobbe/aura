@@ -173,6 +173,9 @@ var expectedConversants = []string{
 	// teacher, outside the Anvilguard Forge.
 	"MinerGuildAssociate",
 	"SunkChest",
+	// The vertical slice's SH (plan-vertical-slice.md §5.6, R38): the nature
+	// trainer in Dionsburg, beside the Emberkeeper.
+	"CircleDruid",
 }
 
 func conversants(t *testing.T) map[string]*MobDefinition {
