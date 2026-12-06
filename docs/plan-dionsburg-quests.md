@@ -243,6 +243,9 @@ lang en + de.
 - **Q4 (Annie) - The empty "Add an NPC" bullet.** Ask what it was meant to be.
 - **Q5 - The bandit kill count**: 4 [PLACEHOLDER] of the 5 melee bandits, so a fresh spawn cycle
   is not needed.
+- **Q6 - (moved 2026-12-06 from `plan-vertical-slice.md` Q27) What starts the news chain (DQ2)
+  and leads to the Governor** now that Hans's quest is retired (vertical slice R27)? Today
+  nothing does. Proposed: decide with Annie before DQ2.
 
 ## 8. Landmines
 

@@ -744,8 +744,8 @@
   "@conv.FrontAscensionStone.pick-one-reward-it-unlocks": {
     "description": "Front Ascension Stone speaks this in the conversation, node \"catalog\", line 1."
   },
-  "conv.FrontAscensionStone.you-held-the-line": "You held the line. You're strong enough to ascend here.",
-  "@conv.FrontAscensionStone.you-held-the-line": {
+  "conv.FrontAscensionStone.you-took-down-the-orc-warlord": "You took down the Orc Warlord. You're strong enough to ascend here.",
+  "@conv.FrontAscensionStone.you-took-down-the-orc-warlord": {
     "description": "Front Ascension Stone speaks this in the conversation, node \"ready\", line 1."
   },
   "conv.FrontCaptain.about-the-orcs": "About the orcs...",

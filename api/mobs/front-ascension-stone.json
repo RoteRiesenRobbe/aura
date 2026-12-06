@@ -1,5 +1,5 @@
 {
-  "_comment": "The second ascension site, beside the city's south gate (plan-vertical-slice.md R60). Same body and factors as ascension-stone.json, where every one of them is explained; only the id, the name, the lines, the gates, the reward list and the heir home differ. PRICE: level 16 and the Orc Warlord killed this life (R61); a kill credits every participant, so a group pays it together. The gate is authored on BOTH `ready` and `catalog`: present() greets with the first node whose conditions pass, and applyGrant checks a row against its node, so an ungated catalog would show the list to anyone and let a crafted message stash an unpaid pick. The fallback `root` stays last and unconditional; its `lockedWhenGated` row names the price live, so no line repeats it. REWARDS are this stone's own list (KeenEye, FrostShield, RimeBurst, WispPowder); RimeBurst is shared with the city stone on purpose. PLACEMENT: `E` goes to the nearest conversant, so it stands clear of the gate soldiers and the moved gate sign (TestAscensionSites_StandClearOfEveryOtherConversant). `heirHome` spawnpoint-9 is the east Southgate fire. [PLACEHOLDER]: the price, the list, the position, the heir home and the text.",
+  "_comment": "The second ascension site, beside the city's south gate (plan-vertical-slice.md R60). Same body and factors as ascension-stone.json, where every one of them is explained; only the id, the name, the lines, the gates, the reward list and the heir home differ. PRICE: level 16 and the Orc Warlord killed this life (R61); a kill credits every participant, so a group pays it together. The gate is authored on BOTH `ready` and `catalog`: present() greets with the first node whose conditions pass, and applyGrant checks a row against its node, so an ungated catalog would show the list to anyone and let a crafted message stash an unpaid pick. The fallback `root` stays last and unconditional; its `lockedWhenGated` row names the price live, so no line repeats it. REWARDS are this stone's own list (KeenEye, FrostShield, RimeBurst, WispPowder); RimeBurst is shared with the city stone on purpose. PLACEMENT: `E` goes to the nearest conversant, so it stands clear of the gate soldiers and the moved gate sign (TestAscensionSites_StandClearOfEveryOtherConversant). `heirHome` spawnpoint-3 is the fire at Reinhard's farmstead (R67). [PLACEHOLDER]: the price, the list, the position, the heir home and the text.",
   "id": 68,
   "name": "FrontAscensionStone",
   "type": "MOB",
@@ -22,7 +22,7 @@
   "skills": [],
   "interaction": {
     "range": 2.0,
-    "heirHome": "spawnpoint-9",
+    "heirHome": "spawnpoint-3",
     "ceremony": ["catalog"],
     "nodes": [
       {
@@ -39,7 +39,7 @@
           }
         ],
         "lines": [
-          {"id": "you-held-the-line"}
+          {"id": "you-took-down-the-orc-warlord"}
         ],
         "options": [
           {

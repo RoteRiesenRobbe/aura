@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R61 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 done 2026-12-06 `d48799bd` + `46c96318` (R54-R61: Lantern off the city stone, the heir's start measured, §5.7; feel left for the playtest). VS-F1 done 2026-12-06 `[uncommitted]` (the Warlord and the front stone at the south gate, §5.8). Next: VS5.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R70 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 settled by use or ruling 2026-12-06 (D9 is VS5's runbook), still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 done 2026-12-06 `d48799bd` + `46c96318` (R54-R61: Lantern off the city stone, the heir's start measured, §5.7; feel left for the playtest). VS-F1 done 2026-12-06 `0ebda69b` + `3e4e04b5` (the Warlord and the front stone at the south gate, §5.8; the two-player fight moves to the playtest, R62). Q2 ruled: no wipe (R63). R64-R70 (2026-12-06): the timed run is the playtest's, no audio in the playtest, tunnels kept, heirs wake at Reinhard's farmstead, the ready line rewritten, German in the same change, testers start fresh. Next: VS5.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -266,10 +266,26 @@ The two wolf quests can share kills; if they do, the total is 14,699 (still 14).
 - **R61 (2026-12-06) - The front stone's price: level 16 and the Warlord killed this life**
   (`kills_this_life` OrcWarlord 1, which counts every credited participant), replacing
   level 25 + `thin-the-orc-line`.
+- **R62 (2026-12-06) - The Warlord's two-player fight happens in the playtest itself:** it
+  works functionally (PO local test); no separate PO fight before VS5.
+- **R63 (2026-12-06) - No wipe of the live DB before external testers** (settles Q2).
+- **R64 (2026-12-06) - The timed fresh run to the stone is the playtest's** (R7, R47): no
+  separate PO run before VS5; Q26 is judged from the testers' times.
+- **R65 (2026-12-06) - No audio in this playtest** (settles Q4): audio C1+ leaves the slice
+  (amends R6) and is built after it; VS5 does not wait on sound files.
+- **R66 (2026-12-06) - The two level-14 tunnels stay as they are** (settles Q14).
+- **R67 (2026-12-06) - The front stone's heirs wake at Reinhard's farmstead** (`spawnpoint-3`),
+  replacing `spawnpoint-9`, which lay past the City → Southgate sign.
+- **R68 (2026-12-06) - The front stone's ready line:** "You took down the Orc Warlord."
+  replaces "You held the line." (line id `you-took-down-the-orc-warlord`).
+- **R69 (2026-12-06) - German stays in the same change** (D23; settles Q8): no slice-wide
+  pass at VS5.
+- **R70 (2026-12-06) - External testers start fresh characters; existing ones stay.** VS5
+  clears only leftover `hrnss_*` harness characters (aurad stopped first).
 
 ## 3. Design
 
-### D1 - The slice's definition of done [proposed]
+### D1 - The slice's definition of done [adopted by use; item 5 amended by R65]
 
 The slice is done when a fresh player can, on the live server, without cheats:
 
@@ -279,9 +295,10 @@ The slice is done when a fresh player can, on the live server, without cheats:
 3. ascend at the stone (ceremony, gift, look, heir home) and start the heir at level 1
    with the picked skill;
 4. never leave the slice by walking (R8);
-5. play with sound (audio lanes chosen by Q4) and file a bug report from inside the game.
+5. ~~play with sound (audio lanes chosen by Q4) and~~ file a bug report from inside the game
+   (R65: no audio in this playtest).
 
-### D2 - The progression ledger is a tool, not a table [proposed]
+### D2 - The progression ledger is a tool, not a table [built in VS0]
 
 The census in §1.1 was a one-off script. VS0 commits it as `tools/progression/` (or a
 simharness battery, whichever is smaller): it reads quests, conversants, spawns and the
@@ -290,7 +307,7 @@ region's entry, the quest/kill split and the end level. Every fill and tuning ch
 reports its before/after from it. ⚑ It derives, never hardcodes, which quest belongs to
 which region (D5's rule: where the work happens).
 
-### D3 - The feature checklist comes from `docs/feature-inventory.html` [proposed]
+### D3 - The feature checklist comes from `docs/feature-inventory.html` [built in VS0, §5.1]
 
 VS0 walks the inventory's ~37 features plus everything shipped since (campfire traits,
 character entries, ceremony, buff tray, bug report, passages, quest icons) and gives each a
@@ -334,7 +351,7 @@ The list also covers the City's hidden exit through `underworld` to Grimwatch, a
 on the Farmlands' level-14 tunnel (Q14). The sketch regions keep
 their content untouched, so reopening one is a map edit.
 
-### D7 - Tuning is measured, then walked [proposed]
+### D7 - Tuning is measured, then walked [built in VS3, scoped by R47; the walk is the playtest's, R64]
 
 The tuning chunk fits the slice to the D4 bands with D2's tool. ⚑ **The quest price is not
 a lever:** the half-level price is ruled (`plan-xp-progression.md` D2) and pinned by
@@ -344,7 +361,7 @@ which quests the slice keeps (e.g. `bears-at-the-walls`, Q9), spawn levels, and
 character, not by the tool. Balance guardrails (`cmd/simharness/guardrail_test.go`) that
 assume level 30 are re-run and re-pinned with a note (`feedback_final_means_first_pass`).
 
-### D8 - The power check is one pass over the catalog and the gifts [proposed; read 16 for 12 since R20]
+### D8 - The power check is one pass over the catalog and the gifts [built in VS4, §5.7]
 
 Before the first external test: each city-stone catalog entry and each gift is held
 against D1 of `archive/plan-ascension.md` (world parity: nothing the world at level ≤ 12
@@ -352,9 +369,9 @@ cannot also hand out) and against the heir's first 30 minutes. Out: a ruling per
 (keep, re-gate, remove from this stone). Entries locked inside the slice (Lantern, Frost
 Shield, Blight) are either made reachable by a fill or stay visibly locked.
 
-### D9 - A playtest release checklist [proposed]
+### D9 - A playtest release checklist [VS5 builds it; Q2 settled by R63 + R70]
 
-The last chunk is a written runbook: fresh live DB or cleanup (Q2), deploy, the cheat
+The last chunk is a written runbook: no wipe, only the `hrnss_*` cleanup (R63, R70), deploy, the cheat
 token kept server-only, a tester handout (controls, the goal, how to report a bug),
 what to watch, and where feedback lands (`docs/feedback.md`). It includes the version
 swap A ↔ B (`plan-playtest-versions.md` D6; the steps: `plan-playtest-deploy.md` "Version
@@ -380,7 +397,7 @@ Fixed chunks, in order. Fill chunks (VS-F#) are added by VS0's ruled checklist.
 | **VS2** | The borders | D6: list of exits out of the slice, a border + passage line each; `-validate` and a walk. | M | VS0 |
 | **CE1** (+ chain) | Character entries | As `plan-character-entries.md` designs it (its D1–D11 approval is owed, Q6). | M–L | approval there |
 | **VS-F1…n** | Fills | One per "missing" checklist row, as ruled at VS0 (candidates in D3 and §1.1). | S–M each | VS0 ruling |
-| **A-C1+** | Audio | `plan-audio.md` C1 and the lanes Q4 picks for the slice. | per that plan | |
+| ~~**A-C1+**~~ | ~~Audio~~ | Out of the slice (R65): built after it. | | |
 | **VS3** | Tuning | D7: bands, kill base, quest prices, spawn levels; the D2 tool's before/after; a timed PO run. | M | fills done |
 | **VS4** | Power check | D8: a ruling per catalog entry and gift; the heir's first 30 minutes walked. | S | VS3 |
 | **VS5** | Release | D9: runbook, fresh DB or cleanup, deploy, tester handout. | S | everything |
@@ -962,20 +979,20 @@ gates and heir home · zone: 4 anchors, 1 stone, 1 sign moved · lang 1 line (en
 
 - **Q1 - (✅ settled 2026-12-06 by R47: the placed levels already band 1-5 · 6-11 · 11-15 · 13-16) (⚑ stale since R20: re-propose up to 16 in VS3) The bands up to 12.** Proposed D4: Farmlands 1 → 5, Woods 5 → 9, City + Swamp
   9 → 12 [PLACEHOLDER], replacing the 2026-10-25 bands (Woods 4 → 7, Swamp 8 → 12).
-- **Q2 - (deferred 2026-11-22 to VS5) Wipe the live DB before external testers?** It is
+- ~~**Q2 - (deferred 2026-11-22 to VS5) Wipe the live DB before external testers?**~~ RULED 2026-12-06: R63, no wipe. It is
   losable (no backups, by ruling). With R12 nothing caps existing characters, but one at
   12+ can ascend at once.
 - ~~**Q3 - Which stone ends the slice?**~~ RULED 2026-11-22: R14, the city stone.
-- **Q4 - (deferred 2026-11-22 to after VS-P) Which audio lanes does the playtest need?** Proposed: C1 (foundation) + one-shots
+- ~~**Q4 - (deferred 2026-11-22 to after VS-P) Which audio lanes does the playtest need?**~~ RULED 2026-12-06: R65, none. Proposed: C1 (foundation) + one-shots
   + region music; ascension music if it is cheap.
 - ~~**Q5 - Are phones in the playtest?**~~ RULED 2026-11-22: R15, desktop only.
-- **Q6 - (deferred 2026-11-22 to after VS-P) Character entries' D1–D11 approval**, owed
+- ~~**Q6 - (deferred 2026-11-22 to after VS-P) Character entries' D1–D11 approval**~~ CLOSED 2026-12-06: CE1-CE5 built and live 2026-12-05., owed
   before CE1 (`plan-character-entries.md`). It locks campfire Fly, which is free today.
 - ~~**Q7 - Do the 4 debug-only givers and the Lantern quest come into the slice?**~~ RULED
   2026-11-22: R16, VS0's checklist decides.
 - ~~**Q9 - `bears-at-the-walls`**~~ RULED 2026-11-22 by F26 (R18): the City Guard stops
   offering it; the turn-in stays for characters who hold it.
-- **Q8 - (deferred 2026-11-22) German for new lines:** same change as always (D23), or a
+- ~~**Q8 - (deferred 2026-11-22) German for new lines:**~~ RULED 2026-12-06: R69, same change. same change as always (D23), or a
   slice-wide pass at VS5? Proposed: same change. The standing rule (D23) applies meanwhile.
 - ~~**Q10 - Where do the POs play today?**~~ RULED 2026-11-22: R13, live.
 - ~~**Q11 - How is the ascension tested today?**~~ RULED 2026-11-22: by the fix, not the
@@ -983,11 +1000,11 @@ gates and heir home · zone: 4 anchors, 1 stone, 1 sign moved · lang 1 line (en
 - ~~**Q12 - R1 again: gate or cap?**~~ RULED 2026-11-22: R12, gate only.
 - **Q13 - (✅ RULED 2026-12-06: R49, level only) (deferred 2026-11-22; ⚑ the 12 below is 16 after R20) What opens the stone besides the level?** Level 12 alone opens it before the
   swamp. Proposed: level + `the-spider-queen` completed.
-- **Q14 - The two level-14 tunnels:** keep, retune or close. Proposed: after VS-P.
+- ~~**Q14 - The two level-14 tunnels:** keep, retune or close.~~ RULED 2026-12-06: R66, keep. Proposed: after VS-P.
 - ~~**Q15 - How do the two POs play?**~~ ANSWERED by VS-P: together (the same level-5
   second, the same death).
 - ~~**Q16 - When is the census script saved as a tool?**~~ RULED 2026-11-22: in VS0 (D2).
-- **Q17 - (deferred 2026-11-22 to after VS-P) Approval of this plan:** both POs refine it
+- ~~**Q17 - (deferred 2026-11-22 to after VS-P) Approval of this plan:**~~ CLOSED 2026-12-06: every chunk since was built on the PO's go. both POs refine it
   with the playthrough's notes, then approve. Nothing further is built until then.
   ⚑ R19 ruled the fix order; PF1 got its own go 2026-11-22 (the PO's prompt); PF2 was built 2026-11-23, PF3 2026-11-24, PF4 2026-11-25 (its go the same day), PF5 2026-11-26 (its go the same day), PF6 2026-11-30 (its go the execution prompt).
 - ~~**Q18 - End level and the Bluff**~~ RULED 2026-11-22: R20, stone 16, Bluff open.
@@ -998,9 +1015,9 @@ gates and heir home · zone: 4 anchors, 1 stone, 1 sign moved · lang 1 line (en
 - ~~**Q23 - The cut-off zoom note**~~ RULED 2026-11-22: R26, only horizontal.
 - ~~**Q24 - XP**~~ RULED 2026-11-22: R22, after the level pass; 60 % from kills is fine.
 - ~~**Q25 - The order**~~ RULED 2026-11-22: R19.
-- **Q27 - What starts the Dionsburg news chain (DQ2) and leads to the Governor** now that
+- ~~**Q27 - What starts the Dionsburg news chain (DQ2) and leads to the Governor**~~ MOVED 2026-12-06 to `plan-dionsburg-quests.md` §7 Q6. now that
   Hans's quest is retired (R27)? Today nothing does. Proposed: decide with Annie before DQ2.
-- **Q26 - Does R7's ~2 h still hold with the stone at 16?** Bob reached 13 in about 2 h.
+- ~~**Q26 - Does R7's ~2 h still hold with the stone at 16?**~~ RULED 2026-12-06: R64, judged from the playtest. Bob reached 13 in about 2 h.
   Proposed: keep 2 h to the Bluff and judge the last stretch at VS3's timed run.
 - ~~**Q28 - (R57, 2026-12-06) The second boss: which and where?**~~ RULED 2026-12-06: R58-R61 (VS-F1, §5.8). A fill (VS-F1) before
   VS5. Open: an existing mob raised to boss tier or a new one, its venue in the slice, its
@@ -1607,7 +1624,7 @@ clean · `c2a-ascension-site` 48/49 after the edit and 51/52 with the heir leg, 
 aurad (port 2100, debug zones); the red both times is the headless WebGL context-lost
 console error.
 
-### VS-F1 - the Orc Warlord at the south gate ✅ DONE 2026-12-06 `[uncommitted]`, PO testing locally
+### VS-F1 - the Orc Warlord at the south gate ✅ DONE 2026-12-06 `0ebda69b` + `3e4e04b5`, PO-tested locally (works functionally)
 
 One session (§5.8, R58-R61), plus one PO nudge during the local test (the wave mouth 30 %
 closer).
@@ -1633,9 +1650,10 @@ closer).
 - ⚑ **A heir home must exist in the debug world too:** `spawnpoint-9` was missing there,
   so `-validate -debug-zones` failed the zone load; the debug front-camp fire
   `spawnpoint-11` (62, 26) was renamed `spawnpoint-9`.
-- ⚑ **Open for the PO:** `spawnpoint-9` (-31.6, 72.4) lies south of the moved gate sign, so
+- ~~⚑ **Open for the PO:** `spawnpoint-9` (-31.6, 72.4) lies south of the moved gate sign, so
   heirs wake just past the slice's marker; the ready line "You held the line" was written
-  for the orc quest and was kept.
+  for the orc quest and was kept.~~ Ruled 2026-12-06: R67 (heirs at `spawnpoint-3`) and R68
+  (the line), see the follow-up below.
 - **Harnesses:** `c1-front-stone` rewritten for the new price (level 16, a Warlord stand
   instead of the orc grind); `vs2-playtest-border`'s sign entry moved.
 - **Schema:** DB none · wire none · conf none · content 3 `curveLevel` + the front stone's
@@ -1647,4 +1665,17 @@ vitest 2072/0 · `c1-front-stone` 12/15 (debug world): every price leg green ("l
 (1/16) and slay 1 × Orc Warlord this life (0/1)", level 16 alone refused, the city stone
 opens), 2 expected inconclusive (no cheat kills a mob), 1 red = headless WebGL context lost
 · `vs2-playtest-border` 10/12 then 12/12 (run 1's reds on signs this chunk did not touch,
-the VS2 timing miss) · boot registers the encounter on `world` · PO fight owed.
+the VS2 timing miss) · boot registers the encounter on `world` · PO fight with two players moved to the playtest (R62).
+
+**Follow-up `3e4e04b5`:** the Warlord got stuck on its own warbanner totems; the totem's
+collision layer 99 → 34 (Action + Viewport), so auras still hit them and nothing collides
+with them. Schema: content 1 mob body.
+
+**Follow-up R67 + R68 (2026-12-06, uncommitted):** the front stone's `heirHome`
+`spawnpoint-9` → `spawnpoint-3` (Reinhard's farmstead fire, 2.6 u from Reinhard; the id
+also exists in the debug world); its ready line renamed `you-took-down-the-orc-warlord`,
+"You took down the Orc Warlord. You're strong enough to ascend here." / "Du hast den
+Ork-Kriegsherrn zu Fall gebracht. Du bist stark genug, um hier aufzusteigen." Schema: DB
+none · wire none · conf none · content 1 heir home + 1 line id · lang 1 line (en + de).
+Verified: `-validate` 0 (world, debug) · Go 40 ok / 0 FAIL (DB tests skipped, no
+`AURA_TEST_DB_URL` in the shell) · `TestLang` records refreshed.
