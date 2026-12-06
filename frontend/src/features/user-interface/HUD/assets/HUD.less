@@ -652,6 +652,15 @@
 		font-style: italic;
 		white-space: pre-line;
 		color: @parchment;
+
+		// Each spoken line is a paragraph; the gap separates them.
+		p {
+			margin: 0;
+		}
+
+		p + p {
+			margin-top: 0.5em;
+		}
 	}
 
 	.conversationRows {

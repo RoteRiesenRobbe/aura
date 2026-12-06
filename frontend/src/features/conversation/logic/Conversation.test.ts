@@ -182,3 +182,20 @@ describe('Conversation - the quest glyph', () => {
         expect(plain.dataset.questGlyph).toBeUndefined();
     });
 });
+
+/**
+ * Each spoken line is its own paragraph, so a gap (CSS) separates lines while
+ * a long line's wrap stays visibly inside it.
+ */
+describe('Conversation - spoken lines', () => {
+    it('draws one paragraph per line, in order', () => {
+        Conversation.update(null);
+        const tree = irreversibleTree();
+        tree.nodes[0].lines = ['So ... you came here looking for work?', 'Harvest 10 beets.'];
+        Conversation.update(tree);
+
+        const paragraphs = Array.from(document.querySelectorAll(
+            '#conversation .conversationLines > p')).map(p => p.textContent);
+        expect(paragraphs).toEqual(['So ... you came here looking for work?', 'Harvest 10 beets.']);
+    });
+});

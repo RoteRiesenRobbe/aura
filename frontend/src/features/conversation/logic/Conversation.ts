@@ -305,7 +305,13 @@ function render() {
 
     panelElement.classList.remove('hidden');
     actorElement.textContent = view.actorName;
-    linesElement.textContent = view.lines.join('\n');
+    // One paragraph per spoken line: the CSS gap between them tells a new
+    // line from a long line's wrap.
+    linesElement.replaceChildren(...view.lines.map(line => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = line;
+        return paragraph;
+    }));
 
     // A look step draws the look picker in place of its rows
     // (plan-ascension-ceremony.md D8); Back stays the panel's own button.
