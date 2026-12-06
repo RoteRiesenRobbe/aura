@@ -298,6 +298,76 @@ code (factors 1, crowd 0/0), so A is never written out as values. `devops/conf.j
 - **Nothing B-only is persisted** (no skill, item or quest exists only in B), which is what
   keeps B → A safe on an unbacked-up DB. Keep it that way (versions plan L6).
 
+## Vertical slice release (VS5)
+
+The runbook for `plan-vertical-slice.md` D9 (rulings R62-R74). It ships the slice to live
+ahead of the playtest (R72), on version A (R71), and leaves the playtest day with one swap.
+
+### Release (ahead of the playtest)
+
+1. **Tree clean, HEAD verified.** `git status` clean; the Go suite 0 FAIL, `aurad -validate`
+   0 on both worlds (`-debug-zones` too), vitest and typecheck green. Schema: DB none, wire
+   none across VS2-VS-F1, so testers need no hard refresh beyond a normal reload.
+2. **Version A:** remove the `mob` block from `devops/conf.json` (the swap runbook above,
+   steps 1-3), commit that file alone: `chore(playtest): version A live`.
+3. **Push**, then the **full deploy** (`devops/deploy.sh root@159.69.148.73`; the frontend
+   changed, so never `--content-only`). Presence is not checkable from here: the PO
+   announces if they know someone is on.
+4. **Boot log:** the `🎚️ tuning knobs` line reads `1 1 0 0` (A); TLS boot, content source
+   `./api`, token count 1, 0 ERROR, `/` and `/skills` 200, the served bundle is the
+   deploy's build.
+5. **No wipe (R63).** Harness characters: the safe dry-run `SELECT` of
+   `devops/cleanup-loadbots.sql` (`devops/loadtest.md` "Cleanup") with `prefix=hrnss_` and
+   `prefix=loadbot_`. A DELETE only with `aurad` stopped (the file's header), in a later
+   restart window, and only if the SELECT finds rows (R70).
+6. **PO smoke on live:** a fresh character joins; the border sign at the Farmlands talks;
+   the city stone and the front stone show their price.
+7. **Record it** under Status here and in the slice plan's §11 VS5.
+
+### Playtest day
+
+- **Start on A** (R71). Testers get the handout below; the PO adds the link to the
+  feedback channel.
+- **Halfway: swap to B** by "Version swap (A ↔ B)" above. The PO tells the testers about B
+  in person (R73, settles the versions plan's Q7): the `ANNOUNCE` names a restart only.
+- **Feedback** lands in `docs/feedback.md` (the PO pastes it into chat; the agent files
+  it), split at the swap's UTC time. Bug reports: `/var/lib/state/bug-reports.jsonl`.
+- **What to watch:** the time to level 16 (R64, Q26's 2 h), the two-player Warlord fight
+  (R62), the level-14 tunnels (R66), deaths and gives-up on the route, the border signs.
+
+### Tester handout (R74: English, text)
+
+> **Aura playtest**
+>
+> Thanks for helping us test Aura, a small online game that runs in your browser. Use a
+> computer with a keyboard (phones aren't supported yet): https://aura-game.duckdns.org/
+>
+> **Start.** Open the link, pick a name and play. If you want to come back to your
+> character later, create an account; your progress carries over. There's no password
+> recovery yet, so keep your password somewhere.
+>
+> **Goal.** You start in the Farmlands. Follow the quests, reach level 16 and ascend at an
+> ascension stone: the one in the city, or the one outside the city's south gate once you
+> have taken down the Orc Warlord. Ascending ends your character; you pick a reward, and
+> your next character starts with it. Getting there takes about two hours. Signs mark the
+> edge of the playtest area; please don't go past them.
+>
+> **Controls.**
+> - Move: WASD or the arrow keys
+> - Fight: your aura is the circle around you and hits enemies inside it. No clicking.
+> - Switch auras: 1, 2, 3. Cooldown skills: Q, R, F
+> - Talk to people: E, when the badge over them lights up
+> - Spellbook: B (spend skill points with +). Journal: J
+> - The ? button explains the rest.
+>
+> **Bugs.** Open the settings (gear), press *Report bug*, write what happened and press
+> *Generate bug report*. Copy the text and send it to us on Discord.
+>
+> **Feedback.** Anything you liked, hated or got stuck on: [feedback channel].
+>
+> The server may restart during the test. If the game freezes, reload the page; your
+> character is kept.
+
 ## Status
 
 - ⭐ **The box now persists (step 8a, closed 2026-08-04), and it is NOT backed

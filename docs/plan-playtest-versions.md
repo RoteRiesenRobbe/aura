@@ -444,8 +444,9 @@ In-game (PO): the rehearsal itself: A → B → A locally, one character through
   mob a player can never damage with a combat aura (the immune-targets discriminator,
   `archive/plan-immune-targets.md`), so harvesting is as in A; totems, banner, barricades
   and the web stay in (they fight).~~ RULED 2026-11-27: harvestables excluded, by the plainer test "the species authors `gateKeys`" (the eight harvestables, Deadwood included); structures stay in.
-- **Q7 - Are testers told what B changes?** Proposed: announce a restart only, so the
-  feedback on B is unprompted.
+- ~~**Q7 - Are testers told what B changes?** Proposed: announce a restart only, so the
+  feedback on B is unprompted.~~ RULED 2026-12-06 (vertical slice R73): the PO tells them
+  in person; the `ANNOUNCE` names a restart only. The playtest starts on A (R71).
 
 ## 8. Landmines
 

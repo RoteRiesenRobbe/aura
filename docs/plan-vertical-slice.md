@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R70 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 settled by use or ruling 2026-12-06 (D9 is VS5's runbook), still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 done 2026-12-06 `d48799bd` + `46c96318` (R54-R61: Lantern off the city stone, the heir's start measured, §5.7; feel left for the playtest). VS-F1 done 2026-12-06 `0ebda69b` + `3e4e04b5` (the Warlord and the front stone at the south gate, §5.8; the two-player fight moves to the playtest, R62). Q2 ruled: no wipe (R63). R64-R70 (2026-12-06): the timed run is the playtest's, no audio in the playtest, tunnels kept, heirs wake at Reinhard's farmstead, the ready line rewritten, German in the same change, testers start fresh. Next: VS5.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R74 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 settled by use or ruling 2026-12-06 (D9 is VS5's runbook), still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 done 2026-12-06 `d48799bd` + `46c96318` (R54-R61: Lantern off the city stone, the heir's start measured, §5.7; feel left for the playtest). VS-F1 done 2026-12-06 `0ebda69b` + `3e4e04b5` (the Warlord and the front stone at the south gate, §5.8; the two-player fight moves to the playtest, R62). Q2 ruled: no wipe (R63). R64-R70 (2026-12-06): the timed run is the playtest's, no audio in the playtest, tunnels kept, heirs wake at Reinhard's farmstead, the ready line rewritten, German in the same change, testers start fresh. VS5 started 2026-12-06 (R71-R74: A first, released now, the PO tells testers about B, an English handout; runbook in `plan-playtest-deploy.md` "Vertical slice release (VS5)").** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -282,6 +282,14 @@ The two wolf quests can share kills; if they do, the total is 14,699 (still 14).
   pass at VS5.
 - **R70 (2026-12-06) - External testers start fresh characters; existing ones stay.** VS5
   clears only leftover `hrnss_*` harness characters (aurad stopped first).
+- **R71 (2026-12-06) - The playtest starts on version A and swaps to B halfway**
+  (`plan-playtest-versions.md` as designed); the release puts live back on A.
+- **R72 (2026-12-06) - The slice is released now, ahead of the playtest:** one full deploy
+  of VS2-VS-F1 + R67/R68, so the PO can check live before testers come.
+- **R73 (2026-12-06) - The PO tells the testers about B in person** (the versions plan's
+  Q7); the in-game announcement names only a restart.
+- **R74 (2026-12-06) - The tester handout is English text,** handed to the PO, kept in
+  the runbook.
 
 ## 3. Design
 
