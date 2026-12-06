@@ -414,7 +414,7 @@ func TestContent_QuestXPBudget(t *testing.T) {
 		// The generic kill quests (plan-generic-kill-quests.md C1 + C2): the L9
 		// half-level rule applied literally — ½ × 300 × 1.2^(targetLevel−1).
 		"boars-in-the-field":          285,  // L4/L5 boars (north/south of Reinhard), split the pair: (259 + 311) / 2
-		"dire-wolves-in-the-forest":   645,  // L9 dire wolves
+		"dire-wolves-in-the-forest":   774,  // L10: its pack by the Shaman is placed 9-10, priced at the top (VS3 F37)
 		"kobolds-on-the-road":         645,  // L9 kobolds
 		"spiders-in-the-diggings":     930,  // L11 spiders
 		"dire-wolves-at-the-camp":     930,  // L11 dire wolves

@@ -57,7 +57,7 @@
                 "fromStage": "report",
                 "toStage": "done"
               },
-              { "kind": "grant_xp", "xp": 645 }
+              { "kind": "grant_xp", "xp": 774 }
             ]
           },
           { "stock": "quest-progress", "next": "wolves_on_it" }

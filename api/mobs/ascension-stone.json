@@ -29,7 +29,7 @@
         "conditions": [
           {
             "kind": "minLevel",
-            "value": 12
+            "value": 16
           }
         ],
         "lines": [
@@ -47,7 +47,7 @@
         "conditions": [
           {
             "kind": "minLevel",
-            "value": 12
+            "value": 16
           }
         ],
         "rows": "ascension_catalog",
@@ -76,7 +76,7 @@
         "conditions": [
           {
             "kind": "minLevel",
-            "value": 12
+            "value": 16
           }
         ],
         "rows": "ascension_looks",
@@ -94,7 +94,7 @@
         "conditions": [
           {
             "kind": "minLevel",
-            "value": 12
+            "value": 16
           }
         ],
         "rows": "ascension_looks",
