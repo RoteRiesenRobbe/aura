@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R61 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 done 2026-12-06 `d48799bd` + `46c96318` (R54-R61: Lantern off the city stone, the heir's start measured, §5.7; feel left for the playtest). Next: VS-F1, the Warlord at the south gate (§5.8), then VS5.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R61 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 done 2026-12-06 `d48799bd` + `46c96318` (R54-R61: Lantern off the city stone, the heir's start measured, §5.7; feel left for the playtest). VS-F1 done 2026-12-06 `[uncommitted]` (the Warlord and the front stone at the south gate, §5.8). Next: VS5.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -908,7 +908,7 @@ in reach). A level-1 player, 100 HP, crit 0.05, 200 fights each; time to kill, m
 - **Left for a person:** feel and pacing of the heir's first stretch; folded into the
   playtest unless the PO wants a look first.
 
-### 5.8 VS-F1: the Orc Warlord at the south gate (designed 2026-12-06, R58-R61)
+### 5.8 VS-F1: the Orc Warlord at the south gate (designed 2026-12-06, R58-R61; built 2026-12-06, §11)
 
 **Today:** the encounter (`backend/pkg/aura/encounter/warlord.go`) reads four anchors of
 `world.json` (`warlord-home`, `warbanner-1`, `warbanner-2`, `wave-mouth`), authored on the
@@ -1606,3 +1606,45 @@ for the playtest.
 clean · `c2a-ascension-site` 48/49 after the edit and 51/52 with the heir leg, on a second
 aurad (port 2100, debug zones); the red both times is the headless WebGL context-lost
 console error.
+
+### VS-F1 - the Orc Warlord at the south gate ✅ DONE 2026-12-06 `[uncommitted]`, PO testing locally
+
+One session (§5.8, R58-R61), plus one PO nudge during the local test (the wave mouth 30 %
+closer).
+
+- **Arena** (`world.json`, the four anchors moved from Umberwood into Southgate, same
+  shape): `warlord-home` (-41, 57), `warbanner-1` (-42, 55.3), `warbanner-2` (-43.2, 58.5),
+  `wave-mouth` (-35.75, 57.7) [PLACEHOLDER]. About 22 u south of the gatehouse (34.6), east
+  of the road, 9.5 u or more from the army camp's tents (they end at y 48.6), so the
+  Warlord's 4.2 aggro does not reach them; the first draft (y 54) stood 4-6 u from them.
+  PO: the mouth 30 % closer (7.6 → 5.3 u from home).
+- **Levels (R58):** `curveLevel` OrcWarlord 23 → 17, WarbannerTotem and OrcGrunt 20 → 16;
+  the grunts placed at the front keep their spawn levels. Their `_comment`s say so.
+- **Gate sign (R59):** City → Southgate `PlaytestBorder` (-48.5, 38) → (-59.5, 64), on the
+  road south of the arena.
+- **Front stone (R60, R61):** Umberwood (-46.6, 132) → (-56, 44.5), west of the road just
+  outside the gate, 3.2 u or more from every prop. Gates on `ready` and `catalog`: level
+  16 + `kills_this_life` OrcWarlord 1 (was 25 + `thin-the-orc-line`); `heirHome`
+  `spawnpoint-11` → `spawnpoint-9`; `_comment` rewritten as an authoring note.
+- **Banner:** "The Orc Warlord has returned to the south gate!" / "Der Ork-Kriegsherr ist
+  ans Südtor zurückgekehrt!" (Go constant + `frontend.arb` en/de).
+- **Census (§5.8 step 6):** unchanged. The arena holds no zone spawns (the encounter spawns
+  them), so adding Southgate would only count mobs beyond the sign.
+- ⚑ **A heir home must exist in the debug world too:** `spawnpoint-9` was missing there,
+  so `-validate -debug-zones` failed the zone load; the debug front-camp fire
+  `spawnpoint-11` (62, 26) was renamed `spawnpoint-9`.
+- ⚑ **Open for the PO:** `spawnpoint-9` (-31.6, 72.4) lies south of the moved gate sign, so
+  heirs wake just past the slice's marker; the ready line "You held the line" was written
+  for the orc quest and was kept.
+- **Harnesses:** `c1-front-stone` rewritten for the new price (level 16, a Warlord stand
+  instead of the orc grind); `vs2-playtest-border`'s sign entry moved.
+- **Schema:** DB none · wire none · conf none · content 3 `curveLevel` + the front stone's
+  gates and heir home · zone 4 anchors, 1 stone, 1 sign moved; debug world 1 fire renamed ·
+  lang 1 line (en + de).
+
+**Verified:** `-validate` 0 (world, debug) · Go 40 ok / 0 FAIL (DB tests included) ·
+vitest 2072/0 · `c1-front-stone` 12/15 (debug world): every price leg green ("level 16
+(1/16) and slay 1 × Orc Warlord this life (0/1)", level 16 alone refused, the city stone
+opens), 2 expected inconclusive (no cheat kills a mob), 1 red = headless WebGL context lost
+· `vs2-playtest-border` 10/12 then 12/12 (run 1's reds on signs this chunk did not touch,
+the VS2 timing miss) · boot registers the encounter on `world` · PO fight owed.

@@ -5,17 +5,18 @@
 //
 //   - ⭐ A CHARACTER BELOW THE OLD CAP SPENDS ITS LIFE. Until D1 the server
 //     refused anybody under `levelCurve.maxLevel` whatever the content said, so
-//     "a stone priced at 25 actually ascends a level-25 character" is the one
+//     "a stone priced at 16 actually ascends a level-16 character" is the one
 //     assertion that proves the rule moved out of Go and into the world. The Go
 //     tests pin the pieces; only a real ceremony proves the whole chain.
-//   - ⭐ THE TWO-CLAUSE PRICE IS REAL. This stone asks for level 25 AND a
-//     finished "Thin the Orc Line" — the first gate in the game where meeting
-//     one half is not enough — and the half that is missing is invisible from
-//     the Go side, where both are just conditions in a list.
-//   - ⭐ ONE PLAYER, TWO SITES. A level-25 character without the quest is turned
-//     away here and welcomed at the VILLAGE stone, whose price is lower since
-//     plan-vertical-slice.md R12 (it was 30, and this leg was the reverse).
-//     A global rule dressed up as content would pass every other leg here.
+//   - ⭐ THE TWO-CLAUSE PRICE IS REAL. This stone asks for level 16 AND the Orc
+//     Warlord killed this life (plan-vertical-slice.md R61; it was level 25 and
+//     "Thin the Orc Line"), a gate where meeting one half is not enough, and
+//     the half that is missing is invisible from the Go side, where both are
+//     just conditions in a list.
+//   - ⭐ ONE PLAYER, TWO SITES. A level-16 character without the kill is turned
+//     away here and welcomed at the VILLAGE stone, which asks for the level
+//     alone (R49). A global rule dressed up as content would pass every other
+//     leg here.
 //
 // ⛑ BOUNDARY. `c2a-ascension-site.mjs` owns the VILLAGE stone: its greeting,
 // its eight rows, its ceremony. This script asserts nothing about that stone's
@@ -27,12 +28,10 @@
 // happily measure the wrong stone and go green, which is the exact trap C3
 // recorded when the monument stood 3 units from the village stone.
 //
-// ⛑ THE QUEST LEG IS EXPECTED-INCONCLUSIVE TODAY, and the number is measured
-// rather than guessed: standing in the pack with the aura on and four skill
-// points spent, the journal still read **0/5 orcs killed** after 30 s. An elite
-// Orc carries ~3,617 HP (420 base × 1.12^19) against a Dire Wolf's ~222 — 16×
-// what `c3-memorial-catalog` grinds through in 25 s — so five of them is minutes
-// of standing for a starting build, whatever this script waits.
+// ⛑ THE KILL LEG IS EXPECTED-INCONCLUSIVE TODAY: the Warlord is a boss behind
+// two Warbanner totems (invulnerable while either stands) with grunt waves, and
+// no cheat kills a mob (KILL only takes players). A starting build standing at
+// his home for 50 s does not finish him, whatever this script waits.
 //
 // What that costs: legs 3 and 5 below (the two-clause price PAID, and the
 // ceremony completing below the old cap; leg 4 went with R12, leg 2b covers it)
@@ -40,12 +39,12 @@
 // `TestAscension_OnePlayerTwoSites_ThePriceThatCountsIsTheSitesOwn` and
 // `TestRequestAscensionDoesNotPriceTheAscensionItself`. What only this script
 // can show, and does, is the NEGATIVE half against real authored content: the
-// stone answers, it is the right stone, and level 25 alone does not open it.
+// stone answers, it is the right stone, and level 16 alone does not open it.
 //
 // The legs stay in the file rather than being deleted, because the moment
 // anything makes the price payable — a cheaper gate, a kill cheat, a stronger
-// starting build — they run green with no new work. Tri-state throughout: "no
-// orc died" is INCONCLUSIVE, never red, and the evidence is checked BEFORE
+// starting build — they run green with no new work. Tri-state throughout: "the
+// boss did not die" is INCONCLUSIVE, never red, and the evidence is checked BEFORE
 // observability or a genuine pass reports as inconclusive.
 
 import { createRequire } from 'module';
@@ -61,7 +60,7 @@ const url = process.argv[3] || 'http://localhost:2000/?token=plz&wsUrl=ws://loca
 const libDir = join(workdir, 'libs/usr/lib/x86_64-linux-gnu');
 const env = { ...process.env, LD_LIBRARY_PATH: [libDir, join(libDir, 'nss'), process.env.LD_LIBRARY_PATH || ''].join(':') };
 
-// The front stone stands at (55.2, 20.2), measured rather than eyeballed: 7.65
+// DEBUG WORLD (`-debug-zones`). The front stone stands at (55.2, 20.2), measured: 7.65
 // units from the FrontCaptain, so `E` cannot reach past it to him. WARP takes
 // whole units (×120), so (54, 20) lands 1.22 units away — inside the 2.0 talk
 // range and outside the body.
@@ -69,11 +68,8 @@ const WARP_FRONT = 'WARP 6480 2400';
 // The village stone, from c3's own measurement: (-59, 17) is 1.4 units from it
 // and 4.4 from the monument beside it.
 const WARP_VILLAGE = 'WARP -7080 2040';
-// Five "Orc" spawns stand along y ≈ 32-34; (57, 33) has three inside 3 units
-// and two more inside 7, so the pack closes on a standing player.
-const WARP_ORCS = 'WARP 6840 3960';
-// ...and the western pair of the same line, (61, 33), for the second stop.
-const WARP_ORCS_WEST = 'WARP 7320 3960';
+// The debug world's `warlord-home` anchor, (26, 30.5): the boss stands there.
+const WARP_WARLORD = 'WARP 3120 3660';
 
 const FRONT_ACTOR = 'Front Ascension Stone';
 const VILLAGE_ACTOR = 'Ascension Stone';
@@ -82,11 +78,10 @@ const FRONT_READY = 'You held the line';
 const VILLAGE_READY = 'strong enough to ascend here';
 const CATALOG_ROW = 'Show me the rewards';
 const UNGATED_ROW = 'Rime-Burst';
-const QUEST = 'thin-the-orc-line';
-// L25 needs 117,745 XP cumulative and L26 needs 141,594, so one shot lands
-// inside level 25 with room on both sides — and the orc kills below (~3.8k each
-// at this level) cannot carry the character to 30, which is what leg 5 needs.
-const XP_TO_25 = 'XP 120000';
+const BOSS = 'Orc Warlord';
+// L16 needs 21,611 XP cumulative and L17 needs 26,233, so one shot lands inside
+// level 16 with room on both sides (conf.default.json levelUpXPBase × growth).
+const XP_TO_16 = 'XP 23000';
 
 const results = [];
 const check = (name, pass, detail) => {
@@ -192,8 +187,8 @@ const clickRow = async (needle) => {
   return true;
 };
 
-// ⛑ THE KILL LEG NEEDS DAMAGE THE STARTING BUILD DOES NOT HAVE. The quest wants
-// five ELITE orcs, and a level-25 character carries ~24 UNSPENT skill points: the
+// ⛑ THE KILL LEG NEEDS DAMAGE THE STARTING BUILD DOES NOT HAVE. The price wants
+// a BOSS dead, and a level-16 character carries ~15 UNSPENT skill points: the
 // aura sits at level 1 unless somebody spends them, which a real player at this
 // point in the game obviously would have. Without this the run stands in the pack
 // for a minute and kills nothing, and the leg reports a broken gate against a
@@ -241,7 +236,7 @@ const openAt = async (warp) => {
   return panel();
 };
 
-// GOD because the run stands still at the orc line, and a dead player nulls
+// GOD because the run stands still at the Warlord, and a dead player nulls
 // character.plate — every scene-graph read then throws mid-assertion and reads
 // exactly like a crash in the feature.
 await cmd('GOD on');
@@ -262,25 +257,25 @@ check('a fresh character gets the preview, which names the price',
 // hand, and did. The row is now on screen, greyed, naming both halves of a
 // price this character has paid neither of.
 check('⭐ the preview offers ONE locked row, and it names the price itself (C2)',
-  !!fresh && fresh.locked.length === 1 && fresh.locked[0].includes('level 25')
-    && fresh.locked[0].includes('Thin the Orc Line'),
+  !!fresh && fresh.locked.length === 1 && fresh.locked[0].includes('level 16')
+    && fresh.locked[0].includes(BOSS),
   fresh ? `locked: ${fresh.locked.join(' | ') || '(none)'}` : 'no panel');
 check('...and the price is NOT hand-typed in the lines beside it',
-  !!fresh && !fresh.lines.includes('25'),
+  !!fresh && !fresh.lines.includes('16'),
   fresh ? fresh.lines.replace(/\s+/g, ' ').slice(0, 90) : 'no panel');
 await leave();
 
 // ===========================================================================
-// Leg 2 — level 25 alone is NOT the price. The quest half is real.
+// Leg 2 — level 16 alone is NOT the price. The kill half is real.
 // ===========================================================================
-await cmd(XP_TO_25);
+await cmd(XP_TO_16);
 await page.waitForTimeout(1500);
 const level = await plateLevel();
-check('the character is level 25 (the premise of every leg below)',
-  level !== null && level >= 25 && level < 30, `level ${level ?? '(unreadable)'}`);
+check('the character is level 16 (the premise of every leg below)',
+  level === 16, `level ${level ?? '(unreadable)'}`);
 
 const levelledOnly = await openAt(WARP_FRONT);
-check('⭐ level 25 alone does not open the stone: the quest half of the price is real',
+check('⭐ level 16 alone does not open the stone: the kill half of the price is real',
   levelledOnly?.actor === FRONT_ACTOR
     && levelledOnly.lines.includes(FRONT_PREVIEW)
     && !levelledOnly.lines.includes(FRONT_READY),
@@ -288,28 +283,28 @@ check('⭐ level 25 alone does not open the stone: the quest half of the price i
 // ⭐ C2's headline, and it is scored HERE rather than in leg 4 on purpose: one
 // character, two stones, two prices, both readable, and this version of it
 // needs only the level cheat, so it runs green instead of skipping behind the
-// orc gate no harness can pay (leg 4 keeps the stronger, unpayable form).
-// ⛑ The two stones must DISAGREE (reversed by plan-vertical-slice.md R12): the
+// boss gate no harness can pay.
+// ⛑ The two stones must DISAGREE (plan-vertical-slice.md R12, R49, R61): the
 // front one refuses this character, the village one opens for the same one.
-const villageAt25 = await openAt(WARP_VILLAGE);
+const villageAt16 = await openAt(WARP_VILLAGE);
 check('⛑ ...and it is the VILLAGE stone that answered there',
-  villageAt25?.actor === VILLAGE_ACTOR, `actor "${villageAt25?.actor ?? '(none)'}"`);
+  villageAt16?.actor === VILLAGE_ACTOR, `actor "${villageAt16?.actor ?? '(none)'}"`);
 check('⭐ the same character is welcomed by the stone with the lower price (C2, R12)',
-  !!villageAt25 && villageAt25.lines.includes(VILLAGE_READY) && villageAt25.locked.length === 0,
-  villageAt25 ? villageAt25.lines.replace(/\s+/g, ' ').slice(0, 90) : 'no panel');
-check('...and it asks nothing of the front stone\'s quest',
-  !!villageAt25 && !villageAt25.lines.includes('Orc Line')
-    && villageAt25.rows.some((r) => r.includes(CATALOG_ROW)),
-  villageAt25 ? `rows: ${villageAt25.rows.join(' | ') || '(none)'}` : 'no panel');
+  !!villageAt16 && villageAt16.lines.includes(VILLAGE_READY) && villageAt16.locked.length === 0,
+  villageAt16 ? villageAt16.lines.replace(/\s+/g, ' ').slice(0, 90) : 'no panel');
+check('...and it asks nothing of the front stone\'s kill',
+  !!villageAt16 && !villageAt16.lines.includes(BOSS)
+    && villageAt16.rows.some((r) => r.includes(CATALOG_ROW)),
+  villageAt16 ? `rows: ${villageAt16.rows.join(' | ') || '(none)'}` : 'no panel');
 await leave();
 await page.screenshot({ path: `.claude/skills/verify/c1-front-preview-${label}.png` });
 
 // ===========================================================================
-// Leg 3 — pay the other half: accept the quest, kill orcs, walk the turn-in.
+// Leg 3 — pay the other half: stand at the Warlord with the aura on.
 // ===========================================================================
 // ⛑ THE SEEDED AURA IS PRE-EQUIPPED AND DELIBERATELY *NOT* ACTIVE (player.go,
-// PO 2026-08-02): without this press the player stands in a pack of orcs
-// dealing nothing, and the quest leg reports a broken gate against a working one.
+// PO 2026-08-02): without this press the player stands at the boss dealing
+// nothing, and the kill leg reports a broken gate against a working one.
 await page.evaluate(() => document.activeElement?.blur());
 await page.keyboard.down('1');
 await page.waitForTimeout(1400);
@@ -324,19 +319,10 @@ const spent = await spendInto('Damage', 4);
 check('the aura is levelled with the character\'s own skill points (the kill leg\'s premise)',
   spent > 0, `${spent} level(s) bought`);
 
-await cmd(`QUEST ACCEPT ${QUEST}`);
-// Two stops, because five orcs stand along a 12-unit line and only three are
-// within aura range of any one of them.
-// ⚑ 25 s per stop, c3's window, and deliberately NOT longer: the header's
-// measurement says no window this script can afford finishes five elite orcs,
-// so a 90 s wait would buy the same inconclusive answer three times slower.
-await cmd(WARP_ORCS);
-await page.waitForTimeout(25_000);
-await cmd(WARP_ORCS_WEST);
-await page.waitForTimeout(25_000);
-// The kill objective is what advances `cull` → `report`; the turn-in edge is a
-// dialogue one, and the cheat is its only driver until a row exists for it.
-await cmd(`QUEST ADVANCE ${QUEST} report done`);
+// ⚑ 50 s and deliberately NOT longer: the header says no window this script
+// can afford finishes the boss, so a longer wait buys the same answer slower.
+await cmd(WARP_WARLORD);
+await page.waitForTimeout(50_000);
 
 const qualified = await openAt(WARP_FRONT);
 const isReady = qualified?.actor === FRONT_ACTOR && qualified.lines.includes(FRONT_READY);
@@ -345,10 +331,10 @@ if (isReady) {
     qualified.lines.replace(/\s+/g, ' ').slice(0, 90));
 } else if (!auraOn) {
   check('⭐ the two-clause price is PAID, and the stone greets differently', null,
-    'SKIP: no active aura, so no orc could have died');
+    'SKIP: no active aura, so the boss could not have died');
 } else {
   check('⭐ the two-clause price is PAID, and the stone greets differently', null,
-    `INCONCLUSIVE (expected, see the header): five elite orcs at ~3.6k HP do not die in 50 s — ${qualified?.lines.replace(/\s+/g, ' ').slice(0, 60) ?? 'no panel'}`);
+    `INCONCLUSIVE (expected, see the header): the Warlord does not die to a starting build in 50 s — ${qualified?.lines.replace(/\s+/g, ' ').slice(0, 60) ?? 'no panel'}`);
 }
 
 let rows = null;
@@ -384,12 +370,12 @@ if (isReady) {
         !document.getElementById('characterSelect')?.classList.contains('hidden'));
     }
   }
-  check('⭐ a level-25 character spends its life at a stone priced for it (D1 end to end)',
+  check('⭐ a level-16 character spends its life at a stone priced for it (D1 end to end)',
     spent, spent ? `${name} was spent below the old cap` : 'the character is still standing there');
   check('...and never shows the "Connection lost" banner',
     !(await page.evaluate(() => document.body.textContent.includes('Connection lost'))), '(none)');
 } else {
-  check('⭐ a level-25 character spends its life at a stone priced for it (D1 end to end)', null,
+  check('⭐ a level-16 character spends its life at a stone priced for it (D1 end to end)', null,
     'SKIP: the character never qualified at the front stone');
 }
 

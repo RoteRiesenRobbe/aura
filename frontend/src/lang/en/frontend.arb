@@ -2860,7 +2860,7 @@
       }
     }
   },
-  "warlord.returned": "The Orc Warlord has returned to the front!",
+  "warlord.returned": "The Orc Warlord has returned to the south gate!",
   "@warlord.returned": {
     "description": "Server-wide banner when the Orc Warlord boss respawns."
   }

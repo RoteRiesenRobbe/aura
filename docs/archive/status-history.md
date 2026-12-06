@@ -10,6 +10,10 @@ since have been closed. The authoritative full ledgers remain the plan-doc
 
 Entries are in the order they appeared (newest first, as of 2026-08-03).
 
+*(2026-12-06, the VS-F1 wrap: the VERTICAL SLICE VS3 entry fell off the cap of three and moved here verbatim.)*
+
+- **Prior: VERTICAL SLICE VS3, tuning (scoped down)** ✅ DONE 2026-12-06 `09ac1d0d`, not deployed; the PO's timed fresh run owed, on live after SH + VS3 deploy (ledger: `docs/plan-vertical-slice.md` §11 VS3): the city stone opens at 16 (R20, R49: level only); F37 `dire-wolves-in-the-forest` 9 → 10 (774 XP); `tools/progression/census.mjs` (D2). Finding: slice quests alone reach level 15.7 (about 17.5 with their kills), so the stone comes before the Bluff; PO: accept and measure (R47). Hardy has slice sources: 4 of 11 combinations reachable. **Schema: DB none · wire none · conf none · content stone gates + 1 quest.** Verified: `-validate` 0 · Go 40 ok / 0 FAIL · `c2a` 48/49 (WebGL context lost) · `c1-front-stone` 13/15 + 2 expected inconclusive.
+
 *(2026-12-06, the VS4 wrap: the VERTICAL SLICE SH entry fell off the cap of three and moved here verbatim.)*
 
 - **Prior: VERTICAL SLICE SH, skill homes and the city trainers** ✅ BUILT 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06, pushed, NOT deployed (ledger: `docs/plan-vertical-slice.md` §11 SH): the Emberkeeper teaches the fire line 8-13, a new Druid of the Circle the nature line 8-13 (Entangling Roots included, R45); Revive, Sanctuary, Vanish at city NPCs, Onward and Strong on turn-ins, Tough from Bears; 8 Dire Wolves in two packs. Finding: a turn-in bundle's follower grant may not carry `stock`/`line` (the boot refuses it). **Schema: DB none · wire none · conf none · content +1 mob, 9 mobs + 2 quests · zone +7 spawns · lang en+de.** Verified: `-validate` 0 · Go 40 ok / 0 FAIL · vitest 2072/0 · `c2-kill-quests` 23/23 · `chunk3b-ii-conversation` 30/34 (flakes).

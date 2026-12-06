@@ -31,7 +31,7 @@ const LINE = 'You have reached the end of the playtest area. Come back here late
 // shield, a far point (out of range) and a near point (in range), slice side.
 const SHIELDS = [
   { name: 'City -> Northgate', at: { x: -49.4, y: -38.5 }, far: { x: -49.4, y: -30.5 }, near: { x: -49.4, y: -36.0 } },
-  { name: 'City -> Southgate', at: { x: -48.5, y: 38 }, far: { x: -48.5, y: 30 }, near: { x: -48.5, y: 35.5 } },
+  { name: 'City -> Southgate (south of the Warlord arena, VS-F1)', at: { x: -59.5, y: 64 }, far: { x: -59.5, y: 56 }, near: { x: -59.5, y: 61.5 } },
   { name: 'Sorrowfen -> Southgate', at: { x: -89.5, y: 92.9 }, far: { x: -97.5, y: 92.9 }, near: { x: -92, y: 92.9 } },
   { name: 'Sorrowfen -> Fallow Reach', at: { x: -136.8, y: 110.5 }, far: { x: -136.8, y: 102.5 }, near: { x: -136.8, y: 108 } },
   { name: 'Sorrowfen -> Fallow Reach (east gap, no road)', at: { x: -103.2, y: 110.5 }, far: { x: -103.2, y: 102.5 }, near: { x: -103.2, y: 108 } },

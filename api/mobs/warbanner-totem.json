@@ -6,7 +6,7 @@
   "role": "structure",
   "faction": "orc",
   "tier": "normal",
-  "curveLevel": 20,
+  "curveLevel": 16,
   "factors": {
     "baseMaxHealth": 160,
     "xpFactor": 0,

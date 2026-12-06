@@ -396,5 +396,5 @@
   "utility.recall.line": "Returns you to the campfire you are bound to.",
   "utility.subtitle": "Utility · always available",
   "warlord.fallen": "{count, plural, =0 {The Orc Warlord has fallen to brave nameless heroes!} other {The Orc Warlord has fallen to {names}!}}",
-  "warlord.returned": "The Orc Warlord has returned to the front!"
+  "warlord.returned": "The Orc Warlord has returned to the south gate!"
 }

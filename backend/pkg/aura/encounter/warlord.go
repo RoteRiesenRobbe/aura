@@ -50,7 +50,7 @@ const (
 
 const (
 	warlordKillAnnouncement   = "The Orc Warlord has fallen to %s!"
-	warlordReturnAnnouncement = "The Orc Warlord has returned to the front!"
+	warlordReturnAnnouncement = "The Orc Warlord has returned to the south gate!"
 )
 
 type OrcWarlordEncounter struct {

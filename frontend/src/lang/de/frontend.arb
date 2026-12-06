@@ -397,5 +397,5 @@
   "utility.recall.line": "Bringt dich zu dem Lagerfeuer zurück, an das du gebunden bist.",
   "utility.subtitle": "Hilfsmittel · immer verfügbar",
   "warlord.fallen": "{count, plural, =0 {Der Ork-Kriegsherr ist tapferen namenlosen Helden erlegen!} other {Der Ork-Kriegsherr ist {names} erlegen!}}",
-  "warlord.returned": "Der Ork-Kriegsherr ist an die Front zurückgekehrt!"
+  "warlord.returned": "Der Ork-Kriegsherr ist ans Südtor zurückgekehrt!"
 }
