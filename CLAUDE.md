@@ -27,6 +27,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **⭐ FEEDBACK SURVEY: DESIGNED 2026-12-06, approval owed, nothing built; one chunk FS1** (`docs/plan-feedback-survey.md`, R1-R5): a settings-panel survey (scale 1-5 + text, client-side question list, survey id); `POST /api/feedback` appends JSONL beside the bug report file. Not for the playtest. **Schema: DB none · wire none · conf none · lang +~19.**
 
+- **⭐ EVENT LOG: DESIGNED 2026-12-06, approval owed, nothing built; chunks E1-E2** (`docs/plan-event-log.md`, R1): one JSON line per gameplay event (kills with credited XP, level-ups, deaths with killer and place, quests, chat and cheats with sender, sessions, heartbeat) in a daily `events-*.jsonl` beside the bug reports, written off the tick; answers PT-1206 S8. E1 proposed before the next playtest. **Schema: DB none · wire none · conf +1 optional key · content none.**
+
 - **⭐ ENTITY PRESENTATION: EP1-EP3 DONE (EP3 2026-11-01), every PO look passed 2026-11-01; live for Q2 (glyph list) and Q3 (parked)** (`docs/plan-entity-presentation.md` §11). Bit 15 of `applied_effects` is the last free one (PV2 took it, PV2b freed it).
 
 - **⭐ APPEARANCE + MEDALLIONS: C0a-C6 DONE (C6 PO look passed 2026-11-01), C0b when the pilot art lands** (`docs/plan-appearance.md` §7 + §12, D1-D46): every actor wears a medallion; players choose and unlock looks; corpses wear the dead player's look, grey + skull. Left: C0b (the artist's rings and busts), the real skull by a repack (D46). Choosing looks at the stone: built by `archive/plan-ascension-ceremony.md` AC2 (2026-11-20). ⏸ C1's real-phone check deferred (PO 2026-11-01).
