@@ -314,6 +314,17 @@ code (factors 1, crowd 0/0), so A is never written out as values. `devops/conf.j
 - **Agent access narrowed 2026-07-22** — blanket `Bash(ssh *)` replaced by
   three runbook-shaped allow rules + 8 ssh deny rules; deploys unaffected, ad-hoc
   remote commands now prompt. Rules are per-machine (file is gitignored).
+- **DEPLOYED 2026-12-06, `a62e1438` (baseline `8dff3fab`, 2026-12-05), XP FEEDBACK + VERTICAL SLICE CW:**
+  full deploy (backend Go changed in `232d1a9a`). Shipped: the XP feedback (purple +XP
+  number, slower XP fill, death XP loss off behind the optional `game.player.deathXPLoss`,
+  absent on live = off); CW (`plan-vertical-slice.md` §11 CW): bandits retuned in their files
+  (every bandit in the world), the Bluff 6 → 121 spawns in camps of six, a Dire Wolf pack of
+  4 in the Deep Woods; the SH plan (docs only). No wire change, no migrations, no pre-deploy
+  dump; no announce (presence not checkable; the shutdown flushed 1 live character). Live
+  12:11 UTC. Verified: TLS boot, content source `./api`, token count 1, skills 150, mobs 129,
+  quests 39, world spawns 781 (721 + the doubled Bluff's 60), 48 campfires, game loop started,
+  `/` and `/skills` 200, served bundle `main.b4964f07…js` = the deploy build, 0 ERROR, the
+  same 4 "unreachable quest content" WARNs as the last boot. PO smoke join on live passed 2026-12-06.
 - **DEPLOYED 2026-12-05, `8dff3fab` (baseline `25e668ae`, 2026-12-03), CHARACTER ENTRIES CE4 + CE5:**
   full deploy (backend Go changed), the review follow-ups (`plan-character-entries.md` §11): the
   Fly row's lock now comes from a generic grant-kind capability check, and a `capability`
