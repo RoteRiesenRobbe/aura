@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R61 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 in progress 2026-12-06: catalog table (§5.7) and feature checklist (§5.1) written, R54-R57 ruled (Lantern leaves the city stone; one fill, a second boss, Q28); left: the stone edit (Lantern), the PO's heir walk. VS-F1 (the Warlord at the south gate) designed, R58-R61, §5.8.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R61 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 done 2026-12-06 `d48799bd` + `46c96318` (R54-R61: Lantern off the city stone, the heir's start measured, §5.7; feel left for the playtest). Next: VS-F1, the Warlord at the south gate (§5.8), then VS5.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -1573,3 +1573,36 @@ One session (scoping, rulings R51-R53, execution, a PO walk that found a sixth c
 + E) on a second aurad (port 2100): 10/10 at five signs; 11/12 twice at six, one leg missed
 each run and a different one (the new sign's bubble, then Sorrowfen → Southgate's E), each
 green in the other run: harness timing · PO walk on the dev server: works.
+
+### VS4 - the power check ✅ DONE 2026-12-06 `d48799bd` + `46c96318`
+
+One session (layout, rulings R54-R61, the stone edit, the measurement). VS0's audit folded
+in (R48). The PO's heir walk was replaced by a simulation plus a harness leg; feel is left
+for the playtest.
+
+- **Catalog (§5.7):** all nine city-stone rewards hold world parity (six are a world skill
+  with one tag swapped). Rulings: Blight stays, gated (R54); **Lantern leaves the city
+  stone** (R55, `api/ascension/lantern.json` stays, the boot now warns it is offered by no
+  site); Frost Shield stays, visibly locked (R56).
+- **Feature checklist (§5.1):** about 50 rows. Missing or thin: one boss, the active light,
+  4 of 11 combinations; out: Warlord, Knot, tunnels, portals, bombs; not built: clues.
+  One fill ruled (R57): a second boss, designed as VS-F1 (R58-R61, §5.8: the Orc Warlord
+  and the front stone at the south gate, boss 17, price 16 + the Warlord killed).
+- **The heir's start, measured:** the sim takes one authored cooldown (`CooldownSpec`,
+  pressed when ready and a mob is in reach; `-player-cooldown Name[:level]`). No gift
+  beats Damage + Spear Throw (Hendrik, level 1); Blight at level 1 is the weakest pick
+  (loses to a level-3 Boar 200/200), so R54 stands on numbers.
+- **The handover, harnessed:** `c2a-ascension-site` creates and joins the heir after the
+  ceremony: level 1, the gift at 1/5, the fresh-character spawn (the city stone has no
+  heirHome).
+- ⚑ **R55 moved three content pins:** the empty-warnings pin now allows exactly Lantern;
+  the first-life test is `...SixPickableAndTwoLocked`; the city stone lists 8.
+- ⚑ **Harness gotcha:** after an ascension `window.game.character` still holds the
+  ancestor until the heir's player arrives; wait for a different object, not "a character".
+- **Schema:** DB none · wire none · conf none · content 1 reward list · tools: sim
+  cooldown, simharness flag, c2a heir leg.
+
+**Verified:** `-validate` 0 (world, debug) · Go 40 ok / 0 FAIL (DB tests included), vet
+clean · `c2a-ascension-site` 48/49 after the edit and 51/52 with the heir leg, on a second
+aurad (port 2100, debug zones); the red both times is the headless WebGL context-lost
+console error.

@@ -10,6 +10,10 @@ since have been closed. The authoritative full ledgers remain the plan-doc
 
 Entries are in the order they appeared (newest first, as of 2026-08-03).
 
+*(2026-12-06, the VS4 wrap: the VERTICAL SLICE SH entry fell off the cap of three and moved here verbatim.)*
+
+- **Prior: VERTICAL SLICE SH, skill homes and the city trainers** ✅ BUILT 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06, pushed, NOT deployed (ledger: `docs/plan-vertical-slice.md` §11 SH): the Emberkeeper teaches the fire line 8-13, a new Druid of the Circle the nature line 8-13 (Entangling Roots included, R45); Revive, Sanctuary, Vanish at city NPCs, Onward and Strong on turn-ins, Tough from Bears; 8 Dire Wolves in two packs. Finding: a turn-in bundle's follower grant may not carry `stock`/`line` (the boot refuses it). **Schema: DB none · wire none · conf none · content +1 mob, 9 mobs + 2 quests · zone +7 spawns · lang en+de.** Verified: `-validate` 0 · Go 40 ok / 0 FAIL · vitest 2072/0 · `c2-kill-quests` 23/23 · `chunk3b-ii-conversation` 30/34 (flakes).
+
 *(2026-12-06, the VS2 wrap: the VERTICAL SLICE CW entry fell off the cap of three and moved here verbatim.)*
 
 - **Prior: VERTICAL SLICE CW, levels, density, placement** ✅ BUILT 2026-12-05 `63ab1161`, the Bluff doubled 2026-12-06 (R42), PO-tested locally 2026-12-06, DEPLOYED LIVE 2026-12-06 as `a62e1438`, PO smoke join passed (ledger: `docs/plan-vertical-slice.md` §11 CW): Bandits retuned in their files (Bandit HP 108 → 70, Blades −25 %, EliteBanditSlash −33 %), so every bandit in the world moves; the Bluff went 6 → 121 spawns in 20 camps of 6 (levels 13 south → 16 north, a 2 melee / 2 ranged / 2 support template, an Elite per northern camp); a pack of 4 Dire Wolves for `dire-wolves-in-the-forest`. Finding: blocking is per placement (`blocksMovement`), and `world.json` round-trips byte-identical through Python's json, so spawns can be placed by script. **Schema: DB none · wire none · conf none · content 1 mob + 2 skills · zone spawns.** Verified: `-validate` 0 · Go 40 ok / 0 FAIL · vitest 2072/0 · `pf2-slice-world` 13/13 · boot 781 world spawns.
