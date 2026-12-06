@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R46 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). Next: VS3.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R50 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. Next: VS2 (the borders, R48), then VS4; VS0's audit folds into VS4.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -222,6 +222,20 @@ The two wolf quests can share kills; if they do, the total is 14,699 (still 14).
 - **R46 (2026-12-06) - Trainer placement and looks:** the Emberkeeper in the mage tower, the
   nature trainer ("Druid of the Circle") by the library; PONETI busts for both and for the
   Shaman.
+
+- **R47 (2026-12-06) - The XP overshoot is accepted and measured, not tuned in advance.**
+  A census at `94c8c7d5` (VS3 layout session) found the slice's offered quests pay about
+  19,660 XP against 21,611 to reach 16, and the kills those quests require add about 8,000
+  more (at-level estimate, high). A completer lands around 17 and the Bluff becomes optional,
+  so R22's 60 % kill share and §5.4's "needs the Bluff" no longer hold. PO: accept; VS3
+  changes no XP lever, and the timed fresh run decides whether one is needed.
+- **R48 (2026-12-06) - Order: VS3 now, VS2 before release.** VS0 and VS2 were never built;
+  VS3 goes first (small after R47), VS2's borders must land before VS5, and VS0's feature
+  audit folds into VS4's power check.
+- **R49 (2026-12-06, Q13) - The stone opens on level alone** (16, R20); no quest condition.
+- **R50 (2026-12-06) - The census becomes the D2 tool in VS3** (`tools/progression/`):
+  fighting spawns per region, quest XP read from the actual turn-in grants, a completer's
+  end level.
 
 ## 3. Design
 
@@ -544,9 +558,16 @@ bears quest end to end). Young Wolf needs its plural in both languages (D24).
 - **F37:** green is correct for the data: the quest is level 6 (green from 9, gray at 12),
   its wolves 8. A kill quest's level follows its targets' placed level after CW. Bob also
   confirmed watch item 3: 1 of 4 counted, one Dire Wolf in the woods.
-- Kill base and quest levels: §5.4, under R22.
-- **The stone (R20):** the four gates 12 → 16 after CW filled the Bluff, then `c2a` and
-  `c1-front-stone` (which stone is cheaper) re-run. Until then an ascension is testable at 12.
+- Kill base and quest levels: §5.4, under R22. ⚑ **Since R47: no XP lever moves in VS3.**
+  Today's bands already rise (Farmlands 1-5, Woods 6-11, Sorrowfen 11-15, Bluff 13-16), so
+  Q1 needs no new bands.
+- **F37 (still open):** `dire-wolves-in-the-forest` is level 9 against Dire Wolves placed at
+  9-11; raise it to match its pack (the `TestContent_QuestXPBudget` pin moves with it).
+- **The stone (R20, R49):** the four `minLevel` gates in `ascension-stone.json` 12 → 16
+  (change all four together), then `c2a` and `c1-front-stone` (which stone is cheaper)
+  re-run. Level only.
+- **The D2 tool (R50):** commit the census as `tools/progression/`; report its numbers in
+  the ledger. The timed fresh PO run to the stone closes the chunk (R47).
 
 **In-game (PO) per chunk:** PF1 redeploy under a player, a lone mushroom, walk through
 Reinhard · PF2 both wolf quests, the Guard, Pickaxe, the crabs · PF3 1280×800 and 1920×1080
@@ -746,7 +767,7 @@ three for free** if its Bluff gets the Bandit Pyromancer (Nova Burst) and the El
 
 ## 7. Open PO calls
 
-- **Q1 - (⚑ stale since R20: re-propose up to 16 in VS3) The bands up to 12.** Proposed D4: Farmlands 1 → 5, Woods 5 → 9, City + Swamp
+- **Q1 - (✅ settled 2026-12-06 by R47: the placed levels already band 1-5 · 6-11 · 11-15 · 13-16) (⚑ stale since R20: re-propose up to 16 in VS3) The bands up to 12.** Proposed D4: Farmlands 1 → 5, Woods 5 → 9, City + Swamp
   9 → 12 [PLACEHOLDER], replacing the 2026-10-25 bands (Woods 4 → 7, Swamp 8 → 12).
 - **Q2 - (deferred 2026-11-22 to VS5) Wipe the live DB before external testers?** It is
   losable (no backups, by ruling). With R12 nothing caps existing characters, but one at
@@ -767,7 +788,7 @@ three for free** if its Bluff gets the Bandit Pyromancer (Nova Burst) and the El
 - ~~**Q11 - How is the ascension tested today?**~~ RULED 2026-11-22: by the fix, not the
   cheat: VS1 built, committed, pushed and fully deployed ahead of VS-P (L9).
 - ~~**Q12 - R1 again: gate or cap?**~~ RULED 2026-11-22: R12, gate only.
-- **Q13 - (deferred 2026-11-22; ⚑ the 12 below is 16 after R20) What opens the stone besides the level?** Level 12 alone opens it before the
+- **Q13 - (✅ RULED 2026-12-06: R49, level only) (deferred 2026-11-22; ⚑ the 12 below is 16 after R20) What opens the stone besides the level?** Level 12 alone opens it before the
   swamp. Proposed: level + `the-spider-queen` completed.
 - **Q14 - The two level-14 tunnels:** keep, retune or close. Proposed: after VS-P.
 - ~~**Q15 - How do the two POs play?**~~ ANSWERED by VS-P: together (the same level-5
@@ -1291,3 +1312,36 @@ typecheck clean · TestLang ok · lang-status 0 missing · editor smoke 0 · boo
 788 world spawns · `c2-kill-quests` 23/23 · `chunk3b-ii-conversation` 30/34, rewritten for
 the new teach list (the 4 reds are the Wanderer and TownCrier legs, unchanged by SH and
 flaky before it). Not run: `tools/tiled/verify.sh` (no Tiled here).
+
+### VS3 - tuning, scoped down by R47 ✅ DONE 2026-12-06 `09ac1d0d`, timed PO run owed (on live, after SH + VS3 deploy)
+
+One session (layout, rulings R47-R50, execution). No XP lever moved (R47).
+
+- **The stone (R20, R49):** the four `minLevel` gates in `ascension-stone.json` 12 → 16;
+  level only. No player text names the number.
+- **F37:** `dire-wolves-in-the-forest` 9 → 10 (its pack by the Shaman is placed 9-10, priced
+  at the top like the camp quest), the Wanderer's turn-in 645 → 774 XP, the quest's stale
+  `_comment` rewritten. `TestContent_QuestXPBudget` moved first (red), then the content.
+- **The D2 tool (R50):** `node tools/progression/census.mjs [--conf <file>] [area-or-zone ...]`.
+  Today: 30 quests offered in the slice pay 20,434 XP (level 15.7); with the kills they
+  require, about 28,967 (level 17.5, an at-level estimate that reads high); the stone needs
+  21,611. Fighting spawns: Farmlands 98 (1-5), Deep Woods 158 (6-11), kobold cave 36 (9-10),
+  wolf den 4 (7-9), Sorrowfen 83 (11-15), Bluff 121 (13-16).
+- ⚑ **Correction to SH's ledger: Hardy HAS slice sources, so 4 of 11 combinations are
+  reachable, not 3.** The wolf den is entered from the Deep Woods (-167, 32), beside the
+  Dire Wolf pack, and its Elite Wolf (L9) drops Hardy at 20 %; the Alpha Boar that
+  `the-sounder-at-the-mill` sends players to (Brackenfold, -215, 34) drops it too. Barrier
+  (Hardy 3 + Tough 3) is reachable. VS4 counts 4.
+- ⚑ **For VS2:** the Alpha Boar stands in Brackenfold, ruled outside the playtest area
+  (R32 withdrawn); the border must leave its spot reachable or the boar moves. The
+  Farmlands' west exit (`under-west`) leads into the underworld (Dire Wolves 14), Q14's.
+- **Schema:** DB none · wire none · conf none · content stone gates + 1 quest level + 1 XP
+  grant · zone none · lang none.
+
+**Verified:** `-validate` 0 (world and debug) · Go 40 ok / 0 FAIL (DB tests included) ·
+`c2a-ascension-site` 48/49 on a second aurad (port 2100, debug zones; the PO's server
+untouched): 15/16 refused, 16 opens; the red is a headless WebGL context-lost console error ·
+`c1-front-stone` 13/15, 0 red: a level-25 character is refused by the front stone (25 +
+the orc quest) and welcomed by the city stone (16); the 2 inconclusive are the expected
+orc-kill legs. Left: the PO's timed fresh run to the stone (R47). Harness characters
+(`hrnss_*`) are in the dev DB; clean up with `harnessdb -cleanup` once `aurad` is stopped.
