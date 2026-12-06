@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R50 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. Next: VS2 (the borders, R48), then VS4; VS0's audit folds into VS4.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R53 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. Next: VS4; VS0's audit folds into VS4.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -236,6 +236,15 @@ The two wolf quests can share kills; if they do, the total is 14,699 (still 14).
 - **R50 (2026-12-06) - The census becomes the D2 tool in VS3** (`tools/progression/`):
   fighting spawns per region, quest XP read from the actual turn-in grants, a completer's
   end level.
+- **R51 (2026-12-06) - VS2, simplified: a sign, not a wall.** Every designed crossing out of
+  the slice gets a large talking Shield on the new zone's side: on approach it calls out "END
+  OF PLAYTEST AREA", on E it says "You have reached the end of the playtest area. Come back
+  here later." Nothing blocks movement. Supersedes D6's blocking border.
+- **R52 (2026-12-06) - The sign reuses the Signpost art** (no new EntityType, no wire change),
+  drawn larger through `body.radius`.
+- **R53 (2026-12-06) - Brackenfold stays open** (no designed crossing, and the Alpha Boar of
+  `the-sounder-at-the-mill` stays reachable); the Grimwatch sign stands at the tunnel's
+  arrival point, and the tunnels themselves stay open (Q14 still open).
 
 ## 3. Design
 
@@ -293,7 +302,7 @@ suite is green (run without the DB) and `-validate` reports 0 findings; harnesse
 A stone can also require a finished quest, as the front stone does (Q13). Leaving the
 slice later is a content change back.
 
-### D6 - The borders are passages that say "not yet" [proposed]
+### D6 - The borders are passages that say "not yet" [SUPERSEDED by R51: built as signs in VS2]
 
 Each walkable route out of the slice (Umberwood, Southgate, Northgate, Glimmerwood,
 Greyspine and the coast, the list re-derived from the map by VS2) gets a blocking border
@@ -1345,3 +1354,35 @@ untouched): 15/16 refused, 16 opens; the red is a headless WebGL context-lost co
 the orc quest) and welcomed by the city stone (16); the 2 inconclusive are the expected
 orc-kill legs. Left: the PO's timed fresh run to the stone (R47). Harness characters
 (`hrnss_*`) are in the dev DB; clean up with `harnessdb -cleanup` once `aurad` is stopped.
+
+### VS2 - the borders, simplified by R51 ✅ DONE 2026-12-06 `32704d6a`, PO-tested locally 2026-12-06 ("works")
+
+One session (scoping, rulings R51-R53, execution, a PO walk that found a sixth crossing).
+
+- **The sign:** `api/mobs/playtest-border.json` (`PlaytestBorder`, id 142), the ForestSign
+  shape (townsfolk, speed 0, `collisionLayer` 97, `xpFactor` 0) on the Signpost art at
+  `body.radius` 1.0; `interaction.range` 4.0 so the ambient line fires before the body
+  meets you. Name "Playtest Border" / "Grenze des Testgebiets"; lines in EN + DE.
+- **Six placements** (`world.json`, each about 2 u off the road so nothing is blocked):
+  City → Northgate (-49.4, -38.5) · City → Southgate (-48.5, 38) · Sorrowfen → Southgate
+  (-89.5, 92.9) · Sorrowfen → Fallow Reach, road (-136.8, 110.5) · Sorrowfen → Fallow Reach,
+  a roadless gap in the treeline at x -104.5..-102 (-103.2, 110.5; found by the PO) ·
+  Grimwatch, the underworld tunnel's arrival point (27.6, -16.9).
+- ⚑ **A road scan misses crossings.** The first five came from road and tunnel crossings
+  of the area polygons; the PO walked into the sixth, a gap in the blocking Forest
+  structures with no road. A scan of blocking structures along Sorrowfen's south edge found
+  exactly two openings (the road and the gap). The other borders (Farmlands, Deep Woods,
+  Bluff, City) have NOT been scanned that way.
+- ⚑ **Grimwatch:** at the arrival point the tunnel exit (1.8 u) is nearer than the sign
+  (2.4 u), so E there opens the exit; the ambient line still fires on arrival.
+- ⚑ **F13's pin moved:** `TestContent_AuthoredTrees` refused any ambient line (F13 removed
+  the TownCrier's hail); it now requires the border's and refuses every other.
+- **Schema:** DB none · wire none · conf none · content +1 mob (talker) · zone +6 spawns ·
+  lang en + de (+3 keys) · Tiled palette regenerated.
+
+**Verified:** `-validate` 0 · Go 40 ok / 0 FAIL (census pins: conversants +1, creatures
+112 → 113, xpFactor-0 67 → 68) · vitest 2072/0 (`AuraTiledConvert` byte-stability caught a
+`38.0`) · boot 131 mobs, world spawns 794 · new `vs2-playtest-border.mjs` (6 signs × ambient
++ E) on a second aurad (port 2100): 10/10 at five signs; 11/12 twice at six, one leg missed
+each run and a different one (the new sign's bubble, then Sorrowfen → Southgate's E), each
+green in the other run: harness timing · PO walk on the dev server: works.
