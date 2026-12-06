@@ -22,16 +22,28 @@ import {registerPreload} from '../../core/logic/Preloading';
 import {GameSettings} from '../../game-settings/logic/GameSettings';
 import * as PanelExclusivity from '../../user-interface/logic/PanelExclusivity';
 
+/**
+ * One alias per file. ⚑ Never list a file twice: Pixi's loader loads an
+ * address once and @pixi/sound registers it under only the first alias to
+ * reach the loader, so a second alias stays silent (the level-up placeholder
+ * silenced the panel-open sound this way, 2026-12-06). Reuse goes in SOUNDS.
+ */
 const FILES = {
     uiPanelOpen: require('../assets/sfx_interface_spellbook_open.wav'),
     uiPanelClose: require('../assets/sfx_interface_spellbook_close.wav'),
-    // The own player's level-up, flat (R8). ⚑ PLACEHOLDER (PO 2026-11-30,
-    // plan-vertical-slice.md PF6): the spellbook-open file under its own id,
-    // so the composer's level-up file replaces this one line (R9).
-    levelUp: require('../assets/sfx_interface_spellbook_open.wav'),
 };
 
-type UiSoundId = keyof typeof FILES;
+/** Which loaded file each sound plays. */
+const SOUNDS = {
+    uiPanelOpen: 'uiPanelOpen',
+    uiPanelClose: 'uiPanelClose',
+    // The own player's level-up, flat (R8). ⚑ PLACEHOLDER (PO 2026-11-30,
+    // plan-vertical-slice.md PF6): the spellbook-open file; when the
+    // composer's level-up file lands (R9), add it to FILES and point this at it.
+    levelUp: 'uiPanelOpen',
+} satisfies Record<string, keyof typeof FILES>;
+
+type UiSoundId = keyof typeof SOUNDS;
 
 /** Which family members are heard, and with what. */
 const PANEL_SOUNDS: Partial<Record<PanelExclusivity.PanelId, { open: UiSoundId; close: UiSoundId }>> = {
@@ -58,9 +70,10 @@ export function playUi(id: UiSoundId) {
     if (GameSettings.get().audio.masterMuted) {
         return;
     }
-    if (sound.exists(id)) {
+    const file = SOUNDS[id];
+    if (sound.exists(file)) {
         requests[id] = (requests[id] ?? 0) + 1;
-        sound.play(id);
+        sound.play(file);
     }
 }
 
