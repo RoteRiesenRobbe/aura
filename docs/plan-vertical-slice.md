@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R74 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 settled by use or ruling 2026-12-06 (D9 is VS5's runbook), still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 done 2026-12-06 `d48799bd` + `46c96318` (R54-R61: Lantern off the city stone, the heir's start measured, §5.7; feel left for the playtest). VS-F1 done 2026-12-06 `0ebda69b` + `3e4e04b5` (the Warlord and the front stone at the south gate, §5.8; the two-player fight moves to the playtest, R62). Q2 ruled: no wipe (R63). R64-R70 (2026-12-06): the timed run is the playtest's, no audio in the playtest, tunnels kept, heirs wake at Reinhard's farmstead, the ready line rewritten, German in the same change, testers start fresh. VS5 DEPLOYED LIVE 2026-12-06 as `ee6ec611` on version A (R71-R74; runbook in `plan-playtest-deploy.md` "Vertical slice release (VS5)"); the PO's live smoke owed, then the playtest.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R79 RULED (R75-R79 from the PT-1206 debrief) (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 settled by use or ruling 2026-12-06 (D9 is VS5's runbook), still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 done 2026-12-06 `d48799bd` + `46c96318` (R54-R61: Lantern off the city stone, the heir's start measured, §5.7; feel left for the playtest). VS-F1 done 2026-12-06 `0ebda69b` + `3e4e04b5` (the Warlord and the front stone at the south gate, §5.8; the two-player fight moves to the playtest, R62). Q2 ruled: no wipe (R63). R64-R70 (2026-12-06): the timed run is the playtest's, no audio in the playtest, tunnels kept, heirs wake at Reinhard's farmstead, the ready line rewritten, German in the same change, testers start fresh. VS5 DEPLOYED LIVE 2026-12-06 as `ee6ec611` on version A (R71-R74; runbook in `plan-playtest-deploy.md` "Vertical slice release (VS5)"); the PO's live smoke owed, then the playtest.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -290,6 +290,19 @@ The two wolf quests can share kills; if they do, the total is 14,699 (still 14).
   Q7); the in-game announcement names only a restart.
 - **R74 (2026-12-06) - The tester handout is English text,** handed to the PO, kept in
   the runbook.
+- **R75 (2026-12-06, PT-1206 debrief) - Quest progress stays shared; a helper who misses
+  credit is a bug to fix** (`feedback.md` PT-1206 F21 + F49). No tightening of sharing.
+- **R76 (2026-12-06, PT-1206 debrief) - A dead player respawns at the nearest discovered
+  campfire, not the bound one** (F50). Rest buffs stay tied to the owner's placed fire,
+  the campfire traits design unchanged (F20 declined); onboarding explains them (F19, F44).
+- **R77 (2026-12-06, PT-1206 debrief) - The underworld exit into the city is removed**
+  (F54); the other tunnels stay. Narrows R66.
+- **R78 (2026-12-06, PT-1206 debrief) - Every cave and inner-area entrance uses E** (F33):
+  walk-in touch areas become talk exits. Needs the E badge visible in darkness (F24); the
+  passages plan's owner (a coworker) is told.
+- **R79 (2026-12-06, PT-1206 debrief) - Levelling slows; the stone stays at 16 in about
+  2 h** (F46, S2): testers ascended at 17-20 after about 2 h, so XP is cut until players
+  arrive near 16. Supersedes nothing; Q26 stays open until the next measured run.
 
 ## 3. Design
 
