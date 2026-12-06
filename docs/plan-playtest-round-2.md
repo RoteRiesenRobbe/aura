@@ -1,0 +1,215 @@
+# Plan: Playtest round 2: fixing what the PT-1206 playtest found
+
+**Status: APPROVED 2026-12-07 (designed 2026-12-06, planning session, PO in chat). R1-R4
+RULED (plus the slice plan's R75-R79, cited), D1-D9 approved, nothing built.** Open PO calls
+in §7. Nine chunks (§5), ordered by severity (no playtest date, PO 2026-12-06); RT1 is next.
+
+**Owns:** every `docs/feedback.md` PT-1206 row whose door is "plan", except the rows another
+plan owns (§1.2). **Builds on:** `plan-vertical-slice.md` R75-R79 (the debrief rulings),
+§5.3 (round 1, the same pattern). **Amends:** VS R66 (narrowed by VS R77), the campfire
+traits respawn rule (VS R76), the passages plan's touch areas (VS R78).
+**Schema (as designed):** DB none · wire +cast fields on other actors (RT9 only) · conf
++2-3 optional keys [PLACEHOLDER] · content edits (skills, mobs, quests, one new NPC) · zone
+edits (RT5, RT8) · lang en+de.
+
+⚑ Line references pinned 2026-12-06 at `fe6380e5` (main); re-verify before relying on them.
+
+---
+
+## 1. What this is
+
+The 2026-12-06 playtest (PT-1206: 9 outside testers, live `20aac683`, version A) produced 66
+notes, 2 ideas and 8 server findings (`feedback.md` PT-1206 F1-F68, S1-S8). Round 1
+(2026-11-22) became the slice plan's PF1-PF7; round 2 gets its own doc because the slice plan
+is released and long. This plan turns the "plan" rows into chunks a session each, worst
+first.
+
+### 1.1 What already exists and is reused
+
+- **Ascension handover:** `AccountFlow.ts:344` reloads the page after an ascension; the
+  leave-page confirm lives in `Game.ts:567` (`window.onbeforeunload`, skipped under
+  `&develop`).
+- **The own cast bar:** `Backend.ts:543` + `HUD.updateCastBar`; cast scalars are carried for
+  the own player only (`SnapshotFactory.ts:114`).
+- **Discovered campfires** are persisted (`game.character_campfires`, migration 000002);
+  `player.HomeCampfire()` (`player.go:575`) is today's respawn point.
+- **Aggro range** is authored per species (`body.aggroRadius`, e.g. wolf 3, boar 1.5).
+- **Loadout** slots persist (`game.character_loadout_slots`); equip is client-sent
+  (`HUD.ts:603` `tryEquipPending`, server `equip.go`).
+- **Call the Flock** (`25ed7eac`), the new sheep reward, is pushed but not deployed.
+
+### 1.2 Rows owned elsewhere (cited, not rebuilt)
+
+| Row | Owner |
+|---|---|
+| S8 logging gaps | `plan-event-log.md` E1 (proposed before the next playtest) |
+| F2 title theme late | `plan-audio.md` C1 (the §19 loading fix) |
+| F45 Warlord kited into the city | `plan-mob-tether.md` (designed, unbuilt); the Warlord's placement is temporary |
+| F18 controller | `plan-gamepad-support.md` (designed, unbuilt); the row stays a watch item |
+| F9 hooded portraits, F31 corpse art | `plan-appearance.md` C0b / D46 (art-blocked) |
+| F15 Damage 1→2 shows no change | not a chunk: Q1, a separate discussion (R2) |
+| F10-F13, F17, F18, F67, F68 | watch items (feedback rows; backlog entries at this plan's wrap) |
+
+## 2. PO rulings (2026-12-06)
+
+Cited from the slice plan's debrief: **VS R75** quest progress stays shared, a helper who
+misses credit is a bug · **VS R76** respawn at the nearest discovered campfire; rest buffs
+stay on the placed fire · **VS R77** the underworld exit into the city goes · **VS R78**
+every entrance uses E · **VS R79** levelling slows, the stone stays at 16 in about 2 h.
+
+- **R1 - Round 2 is its own plan doc** (this one), not a slice-plan section.
+- **R2 - F15 is tabled.** The PO liked none of the offered fixes (a rule over every skill,
+  Damage only, show decimals); it needs a bigger discussion (Q1). No chunk touches skill
+  growth until then.
+- **R3 - A newly learned passive equips itself into a free passive slot, and a slotted
+  passive can be removed** (F35, F53). No tutorial text.
+- **R4 - Castbars are in round 2, last** (F64, F66): others' castbars with the spell's
+  name, and a visible wind-up on the Big Spider's stun.
+
+## 3. Design
+
+### D1 - The leave-page confirm never fires on a reload the game starts
+The game's own reloads (ascension, language switch, account settings, the account flow)
+first drop the confirm, e.g. one `allowLeave()` that clears `onbeforeunload` and is called
+before every `location.reload()`. Fixes F61 at the root rather than for ascension alone.
+
+### D2 - No damage during a passage transition
+While a player's travel fade runs, the server treats them as not targetable (the same gate
+flight or GOD use, for the transition's ticks only). F41.
+
+### D3 - Overhead badges draw above darkness
+The E badge and the quest marks render on a layer above the darkness overlay: if the NPC's
+token is visible at all, its badges are too (F24). Prerequisite for R78.
+
+### D4 - Respawn at the nearest discovered campfire [from VS R76]
+On death, the respawn point is the discovered permanent campfire nearest the death position
+(placed camps excluded); `HomeCampfire` keeps meaning "where Fly/HOME go" until Q3 says
+otherwise. Placed fires and the darkness of the debug world are tested explicitly.
+
+### D5 - Passive auto-equip and unslot [from R3]
+At learn time (milestone, teacher, quest), a passive goes into the first free passive slot
+and a notice names it; a full loadout leaves it in the spellbook as today. Unslot: the
+slot's context action sends an equip with "empty". Server-side at learn time, so the loadout
+persists through the existing table.
+
+### D6 - Levelling target [from VS R79]
+Cut XP until a fresh player reaches about 16 at about 2 h on the slice route [PLACEHOLDER].
+Measured with simharness first, then the next playtest's event log. Gains are cut (quest
+and/or kill XP); the level curve never changes (saved characters keep their levels).
+
+### D7 - Respawned mobs wait before aggroing
+A freshly respawned mob ignores players for N seconds unless hit [PLACEHOLDER 5 s] (F28).
+Low-level mobs (level ≤ 5 [PLACEHOLDER]) get a smaller aggro radius via content, not a new
+rule (F42).
+
+### D8 - E everywhere [from VS R78]
+Every touch-area exit becomes a talk exit; the touch-area kind stays in code only if
+something else still uses it (checked at build). The passages plan's owner is told first.
+
+### D9 - Others' castbars [from R4]
+Other actors' cast progress and skill id go on the wire; a small bar with the skill's name
+under their token. The Big Spider's stun gets a cast time [PLACEHOLDER 1.0 s] so the bar
+telegraphs it.
+
+## 5. Chunks
+
+Order: RT1 → RT2 → RT3 → RT4 → RT5 → RT8 → RT6 → RT7 → RT9. One session each. RT5's F14
+part (deploy Call the Flock) can go any time with a content deploy.
+
+| # | Chunk | Rows | Contents | Size | Schema |
+|---|---|---|---|---|---|
+| **RT1** | Critical bugs | F61, F41, F24, F29/F59, F30 | D1 leave-page; D2 no hits in transition; D3 badges above darkness; the wolf den's numbers in place of textures (repro first, Q5); Illias's full Focus bar | M | DB none · wire none · conf none · content maybe Illias |
+| **RT2** | Small bugs + credit | F22, F26, F40, F52/F55, F49, S7 | White icon background after right click; leaves over the character; the church entrance offset; widescreen squish (repro, Q6); helper quest credit (VS R75, cause first); chat rate limit [PLACEHOLDER 3 lines / 5 s] | M | DB none · wire none · conf +1 optional (chat limit) · zone 1 move |
+| **RT3** | Balance | F46/S2, F28, F42, F58 | D6 XP cut (simharness, guardrails updated); D7 respawn grace + low-level aggro radius; the Warlord's dot removed | M | DB none · wire none · conf +1 optional (grace) · content XP + aggro + 1 skill |
+| **RT4** | Onboarding + campfires | F50, F35, F53, F27, F51, F19/F44 | D4 nearest-fire respawn; D5 auto-equip + unslot; in-combat tooltip (game tooltip); the lamp's drawback made visible; the bind question (Q3) | M | DB none · wire none · conf none · lang |
+| **RT5** | Words + quests | F8, F34, F57, F62, F5, F16, F36, F37, F32, F65, F14 | Fokus; "All Focus cost:"; "Restock at a campfire"; flavour names (First Aid → Healing Tea, ids unchanged); Henrik split + fewer options; breadcrumbs to the city and the Sorrowfen; one-liners for every friendly NPC; a heal teacher in the church; deploy Call the Flock | M-L | DB none · wire none · conf none · content +1 NPC +1 quest · zone +1 spawn · lang en+de |
+| **RT6** | UI | F23, F43, F7, F25, F38, F6, F56, F37 (map half) | Spellbook: close button, equipped marks, skills with points to spend findable, drag and drop; quest rewards in the journal; summon time left; map: outline, zoom, place names on hover, player hover | L | DB none · wire maybe (summon expiry) · conf none · lang |
+| **RT7** | Looks | F3, F4, F39, F47 | Human NPC tokens at player size; Harvest, Summon Companion (the dog) and Sunk Chest icons (PONETI) | S-M | DB none · wire none · conf none · content sizes + icon keys |
+| **RT8** | World | VS R77, VS R78, F63, F48 | Remove the underworld exit into the city; D8 E everywhere; the Spider Queen lair smaller or filled; stuck mobs (places from the event log, Q7) | M | DB none · wire none · conf none · zone edits |
+| **RT9** | Castbars | F66, F64 | D9: others' castbars with names; the spider stun's wind-up | M-L | DB none · wire +cast fields on actors · conf none · content 1 cast time |
+
+**In-game (PO), per chunk:**
+- RT1: ascend on a live-like build without `&develop`, the heir plays straight on; walk
+  into a cave next to a mob, no damage during the fade; E badge visible in a half-dark cave;
+  the wolf den shows no numbers.
+- RT2: right-click icons stay clean; walk under trees; the church stairs line up; a helper
+  gets credit; spam a chat line.
+- RT3: a fresh character's pace to 10 feels slower; a respawn next to you does not attack;
+  the Warlord fight without the dot.
+- RT4: die far from your bind, wake at the nearest fire; reach 5, Discipline is slotted;
+  unslot it; hover the in-combat mark; the lamp's drawback is noticed.
+- RT5: read every changed line in English and German; find Henrik by his `?`.
+- RT6 to RT9: the listed looks, one browser pass each.
+
+## 6. Test strategy
+
+- **Go red first:** D2 (a hit during the fade ticks lands 0, the tick after lands), D4
+  (nearest of three discovered fires, placed camp ignored, none discovered falls back to the
+  start), D5 (learn with a free slot equips, full slots do not, unslot empties), D7 (grace
+  boundary ticks; a hit ends it), R75's credit case once its cause is known.
+- **vitest:** D1 (every game-started reload clears the confirm; a completeness pin over
+  `location.reload` call sites), D3 layer order.
+- **Content tests** derive, never hardcode: the Warlord's skills carry no `dot_aura`; every
+  friendly NPC has a one-liner; low-level species' aggro radius ≤ the D7 cap.
+- **simharness** for D6 (time to 16 on the slice route) with `guardrail_test.go` updated
+  in the same change.
+- **Harness:** a `verify` leg for the ascension → heir join without `&develop` (L1), and the
+  E-badge-in-darkness venue (in daylight-free caves, L5).
+- **Measure** in the ledger: D6's simulated time to 16; RT9's wire bytes per actor.
+
+## 7. Open PO calls
+
+- **Q1 - F15: how a level-up shows** (R2): a separate discussion; nothing offered yet fits.
+- **Q2 - D6: how much XP, and where:** quest XP, kill XP or both; proposed start: cut quest
+  XP 30 % [PLACEHOLDER], re-measure.
+- **Q3 - With VS R76, is a bind still needed?** Proposed: binding keeps Fly/HOME only, and
+  no bind quest (F44) is built; the onboarding explains placed vs permanent fires (F19).
+- **Q4 - D7's numbers:** grace 5 s, low-level = level ≤ 5, radius cap 1.5 [PLACEHOLDER].
+- **Q5 - F29/F59:** where exactly, and a screenshot? (The wolf den; "sometimes" elsewhere.)
+- **Q6 - F52/F55:** which screen size and browser showed the squish?
+- **Q7 - F48:** where were mobs stuck? (Or wait for the event log.)
+- **Q8 - VS R78:** who tells the passages owner, and does their plan change or this one?
+- **Q9 - S7:** the chat limit's numbers, and a mute for the PO?
+
+## 8. Landmines
+
+- **L1** The leave-page confirm is skipped under `&develop` (`Game.ts:567`): every local
+  harness with `&develop` passes F61 while it is broken. Test without it.
+- **L2** A skill's `id` never changes and `maxLevel` never drops (CLAUDE.md content rules);
+  F62's renames are lang-only, en + de in the same change.
+- **L3** Never rename a live quest or stage id: the Henrik split (F16) keeps
+  `meat-for-dinner` and adds the new step around it; saved characters hold its ledger row.
+- **L4** `api/zones/world.json` has one writer at a time (RT2, RT5, RT8 all touch it):
+  never two of those chunks in parallel. A zone edit is half-live (restart after a save).
+- **L5** Skill FX and badges draw below darkness today: look in daylight for FX, and in a
+  real dark cave for D3.
+- **L6** GOD refuses stun: test the spider wind-up (RT9) and the grace (RT3) with GOD off.
+- **L7** D6 cuts gains, never the level curve: a curve change drops saved characters'
+  levels (slice plan §5, line ~1049).
+- **L8** A content edit does not invalidate the Go test cache (`-count=1`); without
+  `-content ../api` the embedded copy is read (rebuild after any `api/` edit).
+- **L9** The cheat token is server-side, yet SPEED/GOD/REVEALMAP ran during PT-1206 (S7):
+  harness and PO characters must be excluded from any measured cohort.
+
+## 9. Schema impact
+
+- **DB:** none in any chunk (loadout, campfires and quest ledger tables already exist).
+- **Wire:** none in RT1-RT8 (RT6 may add a summon expiry, decided at build); RT9 adds cast
+  progress + skill id on other actors.
+- **Conf:** up to 3 optional keys (chat limit, respawn grace, maybe the cast-time default),
+  all [PLACEHOLDER].
+- **Content:** skills (Warlord, spider cast time), mobs (aggro radii, token sizes, a heal
+  teacher), quests (Henrik's step, breadcrumbs), icon keys.
+- **Zone:** the church entrance, the underworld city exit, the entrances' kind, the Spider
+  Queen's lair, one NPC spawn.
+- **Lang:** en + de for every new or changed line.
+
+## 10. Cross-references
+
+`feedback.md` PT-1206 rows · `plan-vertical-slice.md` §2 R75-R79, §5.3 (round 1) ·
+`plan-event-log.md` · `plan-passages.md` · `plan-mob-tether.md` · `plan-gamepad-support.md` ·
+`plan-audio.md` · `plan-appearance.md`.
+
+## 11. Chunk ledgers
+
+(none yet)
