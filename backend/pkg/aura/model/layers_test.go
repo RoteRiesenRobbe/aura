@@ -8,8 +8,8 @@ import "testing"
 // These bits are NOT free to renumber. Every `body.collisionLayer` and
 // `body.collisionMask` in `api/mobs/*.json` is authored as a **raw integer**
 // (campfire/brazier/poison-pool/spike-barricade 32 = "Viewport only";
-// totem/companions 160 = "Viewport|Player"; bramble/rockfall/warbanner-totem
-// 99; mask 16 = "Border only"). Nothing validates those numbers against the
+// totem/companions 160 = "Viewport|Player"; bramble/rockfall
+// 99; warbanner-totem 34 = "Action|Viewport"; mask 16 = "Border only"). Nothing validates those numbers against the
 // enum at load time, so a shifted bit re-points those mobs at different
 // layers *silently* — the build passes, the suite passes, and the boot log
 // prints the expected counts.

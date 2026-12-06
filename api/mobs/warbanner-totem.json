@@ -1,5 +1,5 @@
 {
-  "_comment": "Warbanner totem (content pass C6, plan-content-zones12.md §B): the Orc Warlord's invulnerability gate — encounter-spawned at the warbanner-1/-2 anchors, never a zone spawn. Killable role-structure object on the bramble body pattern (no aggroRadius authored): collisionLayer 99 = PlayerStatic+Action+Viewport+MobStatic (solid, damageable by player auras), collisionMask 16 = Border only. NO resistances key — any damage fells it (unlike the gated bramble/rockfall obstacles). orc faction, so WarbannerShield armors nearby orcs/grunts (targetsAllies), the totem stays soft itself, and the army line ignores it. XP 0 — it is a mechanic, not a reward. All values [PLACEHOLDER]",
+  "_comment": "Warbanner totem (content pass C6, plan-content-zones12.md §B): the Orc Warlord's invulnerability gate — encounter-spawned at the warbanner-1/-2 anchors, never a zone spawn. Killable role-structure object (no aggroRadius authored): collisionLayer 34 = Action+Viewport (damageable by player auras, NOT solid: the Warlord, grunts and players walk through it, PO 2026-12-06), collisionMask 16 = Border only. NO resistances key — any damage fells it (unlike the gated bramble/rockfall obstacles). orc faction, so WarbannerShield armors nearby orcs/grunts (targetsAllies), the totem stays soft itself, and the army line ignores it. XP 0 — it is a mechanic, not a reward. All values [PLACEHOLDER]",
   "id": 36,
   "name": "WarbannerTotem",
   "type": "MOB",
@@ -14,7 +14,7 @@
   },
   "body": {
     "radius": 0.4,
-    "collisionLayer": 99,
+    "collisionLayer": 34,
     "collisionMask": 16
   },
   "skills": [
