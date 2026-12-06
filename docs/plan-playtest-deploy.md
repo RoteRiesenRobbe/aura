@@ -314,6 +314,16 @@ code (factors 1, crowd 0/0), so A is never written out as values. `devops/conf.j
 - **Agent access narrowed 2026-07-22** — blanket `Bash(ssh *)` replaced by
   three runbook-shaped allow rules + 8 ssh deny rules; deploys unaffected, ad-hoc
   remote commands now prompt. Rules are per-machine (file is gitignored).
+- **DEPLOYED 2026-12-05, `8dff3fab` (baseline `25e668ae`, 2026-12-03), CHARACTER ENTRIES CE4 + CE5:**
+  full deploy (backend Go changed), the review follow-ups (`plan-character-entries.md` §11): the
+  Fly row's lock now comes from a generic grant-kind capability check, and a `capability`
+  condition exists but no shipped content uses it, so players see no change (the Fly row still
+  reads "learn Wisp Powder"). Live 11:13 UTC. No wire change, no migrations, no pre-deploy dump;
+  no announce (presence not checkable beforehand; the shutdown flushed 0 live characters).
+  Verified: TLS boot, content source `./api`, token count 1, skills 150, mobs 129, quests 39,
+  48 campfires, game loop started, `/` and `/skills` 200, served bundle `main.1672fbc9…js` = the
+  deploy build, 0 ERROR, the same 4 "unreachable quest content" WARNs as the last boot. PO smoke
+  join on live passed 2026-12-05.
 - **DEPLOYED 2026-12-03, `25e668ae` (baseline `1a7715d2`, 2026-11-30), CHARACTER ENTRIES CE1-CE3:**
   full deploy (backend + frontend + content), the one deploy R15 asked for
   (`plan-character-entries.md` §11): campfire Fly is locked until a character holds Wisp Powder,

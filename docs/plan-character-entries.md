@@ -7,7 +7,7 @@ RULED 2026-11-04, R13-R15 RULED 2026-12-03 (R13 supersedes R8's level 5, R14 sup
 ledger §11.** Left: the PO's or Annie's rewrite of the chain text (R14). Layer 2 (D9)
 stays designed, not built. **REVIEW FOLLOW-UPS (R16-R24, D13-D16) BUILT 2026-12-05 in one
 session: CE4 (tool reds, a misplaced comment) and CE5 (generic capability gates), §5.1,
-ledgers §11; no live behaviour change, ships with the next full deploy.**
+ledgers §11; no player-visible change, DEPLOYED LIVE 2026-12-05 as `8dff3fab`.**
 
 **Owns:** the `character` skill category (permanent, slotless spellbook entries), the
 capability key an entry can carry, and the lock on campfire Fly.

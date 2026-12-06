@@ -10,6 +10,10 @@ since have been closed. The authoritative full ledgers remain the plan-doc
 
 Entries are in the order they appeared (newest first, as of 2026-08-03).
 
+*(2026-12-06, the CW wrap: the VERTICAL SLICE PF6 entry fell off the cap of three and moved here verbatim.)*
+
+- **Prior: VERTICAL SLICE PF6, Sound and level-up** ✅ DONE 2026-11-30 `23966c1a`, PO walk passed 2026-11-30, DEPLOYED LIVE 2026-11-30 as `1a7715d2` (ledger: `docs/plan-vertical-slice.md` §11 PF6): forest music on Fields, FieldsForestBlend, Swamp, the sub-zones and the saltgrass beach; those borrowed shared profiles, so they got their own copies (`Fortress Interior`, `Cave Interior`, `Tunnel Interior`, `Farmland Coast`, PO ruling). Level-up: a token burst on everyone's level rise (the first wire level only seeds) + a placeholder `levelUp` one-shot (the spellbook-open file); `playUi` asks nothing while muted. **Schema: DB none · wire none · conf none · client data + 5 sub-zone files + world.json (one region).** Verified: vitest 2062/0 · Go 0 FAIL · `pf6-sound-levelup` 18/0/0 · `woods-w123` 14/15 (the Wanderer).
+
 *(2026-12-05, the CE4 + CE5 wrap: the PLAYTEST VERSIONS B retune entry fell off the cap of three and moved here verbatim.)*
 
 - **Prior: PLAYTEST VERSIONS, B retuned + the live crowd check** ✅ DONE 2026-11-29, conf only, LIVE as `da673e13` (ledger: `docs/plan-playtest-versions.md` §11 "B retune"): B = damage 1.0, HP 1.3, crowd 0.05 / cap 0.25 [PLACEHOLDER]. Live check with 1-20 bot players: the rule and cap hold; 20 players = 47 % of a core. 1.3 is a PO pick past the sim bar. Tool: loadbot `-watch` (`devops/loadtest.md`); `crowd1128a_*` rows on live. **Schema: none · conf values only.**

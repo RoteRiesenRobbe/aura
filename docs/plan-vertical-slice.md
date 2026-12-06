@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R28 RULED (R27 supersedes half of R21) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. Next: VS3 after CW (the coworker's `world.json` pass, §5.5, R28), with SH (skill homes + city trainers, §5.6, R36-R41) between them.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R42 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). Next: SH (skill homes + city trainers, §5.6, R36-R41), then VS3.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -49,7 +49,7 @@ ends at 14. Every kill is gray at 21; with every quest saved for last the ceilin
 
 | Region (with sub-zones) | Quests | Quest XP | Their kills' XP | Total | Level in → out | Mob levels |
 |---|---|---|---|---|---|---|
-| Farmlands (Brackenfold, barn) | 13 | 2,522 | 981 | 3,503 | 1 → 7 | 1–5 |
+| Farmlands (barn; this census also counted Brackenfold, which is outside the slice, PO 2026-12-05) | 13 | 2,522 | 981 | 3,503 | 1 → 7 | 1–5 |
 | Deep Woods (wolf den, kobold cave) | 10 | 6,457 | 1,623 | 8,080 | 7 → 12 | 3–9, spiders 12–14 |
 | City | 0 of its own (two turn-ins, counted where the work is) | 0 | 0 | 0 | 12 → 12 | none |
 | Sorrowfen (spider den) | 3 | 2,534 | 762 | 3,296 | 12 → 14 | 8–12, boss 12 |
@@ -172,6 +172,25 @@ The two wolf quests can share kills; if they do, the total is 14,699 (still 14).
 - **R28 (2026-11-22) - HUD is pulled forward to third, before the coworker** (PO: "I want
   to pull hud forward to before the coworker. so it would be number 3"). HUD and Words swap
   numbers (HUD = PF3, Words = PF4) and the coworker's pass starts after PF3.
+
+- **R29 (2026-12-05) - We take CW over.** The coworker makes no more changes; their one pass
+  (`9249a8bf`, 2026-11-27) closed F23, F24, F35, F50, F51 and part of F48. The rest of §5.5
+  is built on this side (amends R18's "the coworker's"). The bog patch on the road is
+  adjusted (PO).
+- **R30 (2026-12-05) - F46: the bandit files are retuned**, not the placed levels: Bandit HP
+  and Blades damage come down to about 1.3× a same-level wolf, Blades keeps its two targets.
+  It moves every bandit in the world (Deep Woods, Netmenders, Greyspine), deliberately.
+- **R31 (2026-12-05) - F45: the Bluff is grind-dense**, about 60 spawns, denser than the
+  rest of the slice: camps of every bandit type, elites in the northern half.
+- ~~**R32 (2026-12-05) - F48: Brackenfold is filled like the Farmlands** (about 30 spawns at
+  4-6 in groups of 2-3).~~ WITHDRAWN 2026-12-05 (PO, in the CW session): Brackenfold is not
+  part of the playtest area, so CW leaves it as it is. It is also about 80 % lake
+  (`feedback.md`, 2026-12-05 row).
+- **R33 (2026-12-05) - The Dire Wolf quest gets a pack of 4 around the existing Dire Wolf**
+  in the Deep Woods (it counts as one of the four).
+- **R34 (2026-12-05) - F49 is done** at today's count (§5.5), unless feedback says
+  otherwise (PO: "if none comes, it's okay").
+- **R35 (2026-12-05) - F47 lives in VS3**; CW is one session, one map commit.
 - **R36 (2026-12-05) - Two trainers in the City, gated 8 to 13** [PLACEHOLDER]: the last run
   reached the city at about 12 and ended at 13; Pim draws players there from 9. Details §5.6.
 - **R37 (2026-12-05) - The fire trainer is the Emberkeeper**, placed in the City: Firebolt 8,
@@ -189,6 +208,9 @@ The two wolf quests can share kills; if they do, the total is 14,699 (still 14).
 - **R40 (2026-12-05) - The Shaman is placed** beside R33's Dire Wolf pack in the Deep Woods:
   Recover 4, Summon Totem 5 and `dire-wolves-at-the-camp` come with him.
 - **R41 (2026-12-05) - No Lantern quest:** `the-lost-lamp` stays without a giver for now.
+- **R42 (2026-12-06) - The Bluff doubles:** after testing CW the PO asked for "an even
+  denser area of bandits, roughly double, ideally in clumps, different types together":
+  camps of 6 instead of 3, same centres (§5.5).
 
 ## 3. Design
 
@@ -388,7 +410,7 @@ Evidence checked at `34da212b`, the pushes re-checked at `bc58a9cb`; the POs pla
 in the Farmlands (+12 stags, +2 boars, two stags 1 → 2), and none makes a requested level
 change. `77028018` retired Hans's wolf quest (R27).
 
-**Order (R19, amended by R28).** PF1 → PF2 → PF3 (HUD) → then CW starts, beside
+**Order (R19, amended by R28; CW is ours since R29).** PF1 → PF2 → PF3 (HUD) → then CW starts, beside
 PF4 (Words) → PF5 → PF6 → VS3
 (only after CW: levels and density both move XP) → VS4 → VS5. PF7 is optional. VS0's audit
 and VS2's borders keep their place before VS3. One session per chunk.
@@ -405,7 +427,7 @@ edits in one commit; the file goes to CW once PF3 is pushed (R28). Commit the ge
 | **PF4 Words** | F2, F13, F14, F17, F19, F20, F21, F28, F32, F33, F34, F38, F39, F41, F56 | All text, English + German in one pass | M | full (client strings) | DB none · wire none · conf none · lang |
 | **PF5 Looks** | F5, F6, F7, F8, F16, F18, F30, F31 | One pick sheet for the POs, one atlas repack | M | full | DB none · wire none · conf none · icon keys |
 | **PF6 Sound and level-up** ✅ 2026-11-30 | F3, F54 | The audio table | S-M | full | none, client data |
-| **CW Coworker: levels, density, placement** | F23 (placement), F24, F35, F45, F46, F47, F48, F49, F50, F51 | §5.5; manual, in their own sessions | L | full (map) | content + zone |
+| **CW Levels, density, placement** (coworker's pass `9249a8bf`, the rest ours since R29) | F23 (placement), F24, F35, F45, F46, F47, F48, F49, F50, F51 | §5.5; the coworker's half done, ours is one session | L | full (map) | content + zone |
 | **VS3 Tuning** | F36, F37, F44, the stone to 16 (R20) | Needs CW's final levels | M | full (conf) | conf `killXP.base` · content quest levels |
 | **PF7 Teachers on the map** | F53 | Optional; needs a small design first | M | full | DB none (`quests.talkedTo` exists) · wire + |
 | **SH Skill homes and city trainers** | R36-R41 (feedback 2026-12-05) | §5.6; after CW (one `world.json` writer), before VS3 (it adds quest XP and power) | M | full (map) | DB none · wire none (the new NPC reuses an entityType) · conf none · content +1 mob, ~9 mob files · zone +3 spawns · lang en + de |
@@ -571,7 +593,7 @@ the replay (about 11 % optimistic), and a run like Bob's needs the Bluff for the
 levels or so. Outlevelling a zone's mobs (F36) stays VS3's target. Re-replay after CW. The bluff
 grind from 13 to 16 is 9,737 XP, about 46 at-level bandit kills.
 
-### 5.5 CW: the coworker's list (nothing here is changed by the feedback sessions)
+### 5.5 CW: levels, density, placement (the coworker's list, ours since R29)
 
 Baseline `bc58a9cb` (its moves kept the road counts as they were). `23060f46` moved six Deep Woods spawns at unchanged levels.
 
@@ -588,6 +610,75 @@ Baseline `bc58a9cb` (its moves kept the road counts as they were). `23060f46` mo
 | F51 | More beach crabs | 6 (the quest asks for 8) |
 | found | | the new bog patch at (-100.6, 101.7) lies on about 2 units of road; before the map fix no road centre was in a bog |
 | found | | one Dire Wolf in the woods for a quest that asks for 4 |
+
+
+**Re-check 2026-12-05 (after `9249a8bf`; the coworker stops, R29).** Done by the coworker:
+F23 (7 Farmlands + 2 Brackenfold Young Wolves), F24 (woods wolves 6-8, den 7 + Elite 9,
+kobolds 9-10), F35 (Farmlands boars 3-5, Brackenfold boars and Alpha Boar 5), F50 (Sorrowfen
+11-15, Spider Queen 15), F51 (12 Lake Crabs), F48 in the Farmlands, Woods and Sorrowfen (+75
+spawns; their count: empty screens 10/4/1 %). The bog patch: adjusted (R29). Left: F45, F46,
+F48 in Brackenfold and the Bluff, the Dire Wolves, F47 (→ VS3, R35).
+
+F49 remeasured, the same gauge as above (it reproduces 29/121 and 30/37 on `bc58a9cb`):
+hostile spawns with a level whose aggro circle reaches a Road or Cobblestone path, before
+wandering. Deep Woods 29 of 133 (the new spawns are clear, the old were never moved),
+Sorrowfen 46 of 83 (new spawns kept 1.5 off, inside a 3+ aggro), Bluff 5 of 6, Farmlands and
+Brackenfold 0. **Ruled done at this count (R34).**
+
+**CW (one session, one map commit, R35).** Numbers are [PLACEHOLDER].
+1. **F46 (R30), files first.** Bandit `baseMaxHealth` 108 → ~75; `BanditBlades` `damageHP`
+   11.25 → ~8.4, `damageHPPerLevel` 1.88 → ~1.41 (−25 %), `maxTargets` stays 2. Measure with
+   the duel from §5.5's F46 row (a plain player of level L against one Bandit and one Wolf
+   of level L, 200 runs, L = 7 and 13): the player must beat both at L 7, the bandit
+   fight lasting about 1.3× the wolf's. Run the same duel for BanditRanged, BanditHealer,
+   BanditPyromancer, RallyDrummer and EliteBandit (elite: against the elite wolf), and
+   retune only an outlier. Never lower `maxLevel` (manual §2).
+2. **F45 (R31), the Bluff.** About 60 spawns, replacing today's 6 (5-7 + a bear). Level by
+   y: 13 at the south edge (y ≈ −34, the woods border) → 16 at the north (y ≈ −104).
+   Camps of 3-4 mixing Bandit, BanditRanged, BanditHealer, BanditPyromancer and
+   RallyDrummer; EliteBandit only north of y ≈ −69, about one per camp there. A bear or
+   two may stay as wildlife at the band. Target: at most 10 % empty 20×12 screens. The
+   woods side is 9-10, so the entrance is a step of 3-4 levels (was 6).
+3. ~~**F48 (R32), Brackenfold.** About 30 spawns at 4-6 in groups of 2-3: boars, stags,
+   Young Wolves, a bear or two. Target: the Farmlands' about 10 % empty screens.~~
+   Dropped: Brackenfold is outside the slice (R32 withdrawn).
+4. **Dire Wolves (R33).** Three more round the one at (−160.9, 23.7), levels 9-10, so the
+   quest's 4 stand in one place.
+5. **Placement habit:** new spawns keep off the roads by aggro + 1 where there is room
+   (the coworker's habit), a habit, not a gate (R34).
+6. **Gauges at the end:** empty-screen share for the Bluff, the F49 count
+   (record it, no target), the Bluff level spread, `TestContent_QuestXPBudget`; and
+   `-validate`, the Go suite, `pf2-slice-world` (its spawn pin moves).
+
+**CW result (2026-12-05, `63ab1161`).** F46: Bandit HP 70 (not ~75: TTK moves on the
+player's 1.33 s tick, 75 reads 1.5× the wolf, 70 reads 1.25×), Blades 8.4 + 1.41/level;
+EliteBanditSlash 11.7 + 1.67/level (it was 2× the Elite Wolf's damage with its crits; now
+kills the duel player in 9.4 s against the Elite Wolf's 13.4 s). Duel at level: Wolf 100 %
+5.33 s, Bandit 100 % 6.67 s, Ranged/Healer/Pyromancer/Drummer 100 % (Pyromancer and Drummer
+9.3 s, unchanged); under version B (HP ×1.3) the Bandit duel is 88 % wins, the Wolf 100 %.
+The sim's plain bot loses any pack of 2, wolves included. F45: 20 camps of three + a bear,
+61 spawns, levels 13 ×14, 14 ×22, 15 ×18, 16 ×7, 8 elites all north of y −75; camps ≥ 7
+apart, hostile spawns ≥ 12 from a fire, off roads by aggro + 1. R33: Dire Wolves at
+(−162.93, 22.7) 9, (−163.43, 27.7) 10, (−161.43, 31.2) 10: the anchor stands in a Wolf
+pack, so the pack is strung 2-8 units north-south; each ≥ 1.5 from any spawn and ≥ 7.9
+from a Stag. Gauges: Bluff empty screens 85 % → 8 % (median 3); F49 Deep Woods 29/136,
+Sorrowfen 47/83, Bluff 0/61, Farmlands 0/17. Verified: `-validate` 0, Go 40 ok / 0 FAIL,
+vitest 2072/0, `pf2-slice-world` 13/13, boot 721 world spawns.
+⚑ The gauges, as rebuilt this session: a *fighter* is a spawn with a `level` whose faction
+is not flora or townsfolk; *hostile* adds "faction-less or hostileTo aligned". Empty
+screens: screen centres on a 1-unit grid inside the region (last-wins), a 20×12 box round
+each, share with no fighter. F49: hostile spawns of the area's own list whose aggro circle
+reaches a Road or Cobblestone path (aggro + half width). On today's map they read the
+coworker's Farmlands/Woods/Sorrowfen as 4/5/5 % (their 10/4/1 %).
+
+**Doubled 2026-12-06 (R42, PO after testing CW).** Every Bluff camp grows from 3 to 6: 121
+spawns (120 bandits + the bear). The camp centres and gauges above stand; the new members
+fill a template (2 melee, an Elite counting as one; 2 Ranged; 2 supports, at most one Healer
+and one Drummer per camp) at the camp's level, 1.5-3.5 from its centre, under the same
+clearances. Ledger: §11 CW.
+
+**Schema:** DB none · wire none · conf none · content 1 mob (+ maybe other bandit files) +
+1 skill · zone spawns (`world.json` + its generated copy in `backend/pkg/api/zones/`).
 
 ### 5.6 SH: skill homes and the city trainers (PO 2026-12-05, R36-R41)
 
@@ -613,8 +704,8 @@ three for free** if its Bluff gets the Bandit Pyromancer (Nova Burst) and the El
 4 of 11, up from 2.
 
 **Watch:**
-- The Shaman's quest asks for 6 Dire Wolves; the slice has 5 after CW (the pack of 4 and
-  Brackenfold's one), so it needs respawns. Lower the count or accept it at the look.
+- The Shaman's quest asks for 6 Dire Wolves; the slice has 4 after CW (the pack; Brackenfold's
+  one is outside the slice since 2026-12-05), so it needs respawns. Lower the count or accept it at the look.
 - The Emberkeeper's `_comment` and his quest's `_comment` cite old coordinates and counts:
   rewrite them as authoring notes. His Torch row is not part of R37: keep or drop it with
   the roadmap's open "the new Torch has no role" call.
@@ -1117,3 +1208,39 @@ rulings by choice prompt the same day. Not deployed (a full deploy, not `--conte
 
 **Look result, 2026-11-30:** PO "works" after the walk Farmlands → City → Swamp unmuted and
 one level-up.
+
+### CW - levels, density, placement ✅ DONE 2026-12-05 `63ab1161`, the Bluff doubled 2026-12-06 (the CW wrap commit), PO-tested locally 2026-12-06
+
+Taken over from the coworker on 2026-12-05 (R29); their pass `9249a8bf` closed F23, F24,
+F35, F50, F51 and most of F48. Ours was one session plus a follow-up. The full build record
+(numbers, duels, gauges) is §5.5 "CW result"; this banner is the chunk's summary.
+
+- **F46 (R30):** the bandit files were retuned, not the placed levels, so every bandit in
+  the world moves: Bandit HP 108 → 70, Blades 11.25 → 8.4 (+1.41/level), EliteBanditSlash
+  17.5 → 11.7 (+1.67/level). At level the duel player beats a Bandit in 6.67 s against the
+  wolf's 5.33 s.
+- **F45 (R31) and its doubling (R42):** the Bluff went from 6 spawns to 61 in 20 camps of
+  three on 2026-12-05. After testing it the PO asked for roughly double, in mixed clumps, so
+  each camp grew to 6 on the same centres: 121 spawns (32 Bandit, 40 Ranged, 8 Elite,
+  11 Pyromancer, 14 Healer, 15 Drummer, the bear). New members fill a template: 2 melee (an
+  Elite counts as one), 2 Ranged, 2 supports, at most one Healer and one Drummer per camp.
+  They take the camp's level, stand 1.5-3.5 from its centre, and keep CW's clearances:
+  ≥ 12 from a fire, off roads by aggro + 1, out of blocking structures and paths
+  (top-level and the area's) and props, ≥ 1.5 from any spawn. Levels 13 ×26, 14 ×46,
+  15 ×36, 16 ×13. Empty 20×12 screens stay at 8 % (same camps), median fighters per
+  screen 3 → 6.
+- **R33:** three Dire Wolves (9, 10, 10) round the Deep Woods one, so
+  `dire-wolves-in-the-forest`'s 4 stand together.
+- **Dropped:** F48 in Brackenfold (R32 withdrawn: outside the slice, about 80 % lake,
+  `feedback.md` 2026-12-05). F49 ruled done at its count (R34). F47 moves to VS3 (R35).
+- ⚑ **Watch at VS3:** a camp of 6 pulls a healer or drummer plus two ranged at once, and
+  denser bandits speed both leveling on the Bluff and `bandits-at-the-shrine`; VS3's replay
+  counts them.
+- **Finding:** blocking is per placement (`blocksMovement` on a structure or path), not per
+  terrain profile, and top-level `structures`/`paths` count as well as the area's. The
+  world file round-trips byte-identical through Python's json (indent 2, no ASCII escaping,
+  integral floats written as integers), so spawns can be placed by script and copied to `backend/pkg/api/zones/`.
+- **Schema:** DB none · wire none · conf none · content 1 mob + 2 skills · zone spawns
+  (`world.json` + its generated copy).
+
+**Verified** (the doubling, 2026-12-06): `-validate` 0 · Go 40 ok / 0 FAIL · vitest 2072/0 (AuraTiledConvert byte-stable after integral floats were written as integers) · `pf2-slice-world` 13/13 · boot 781 world spawns. The first vitest run was red 2/2072: three new spawns had integral coordinates, which Python writes as `-86.0` and the canonical serializer as `-86`. `pf2-slice-world`'s first run timed out at the join (it ran beside both suites); alone it passed. The 2026-12-05 build's tally is in §5.5.
