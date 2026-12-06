@@ -498,10 +498,10 @@ check('the ascend-anyway row is NOT offered while real picks are on screen (D14)
 // ⭐ THE ORDER ON SCREEN IS THE ORDER THE STONE AUTHORED (sites C3 / D3, P8).
 // The catalog is sorted by unlock key, so until C3 the rows arrived
 // alphabetically whatever anyone wanted; now the site names its list and the
-// panel must follow it. The village stone authors its five takeable rewards
+// panel must follow it. The city stone authors its six takeable rewards
 // first and its three walls last, which is BOTH the design (a player who can
 // take something meets it before the locks) and the test: alphabetically
-// Blight, Frost Shield and Lantern would be interleaved at positions 1, 3 and 6.
+// Blight and Frost Shield would be interleaved among the pickable rows.
 //
 // ⛑ This is the only place a browser can see C3 at all. The two stones' lists
 // differ, but the front stone's catalog sits behind an orc gate no harness can

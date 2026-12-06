@@ -126,33 +126,36 @@ func TestAscensionCatalog_TheHuntGateResolvesToARealSpecies(t *testing.T) {
 // cannot resolve a reward key (it holds no catalog, and the reverse import is a
 // cycle), so nothing else in the loader chain looks at these strings at all.
 //
-// ⚑ The warning half is asserted EMPTY rather than merely allowed: under D5 a
-// reward no site offers is content nobody can ever reach, and the boot log's
-// health check is 0 WARN / 0 ERROR.
+// ⚑ The warning half is pinned EXACTLY rather than merely allowed: under D5 a
+// reward no site offers is content nobody can ever reach. The one known case is
+// Lantern, off the city stone until `the-lost-lamp` has a giver
+// (plan-vertical-slice.md R55); any other warning is a new unreachable reward.
 func TestAscensionSites_OfferExactlyWhatTheCatalogHolds(t *testing.T) {
 	catalog, mobsRegistry := loadedCatalog(t)
 
 	warnings, err := ascension.CrossValidate(mobsRegistry, catalog)
 
 	require.NoError(t, err, "a site offers a reward no entry claims")
-	assert.Empty(t, warnings, "an authored reward that no site offers can never be picked")
+	require.Len(t, warnings, 1, "an authored reward that no site offers can never be picked: %v", warnings)
+	assert.Contains(t, warnings[0], `"Lantern"`, "only Lantern is unoffered on purpose (R55)")
 }
 
 // ⭐ THE WHOLE CATALOG AS A PLAYER MEETS IT AT THE VILLAGE STONE, which is the
 // assertion the unit tests cannot make: they stub the catalog, and this is the
 // authored one served through the node that authored the list (C3).
 //
-// A first life at the cap sees six rows it can take and three it cannot, each
+// A first life at the cap sees six rows it can take and two it cannot, each
 // locked row naming its own wall with this player's progress in it. ⚑ And D14's
 // "ascend with no gift" row must NOT be there: it is offered only when nothing
-// is pickable, so its presence beside five real choices would mean the filter
-// had come apart. (Six since WispPowder, plan-character-entries D6.)
-func TestAscensionCatalog_AFirstLifeSeesSixPickableAndThreeLocked(t *testing.T) {
+// is pickable, so its presence beside six real choices would mean the filter
+// had come apart. (Six since WispPowder, plan-character-entries D6; two locked
+// since Lantern left this stone, plan-vertical-slice.md R55.)
+func TestAscensionCatalog_AFirstLifeSeesSixPickableAndTwoLocked(t *testing.T) {
 	catalog, mobsRegistry := loadedCatalog(t)
 	source := sys.NewAscensionRows(catalog, appearance.Catalog{})
 
 	rows := source.PresentRows(catalogRowsNode(t, mobsRegistry, "AscensionStone"), newCatalogLearner())
-	require.Len(t, rows, 9, "no empty-pick row while real choices are on screen (D14)")
+	require.Len(t, rows, 8, "no empty-pick row while real choices are on screen (D14)")
 
 	var locked []string
 	pickable := 0
@@ -166,7 +169,7 @@ func TestAscensionCatalog_AFirstLifeSeesSixPickableAndThreeLocked(t *testing.T) 
 		locked = append(locked, row.Text)
 	}
 	assert.Equal(t, 6, pickable)
-	require.Len(t, locked, 3)
+	require.Len(t, locked, 2)
 
 	// The gate is NAMED and its progress composed per player (D18): a locked row
 	// whose price a player cannot read is indistinguishable from a bug.
@@ -178,8 +181,6 @@ func TestAscensionCatalog_AFirstLifeSeesSixPickableAndThreeLocked(t *testing.T) 
 		"the hunt row shows this player's own counter, not an authored threshold")
 	assert.Contains(t, strings.Join(locked, "\n"),
 		"3 ascensions in this line (0/3)")
-	assert.Contains(t, strings.Join(locked, "\n"),
-		`complete "the-lost-lamp"`)
 }
 
 // catalogLearner is a first life at the cap with a REAL (empty) quest ledger, so

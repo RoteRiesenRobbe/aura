@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R53 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. Next: VS4; VS0's audit folds into VS4.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R61 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 in progress 2026-12-06: catalog table (§5.7) and feature checklist (§5.1) written, R54-R57 ruled (Lantern leaves the city stone; one fill, a second boss, Q28); left: the stone edit (Lantern), the PO's heir walk. VS-F1 (the Warlord at the south gate) designed, R58-R61, §5.8.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -245,6 +245,27 @@ The two wolf quests can share kills; if they do, the total is 14,699 (still 14).
 - **R53 (2026-12-06) - Brackenfold stays open** (no designed crossing, and the Alpha Boar of
   `the-sounder-at-the-mill` stays reachable); the Grimwatch sign stands at the tunnel's
   arrival point, and the tunnels themselves stay open (Q14 still open).
+- **R54 (2026-12-06, VS4) - Blight stays on the city stone as it is** (gated on 20 Dire
+  Wolves in one life), although the Druid also teaches it at 12: the stone sells permanence.
+- **R55 (2026-12-06, VS4) - Lantern leaves the city stone** until `the-lost-lamp` has a
+  giver; `api/ascension/lantern.json` stays.
+- **R56 (2026-12-06, VS4) - Frost Shield stays on the city stone, visibly locked** (3
+  ascensions).
+- **R57 (2026-12-06, VS4) - One fill before release: a second boss** (checklist row 17).
+  Which boss and where is open (Q28). The other candidates (an active light, more
+  combinations) are not fills for this playtest.
+- **R58 (2026-12-06, Q28) - The second boss is the Orc Warlord, moved south of the city**
+  (PO: "the orc boss with its mouth and protection totems south of the city, relatively
+  close to the gate"): the four encounter anchors move from Umberwood into Southgate.
+  Levels: Warlord 17, Warbanner totems and Orc Grunts 16 [PLACEHOLDER] (encounter spawns
+  read `curveLevel`; the grunts placed at the front keep their spawn levels).
+- **R59 (2026-12-06) - Only the arena opens:** the City → Southgate sign moves to the road
+  just south of the arena; the Sorrowfen → Southgate sign stays.
+- **R60 (2026-12-06) - The front stone moves beside the south gate**, nothing stays in
+  Umberwood; its list is unchanged (Keen Eye, Frost Shield, Rime Burst, Wisp Powder).
+- **R61 (2026-12-06) - The front stone's price: level 16 and the Warlord killed this life**
+  (`kills_this_life` OrcWarlord 1, which counts every credited participant), replacing
+  level 25 + `thin-the-orc-line`.
 
 ## 3. Design
 
@@ -373,9 +394,71 @@ Fixed chunks, in order. Fill chunks (VS-F#) are added by VS0's ruled checklist.
 **In-game (PO) checklists** for VS1-VS5 are written once VS0 rules the fills: deferred on
 purpose, not forgotten.
 
-### 5.1 Feature checklist (filled by VS0)
+### 5.1 Feature checklist (filled in VS4, R48; 2026-12-06, HEAD `6c965ac8`)
 
-(none yet)
+Source: `docs/feature-inventory.html` (37 features, 2026-07-22) plus what shipped since.
+"Shown" means a fresh player meets it on the route without cheats; the evidence is the
+slice's spawns (the census's nine regions) and their teach rows, drops and quests.
+**Status:** shown · **partly** (present, but thinner than the feature) · **missing**
+(candidate fill, PO rules) · **out** (out of the slice by design or ruling) · **not built**.
+
+| # | Feature | Status | Where on the route / why not |
+|---|---|---|---|
+| 1-6 | Skill engine, effect vocabulary, targeting, buffs, resistances, damage tags | shown | everywhere; resistances: spiders and snakes (poison 0.25), Bears (frost 0.5), harvest structures (`*` 0) |
+| 7 | Crit as a stat | shown | base crit; Keen Eye drops from Dire Wolf (10 %) and Elite Wolf (20 %) |
+| 8 | Spellbook, points, free respec | shown | from level 1 |
+| 9a | Unlock: milestones | shown | 1, 5, 7 (Haste among them) |
+| 9b | Unlock: kill drops | shown | Wolf, Dire Wolf, Elite Wolf, Bear, Alpha Bear, Spider, Venom Spider, bandits (Slow, Nova Burst, Damage Burst, Fade, Taunt) |
+| 9c | Unlock: NPC teaching | shown | Hendrik, Hermit, Lionett, Dog, Woodcutters, Miner's associate, Lamplighter, Fennick, Shaman, Emberkeeper, Druid, Gnome |
+| 9d | Unlock: world exploration (clues) | not built | no clue anchors exist anywhere; GDD source 3 |
+| 9e | Unlock: ascension | shown | the city stone at 16 (§5.7) |
+| 10 | Combinations | partly | 4 of 11: Paladin, Suppression, Barrier, Wildfire (VS3); Hoarfrost needs two stone rewards, one of them behind 3 ascensions |
+| 11 | XP for all participants | shown | any kill with two players |
+| 12 | Mob AI: threat, leash, flee, patrol | shown | wolves, bandits, kobolds |
+| 13 | Factions | shown | townsfolk NPCs, bandits vs players |
+| 14 | Summons and companions | shown | Dog (Summon Companion), Shaman (Summon Totem) |
+| 15 | Support mob (seek-healer) | shown | Bandit Healer (Deep Woods, Bluff) |
+| 16 | Encounter controller (Orc Warlord) | out | the Warlord stands at the front, outside the slice |
+| 17 | Tiers: elite and boss | partly | elites: Kobold Chief, Elite Wolf, Alpha Bear, Elite Bandit ×8; one boss (Spider Queen); D3 candidate "more than one boss" |
+| 18 | Authored zones, sub-zones | shown | barn, kobold cave, wolf den, spider den |
+| 19 | NPC teaching, lore, quests by dialogue | shown | 30 quests offered (census) |
+| 20 | Campfires, respawn, revive, Recall | shown | 13 bind points; Revive at Lionett (6); Recall on the utility bar |
+| 21 | Darkness and light | partly | dark caves (`Gloom`); Torch (Lamplighter) and Belt Lantern (Fennick) are passive lights; the active Lantern has no source (R41); the tunnels are Q14's |
+| 22 | Chat, server banners | shown | chat panel; banners on unlocks |
+| 23-28 | Spellbook UI, ability bar, aura rings, pips, tooltips, banners | shown | HUD |
+| 29 | Reconnect token | shown | F5 |
+| 30 | Portrait medallions (now C0a-C6) | shown | every actor; looks chosen at the stone |
+| 31, 33-37 | Zone editor, cheats, pipeline, harnesses, deploy | out | tooling, not player-facing |
+| 32 | Mob roster art | shown | |
+| - | Accounts and persistence | shown | login, characters survive |
+| - | Quests: kill, harvest, dialogue, markers, journal, tracker, quest icons | shown | Farmlands onward |
+| - | Herding | shown | `back-to-the-pen` |
+| - | Character entries (Wisp Powder chain) | shown | `light-feet`, `wisp-dust`, `powder-for-pim` |
+| - | World map, minimap, fog, fast travel | shown | Fly from discovered fires needs Wisp Powder |
+| - | Campfire menu and campfire traits | shown | 1 point per discovered fire, rest buffs |
+| - | Buff tray | shown | rest buffs, slows, shields |
+| - | Passages | shown | barn, caves, dens |
+| - | Regions, roads, atmosphere, region names | shown | Sorrowfen, the roads |
+| - | Ascension: ceremony, looks, heir home, memorial stone | shown | city; the heir walk is VS4 step 5 |
+| - | CC: slow, paralyze, roots, taunt, retaliation | shown | Slow (Bandit Ranged), Paralyze (Giant Spider), Entangling Roots (Druid), Taunt (Rally Drummer) |
+| - | Natural weapons (lunge, maul) | shown | wolf bite, bear swipe, boar gore, stag kick |
+| - | Aura drawbacks | shown | Berserker (Alpha Bear, 15 %) |
+| - | Professions (harvest auras) | shown | Harvest, Hatchet, Pickaxe and their structures |
+| - | Immune label, immune-aware targeting | shown | harvest structures |
+| - | Skill VFX | shown | |
+| - | Localization (German) | shown | detection on |
+| - | Bug report | shown | settings panel (D1 item 5) |
+| - | Audio | partly | PF6: one-shots, level-up, region music in sub-zones; the lanes for the playtest are Q4's |
+| - | Portal spells (Open Portal, Pull Through) | out | no source anywhere in the world |
+| - | Projectiles (Throw Bomb, Throw Mine) | out | no source anywhere in the world |
+| - | Grandfather Knot | out | Glimmerwood, outside the slice; Entangling Roots comes from the Druid (R45) |
+| - | Underworld tunnels | out | Q14 open; Grimwatch's arrival carries a border sign (R53) |
+| - | Day/night, phones, gamepad, feedback survey | out | standing lock, R15, not built, not for the playtest |
+
+**Missing or partly, the candidate fills** (D3's list, confirmed): more than one boss (17);
+a light-support moment with an active light (21); the remaining combinations (10). Heal and
+revive support are shown (Hermit's Heal, Lionett's Revive, Sanctuary). **Ruled R57:** only
+the second boss becomes a fill (VS-F1, Q28); 21 and 10 stay as they are for this playtest.
 
 ### 5.2 VS-P: the playthrough session protocol (2026-11-22)
 
@@ -760,6 +843,79 @@ three for free** if its Bluff gets the Bandit Pyromancer (Nova Burst) and the El
 - The new NPC's name and lines are drafts for Annie or the PO; English in `api/lang/en/`,
   German in the same change.
 
+### 5.7 VS4: the city stone's catalog against D8 (2026-12-06, HEAD `6c965ac8`)
+
+The city stone (`api/mobs/ascension-stone.json`, level 16) offers nine rewards in this
+order: Envenom, Frostbite, Keen Eye, Rime Burst, Venomward, Wisp Powder, then the gated
+Blight, Frost Shield, Lantern. Looks: portraits crowned-heir and elder-sage, ring
+ring-heirloom, bonus look gold-amulet. Each reward is held against world parity (the
+world inside the slice hands out the same power by level 16) and against a level-1 heir.
+The level-1 yardstick: Hendrik teaches Spear Throw at level 1 (25 damage, radius 2.6,
+10 s), the strongest early nuke.
+
+| Reward | Gate | Its world twin (numbers equal, type swapped) | In the slice? | Heir at level 1 | Proposed |
+|---|---|---|---|---|---|
+| Envenom (cooldown, poison) | none | Ignite (fire) | Ignite: Emberkeeper at 9; Envenom: stone only | below Spear Throw (6.3 × 3 over 3 s, radius 1.5) | keep |
+| Frostbite (aura, frost) | none | Damage (physical) | Damage is free at level 1 | identical to Damage except on Bears (frost 0.5) | keep |
+| Keen Eye (passive, crit) | none | itself | Dire Wolf 10 %, Elite Wolf 20 % | +2 % crit | keep (sells permanence) |
+| Rime Burst (cooldown, frost) | none | Damage Burst (physical + bleed) | Damage Burst: Elite Bandit 50 % (Bluff, 15-16) | below Spear Throw (22, radius 1.5) | keep |
+| Venomward (aura, poison resist for the group) | none | Fire Ward (fire) | Fire Ward: Emberkeeper at 11 | no poison in the Farmlands | keep |
+| Wisp Powder (Fly) | none | itself | Gnome's chain at 12 (CE) | flies between fires the heir has discovered | keep (CE ruling) |
+| **Blight** (aura, nature dot) | 20 Dire Wolves in one life | Immolate (fire) | **taught by the Druid at 12 (R38)**; the slice has 8 Dire Wolves, respawning | the only reward that is a level-12 skill line in a level-1 hand | **keep (R54)** |
+| **Frost Shield** (passive, retaliate slow) | 3 ascensions | itself | Troll drop, Trolls outside the slice (y 175) | not reachable | **keep, visibly locked (R56)** |
+| **Lantern** (active light) | `the-lost-lamp` completed | itself | **never**: the quest has no giver (R41) | not reachable | **remove from this stone (R55)** |
+
+**Findings.**
+- **Parity holds for all nine.** Six are a world skill's numbers with one tag swapped, two
+  are world skills themselves, one is a capability the slice also teaches.
+- **Blight lost its reason.** Its gate was "hunting the forest earns the forest's way of
+  killing" when nothing else taught it; since SH the Druid teaches it at 12. As a stone
+  reward it now sells only permanence and the level-1 start, and it is the one entry whose
+  start is not matched by a level-1 world skill.
+- **Lantern is a dead row:** locked for good, naming a quest nobody offers.
+- **Frost Shield cannot open in a playtest** (3 ascensions); a visibly locked veteran gate
+  is what the README intends (gates are shown, recipes are not).
+- **The front stone** (Umberwood, level 25: Keen Eye, Frost Shield, Rime Burst, Wisp
+  Powder) is outside the slice; no change.
+- ⚑ **The list order is tested:** `c2a-ascension-site` and
+  `TestAscensionSites_AtLeastOneOrdersItsRewardsItself` read it; any removal re-runs both.
+
+### 5.8 VS-F1: the Orc Warlord at the south gate (designed 2026-12-06, R58-R61)
+
+**Today:** the encounter (`backend/pkg/aura/encounter/warlord.go`) reads four anchors of
+`world.json` (`warlord-home`, `warbanner-1`, `warbanner-2`, `wave-mouth`), authored on the
+Umberwood area at y ≈ 170. The boss is invulnerable while either totem stands; 3 grunts
+charge from the mouth at 66 % and 33 %; he returns about 5 min after a kill, announced
+server-wide. Southgate (-92..-3, 36..108) holds the army camp at the gate, Mercenaries
+11-12, Boars 9-10 and two fires (`spawnpoint-8`, `spawnpoint-9`).
+
+**Steps.**
+1. Anchors: move the four from Umberwood's area to Southgate's, about 15-20 u south of
+   the gate, clear of the army camp and the Mercenaries [PLACEHOLDER, PO nudges in Tiled].
+2. Levels (R58): `curveLevel` OrcWarlord 23 → 17, WarbannerTotem 20 → 16, OrcGrunt 20 → 16.
+3. The gate sign (R59): City → Southgate `PlaytestBorder` moves from (-48.5, 38) to the
+   road just south of the arena; the Sorrowfen → Southgate sign stays.
+4. The front stone (R60, R61): its spawn moves from Umberwood (-46.6, 132) beside the
+   south gate (measured clear of the soldiers, the city stone and the gate sign: `E` goes
+   to the nearest conversant); gates 25 + quest → 16 + `kills_this_life` OrcWarlord 1 on
+   all its gated nodes; `heirHome` `spawnpoint-11` → `spawnpoint-9` [PLACEHOLDER];
+   rewrite its `_comment` as an authoring note.
+5. Text: the return banner ("has returned to the front!", `lang.KeyWarlordReturned`)
+   names the south gate; English and German.
+6. The census: Southgate's arena is in the slice; decide in the session whether the tool
+   counts the whole Southgate area or only the encounter.
+
+**Effects.** Call for Aid (Warlord, 100 %) opens Hold the Line (with Taunt) and Field
+Medics (with Heal): 6 of 11 combinations. Rejuvenation (25 %) gets its only slice source.
+
+**Tests.** `-validate` (world, debug) · Go suite (`encounter`, `ascension_site_content_test`,
+heir homes, xpFactor / interaction pins that name the stone) · `c1-front-stone` (new venue,
+new price) · `vs2-playtest-border` (the moved sign) · simharness guardrails (the front
+band is exempt; check) · a PO fight with two players.
+
+**Schema:** DB none · wire none · conf none · content 3 `curveLevel` + the front stone's
+gates and heir home · zone: 4 anchors, 1 stone, 1 sign moved · lang 1 line (en + de).
+
 ## 6. Test strategy
 
 - **The D2 tool is the slice's main gauge:** each chunk records the end level, the entry
@@ -818,6 +974,9 @@ three for free** if its Bluff gets the Bandit Pyromancer (Nova Burst) and the El
   Hans's quest is retired (R27)? Today nothing does. Proposed: decide with Annie before DQ2.
 - **Q26 - Does R7's ~2 h still hold with the stone at 16?** Bob reached 13 in about 2 h.
   Proposed: keep 2 h to the Bluff and judge the last stretch at VS3's timed run.
+- ~~**Q28 - (R57, 2026-12-06) The second boss: which and where?**~~ RULED 2026-12-06: R58-R61 (VS-F1, §5.8). A fill (VS-F1) before
+  VS5. Open: an existing mob raised to boss tier or a new one, its venue in the slice, its
+  level band and drops.
 
 ## 8. Landmines
 

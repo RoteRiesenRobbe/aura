@@ -374,7 +374,9 @@ func TestAscensionSites_TheFrontStoneOffersItsOwnShortList(t *testing.T) {
 
 	// + WispPowder at both stones (plan-character-entries R10).
 	assert.Equal(t, []string{"KeenEye", "FrostShield", "RimeBurst", "WispPowder"}, rewards["FrontAscensionStone"])
-	assert.Len(t, rewards["AscensionStone"], 9, "the village stone still offers the whole seed")
+	// The city stone offers the whole seed but Lantern (plan-vertical-slice.md R55).
+	assert.Len(t, rewards["AscensionStone"], 8, "the city stone offers the seed minus Lantern")
+	assert.NotContains(t, rewards["AscensionStone"], "Lantern")
 }
 
 // ⚑ confMaxLevel WENT WITH D1. It read `game.player.maxLevel` out of
