@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R74 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 settled by use or ruling 2026-12-06 (D9 is VS5's runbook), still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 done 2026-12-06 `d48799bd` + `46c96318` (R54-R61: Lantern off the city stone, the heir's start measured, §5.7; feel left for the playtest). VS-F1 done 2026-12-06 `0ebda69b` + `3e4e04b5` (the Warlord and the front stone at the south gate, §5.8; the two-player fight moves to the playtest, R62). Q2 ruled: no wipe (R63). R64-R70 (2026-12-06): the timed run is the playtest's, no audio in the playtest, tunnels kept, heirs wake at Reinhard's farmstead, the ready line rewritten, German in the same change, testers start fresh. VS5 started 2026-12-06 (R71-R74: A first, released now, the PO tells testers about B, an English handout; runbook in `plan-playtest-deploy.md` "Vertical slice release (VS5)").** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R74 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 settled by use or ruling 2026-12-06 (D9 is VS5's runbook), still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). VS3 done 2026-12-06 `09ac1d0d` (stone 16, no XP lever moved, R47); the PO's timed fresh run to the stone is owed. VS2 done 2026-12-06 `32704d6a` (six border signs, R51-R53), PO-tested locally. VS4 done 2026-12-06 `d48799bd` + `46c96318` (R54-R61: Lantern off the city stone, the heir's start measured, §5.7; feel left for the playtest). VS-F1 done 2026-12-06 `0ebda69b` + `3e4e04b5` (the Warlord and the front stone at the south gate, §5.8; the two-player fight moves to the playtest, R62). Q2 ruled: no wipe (R63). R64-R70 (2026-12-06): the timed run is the playtest's, no audio in the playtest, tunnels kept, heirs wake at Reinhard's farmstead, the ready line rewritten, German in the same change, testers start fresh. VS5 DEPLOYED LIVE 2026-12-06 as `ee6ec611` on version A (R71-R74; runbook in `plan-playtest-deploy.md` "Vertical slice release (VS5)"); the PO's live smoke owed, then the playtest.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -1687,3 +1687,27 @@ Ork-Kriegsherrn zu Fall gebracht. Du bist stark genug, um hier aufzusteigen." Sc
 none · wire none · conf none · content 1 heir home + 1 line id · lang 1 line (en + de).
 Verified: `-validate` 0 (world, debug) · Go 40 ok / 0 FAIL (DB tests skipped, no
 `AURA_TEST_DB_URL` in the shell) · `TestLang` records refreshed.
+
+### VS5 - release 🟡 DEPLOYED LIVE 2026-12-06 as `ee6ec611` (version A), PO smoke owed
+
+One session: the open calls ruled first (R62-R74), then the runbook (`plan-playtest-deploy.md`
+"Vertical slice release (VS5)"), with the tester handout inside it (R74).
+
+- **Rulings before release:** R62-R70 (`d8019e98`, with R67's heir home and R68's line);
+  R71-R74 (`ee6ec611`).
+- **Version A:** B's block removed from `devops/conf.json` alone (`23dfc18b`).
+- **Deploy:** full, baseline `a62e1438`; carried VS2, VS3, SH, VS4, VS-F1 and the totem fix,
+  R67/R68, and the conversation paragraphs (`88f1c2f8`). No wire change, no migration, no
+  dump; no announce (the shutdown flushed 0 live characters). Boot 18:52 UTC: TLS, content
+  `./api`, token count 1, tuning knobs `1 1 0 0` (A), the Warlord encounter registered on
+  `world`, 48 campfires, 0 ERROR; WARNs: the same 4 unreachable quests plus "Lantern is
+  offered by no site" (expected since R55); one `Overload! 103%` line at boot; `/` and
+  `/skills` 200, served bundle `main.ad703074…js` = the deploy build.
+- **Harness characters (R70):** none on live (`hrnss_%` 0). ⚑ 140 `loadbot_` characters of
+  775 remain from past load tests: outside R70, the PO's call.
+- **Schema:** DB none · wire none · conf -1 block (devops) · content as the chunks it carried.
+
+**Verified before deploy:** Go 40 ok / 0 FAIL (DB tests skipped, no `AURA_TEST_DB_URL` in
+the shell) · `-validate` 0 (world, debug) · vitest 2073/0 · typecheck clean ·
+`TestTrackedConfs` ok after the conf edit. **Owed:** the PO's smoke on live (runbook step 6),
+then the playtest itself (A, swap to B halfway).

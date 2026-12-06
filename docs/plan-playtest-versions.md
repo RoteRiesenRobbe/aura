@@ -500,6 +500,13 @@ glyph rules, the free bit), `archive/plan-mob-depth.md` (threat table),
 
 ## 11. Chunk ledgers
 
+### Back to A for the playtest: 2026-12-06, `23dfc18b`, live as `ee6ec611`
+
+The vertical slice release (`plan-vertical-slice.md` R71) put live back on A: B's block
+removed from `devops/conf.json` alone, full deploy at 18:52 UTC, the boot's tuning knobs read
+`1 1 0 0`. B ran live from 2026-11-28 17:47 UTC until then. The playtest starts on A and swaps
+to B halfway by the runbook; the PO tells the testers about B in person (Q7, R73).
+
 ### B retune + the live crowd check: 2026-11-29, `62bdf23f` then `da673e13`
 
 **Result: B = `damageFactor 1.0`, `healthFactor 1.3`, `crowdPerAttacker 0.05`, `crowdCap 0.25`

@@ -384,6 +384,25 @@ ahead of the playtest (R72), on version A (R71), and leaves the playtest day wit
 - **Agent access narrowed 2026-07-22** — blanket `Bash(ssh *)` replaced by
   three runbook-shaped allow rules + 8 ssh deny rules; deploys unaffected, ad-hoc
   remote commands now prompt. Rules are per-machine (file is gitignored).
+- **DEPLOYED 2026-12-06, `20aac683` (baseline `ee6ec611`, the same day), PANEL-OPEN SOUND FIX:**
+  full deploy (frontend only). Shipped: the spellbook and journal open sound plays again
+  (PF6's level-up placeholder listed the open file under a second alias, and Pixi registers a
+  file under only one alias, so the panel-open alias stayed silent). No wire change, no
+  migrations, no pre-deploy dump; no announce (the playtest has not started). Live 19:03 UTC.
+  Verified: TLS boot, the Warlord encounter on `world`, 48 campfires, game loop started, `/`
+  and `/skills` 200, served bundle `main.7481e81b…js` = the deploy build. The shutdown flush
+  line was not in the script's log tail. PO smoke on live passed 2026-12-06.
+- **DEPLOYED 2026-12-06, `ee6ec611` (baseline `a62e1438`, 2026-12-06), VERTICAL SLICE VS5 RELEASE, VERSION A:**
+  full deploy by the "Vertical slice release (VS5)" runbook. Shipped: VS2, VS3, SH, VS4,
+  VS-F1 + the totem fix, the front stone's heir home and line (R67/R68), conversation
+  paragraphs, and version A (`23dfc18b` removed B's block; B ran from 2026-11-28 17:47 UTC to
+  18:52 UTC today). No wire change, no migrations, no pre-deploy dump; no announce (the
+  shutdown flushed 0 live characters). Live 18:52 UTC. Verified: TLS boot, content source
+  `./api`, token count 1, tuning knobs `1 1 0 0`, the Warlord encounter on `world`, 48
+  campfires, game loop started, 0 ERROR (WARNs: the 4 unreachable quests + Lantern offered
+  by no site, expected), one `Overload! 103%` at boot, `/` and `/skills` 200, served bundle
+  `main.ad703074…js` = the deploy build. Live DB: 0 `hrnss_` characters, 140 `loadbot_` of
+  775 (left, the PO's call). PO smoke owed.
 - **DEPLOYED 2026-12-06, `a62e1438` (baseline `8dff3fab`, 2026-12-05), XP FEEDBACK + VERTICAL SLICE CW:**
   full deploy (backend Go changed in `232d1a9a`). Shipped: the XP feedback (purple +XP
   number, slower XP fill, death XP loss off behind the optional `game.player.deathXPLoss`,
