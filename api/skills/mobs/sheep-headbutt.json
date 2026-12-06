@@ -1,0 +1,27 @@
+{
+  "_comment": "A summoned sheep's headbutt: 5 HP plus 1 per level to the nearest enemy within a 0.8-unit ring every 40 ticks. The sheep's level is copied from CallTheFlock at spawn, so this maxLevel stays equal to CallTheFlock's. All values placeholder.",
+  "id": 187,
+  "name": "SheepHeadbutt",
+  "category": "active_aura",
+  "maxLevel": 5,
+  "visual": {
+    "layers": [
+      { "kind": "lunge", "on": "hit", "ms": 220 },
+      { "kind": "maul", "on": "hit", "curve": "gore" }
+    ]
+  },
+  "effects": [
+    {
+      "type": "damage_aura",
+      "radius": 0.8,
+      "radiusPerLevel": 0.0,
+      "damageHP": 5,
+      "damageHPPerLevel": 1,
+      "targetsAllies": false,
+      "targetsEnemies": true,
+      "selector": "nearest",
+      "maxTargets": 1,
+      "tickInterval": 40
+    }
+  ]
+}

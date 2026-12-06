@@ -140,7 +140,9 @@ func TestContent_AuthoredRoleCensus(t *testing.T) {
 	// talkable-NPC shape: 111 -> 112.
 	// + VS2 (plan-vertical-slice.md): the playtest border sign, a talking
 	// object: 112 -> 113.
-	assert.Len(t, byRole[RoleCreature], 113, "everything else is a creature")
+	// + SheepCompanion (CallTheFlock's summon, a walking, fighting creature):
+	// 113 -> 114.
+	assert.Len(t, byRole[RoleCreature], 114, "everything else is a creature")
 	assert.Len(t, byRole, 2, "no def carries a role outside the two")
 }
 

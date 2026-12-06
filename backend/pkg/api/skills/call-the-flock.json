@@ -1,0 +1,47 @@
+{
+  "_comment": "A cooldown that spawns three following SheepCompanions (one spawn effect per sheep), Hans's reward for the back-to-the-pen turn-in. Skill level raises their lifespan and loadout level; owner level adds their max health and power. The cooldown is at least as long as the max lifespan so only one flock exists at a time. All values placeholder.",
+  "id": 186,
+  "name": "CallTheFlock",
+  "icon": "lorc/totem-head",
+  "packIcon": "portrait-sheep",
+  "category": "cooldown",
+  "maxLevel": 5,
+  "cooldownTicks": 2400,
+  "visual": {
+    "layers": [
+      { "kind": "emitter", "on": "fired", "motion": "burst", "count": 6, "ms": 450, "scale": 0.7, "tint": "#f2efe6" }
+    ]
+  },
+  "effects": [
+    {
+      "type": "spawn",
+      "costFractionOfMax": 0.02,
+      "costFractionOfMaxPerLevel": 0.003,
+      "spawnMob": "SheepCompanion",
+      "ttlTicks": 1800,
+      "ttlTicksPerLevel": 150,
+      "powerPerOwnerLevel": 0.05,
+      "follows": true
+    },
+    {
+      "type": "spawn",
+      "costFractionOfMax": 0.02,
+      "costFractionOfMaxPerLevel": 0.003,
+      "spawnMob": "SheepCompanion",
+      "ttlTicks": 1800,
+      "ttlTicksPerLevel": 150,
+      "powerPerOwnerLevel": 0.05,
+      "follows": true
+    },
+    {
+      "type": "spawn",
+      "costFractionOfMax": 0.02,
+      "costFractionOfMaxPerLevel": 0.003,
+      "spawnMob": "SheepCompanion",
+      "ttlTicks": 1800,
+      "ttlTicksPerLevel": 150,
+      "powerPerOwnerLevel": 0.05,
+      "follows": true
+    }
+  ]
+}

@@ -58,7 +58,14 @@ describe('the layer of a talker', () => {
         for (const def of species) {
             const type: string = def.entityType ?? def.name;
             const layer = new Mobs[type](1, 0, 0, 30).layer;
-            expect(layer === layers.npcs, `${def.name} (${type})`).toBe(walkThroughTalker(def));
+            // A summon wearing a talker's art (SheepCompanion in the Sheep)
+            // shares the art's class, so it draws where its owner draws.
+            const owner = species.find(d => d.name === type);
+            const expected = owner !== undefined && owner !== def
+                && def.interaction === undefined && def.herd === undefined
+                ? walkThroughTalker(owner) || walkThroughTalker(def)
+                : walkThroughTalker(def);
+            expect(layer === layers.npcs, `${def.name} (${type})`).toBe(expected);
         }
     });
 });

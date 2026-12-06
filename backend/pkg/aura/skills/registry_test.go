@@ -286,7 +286,9 @@ func TestRegistry_LoadsFromDisk(t *testing.T) {
 	// 139 -> 142: + FenTonic, BogSickness, WispGlow (content-zone-7-swamp.md 6b).
 	// 143 -> 149: + the six campfire traits 179-184 (plan-campfire-traits CT1).
 	// 149 -> 150: + WispPowder 185, the first character entry (plan-character-entries CE1).
-	assert.Len(t, r.All(), 150)
+	// 150 -> 152: + CallTheFlock 186 (Hans's back-to-the-pen reward) and its
+	// summons' mob kit SheepHeadbutt 187.
+	assert.Len(t, r.All(), 152)
 
 	for _, name := range []string{"WolfBite", "CompanionAura", "SummonCompanion"} {
 		_, err := r.GetByName(name)

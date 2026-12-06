@@ -127,6 +127,11 @@
     "description": "Name of the skill CallForAid: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
   },
+  "skill.CallTheFlock.name": "Call the Flock",
+  "@skill.CallTheFlock.name": {
+    "description": "Name of the skill CallTheFlock: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
+    "x-maxLength": 30
+  },
   "skill.Calm.description": "Any damage breaks it, including your own aura.",
   "@skill.Calm.description": {
     "description": "Tooltip prose block of the skill Calm."
@@ -610,6 +615,11 @@
   "skill.Sanctuary.name": "Sanctuary",
   "@skill.Sanctuary.name": {
     "description": "Name of the skill Sanctuary: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
+    "x-maxLength": 30
+  },
+  "skill.SheepHeadbutt.name": "Sheep Headbutt",
+  "@skill.SheepHeadbutt.name": {
+    "description": "Name of the skill SheepHeadbutt: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
   },
   "skill.Shockwave.name": "Shockwave",

@@ -84,6 +84,11 @@
               {
                 "kind": "grant_xp",
                 "xp": 180
+              },
+              {
+                "kind": "teach_skill",
+                "skill": "CallTheFlock",
+                "requiredLevel": 1
               }
             ]
           },

@@ -1,0 +1,26 @@
+{
+  "_comment": "The pet body behind CallTheFlock, three of them per cast; never a zone spawn. Wears the Sheep sprite and its portrait-sheep medallion. Companion pair: collisionLayer 160 + mask 17, speed 1.2 to keep up, xpFactor 0 and no faction because no player can attack it. It follows because the spell authors follows: true. All values [PLACEHOLDER].",
+  "id": 143,
+  "name": "SheepCompanion",
+  "type": "MOB",
+  "entityType": "Sheep",
+  "tier": "normal",
+  "curveLevel": 1,
+  "factors": {
+    "baseMaxHealth": 50,
+    "xpFactor": 0,
+    "speed": 1.2
+  },
+  "body": {
+    "radius": 0.3,
+    "aggroRadius": 3.5,
+    "collisionLayer": 160,
+    "collisionMask": 17
+  },
+  "skills": [
+    {
+      "skillName": "SheepHeadbutt",
+      "level": 1
+    }
+  ]
+}

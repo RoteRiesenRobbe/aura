@@ -103,6 +103,7 @@
   "mob.Seaweed.name": "{count, plural, one {Seetang} other {Seetang}}",
   "mob.Shaman.name": "Schamane",
   "mob.Sheep.name": "{count, plural, one {Schaf} other {Schafe}}",
+  "mob.SheepCompanion.name": "Schafgefährte",
   "mob.ShieldbearerCompanion.name": "Schildträger-Gefährte",
   "mob.Skeleton.name": "Skelett",
   "mob.SkeletonArcher.name": "Skelettbogenschütze",
