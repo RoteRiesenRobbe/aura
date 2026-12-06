@@ -77,9 +77,9 @@ const WARP_ORCS_WEST = 'WARP 7320 3960';
 
 const FRONT_ACTOR = 'Front Ascension Stone';
 const VILLAGE_ACTOR = 'Ascension Stone';
-const FRONT_PREVIEW = 'Front stone.';
+const FRONT_PREVIEW = "The front's ascension stone.";
 const FRONT_READY = 'You held the line';
-const VILLAGE_READY = 'you can spend this character here';
+const VILLAGE_READY = 'strong enough to ascend here';
 const CATALOG_ROW = 'Show me the rewards';
 const UNGATED_ROW = 'Rime-Burst';
 const QUEST = 'thin-the-orc-line';

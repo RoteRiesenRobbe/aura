@@ -134,7 +134,6 @@ function utilityTooltip(kind: number): TooltipContent | null {
         subtitle: t('utility.subtitle'),
         lines: [
             {text: t('utility.camp.line')},
-            {text: t('utility.camp.limits')},
             {text: cast},
             {text: t('utility.camp.charges', {charges: campCharges, cap: campCap}), labelColor: CHARGE_COLOR},
             {text: t('utility.camp.refill')},

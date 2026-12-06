@@ -89,7 +89,7 @@ try {
     check(/frames · avg/.test(field(text, 'fps check') || ''), 'start screen: the fps check still measures', field(text, 'fps check'));
     check(field(text, 'report id') === 'n/a (not saved: not logged in)', 'start screen: no server copy, not logged in', field(text, 'report id'));
     const note = await page.textContent('#bugReportSaved');
-    check(note === 'No copy was saved on our server: you are not logged in.', 'start screen: the note says why', note);
+    check(note === "We couldn't save a copy because you're not logged in.", 'start screen: the note says why', note);
     await page.click('#doneBugReport');
     check(!(await shown(page, 'bugReportPanel')), 'start screen: DONE closes the panel');
   }

@@ -33,8 +33,7 @@
           }
         ],
         "lines": [
-          {"id": "you-are-max-level-so"},
-          {"id": "you-pick-one-reward-it"}
+          {"id": "you-are-max-level-so"}
         ],
         "options": [
           {
@@ -110,8 +109,7 @@
       {
         "id": "root",
         "lines": [
-          {"id": "ascension-stone-a-life-can"},
-          {"id": "spending-one-here-unlocks"}
+          {"id": "ascension-stone-a-life-can"}
         ],
         "options": [
           {

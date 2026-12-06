@@ -58,11 +58,11 @@
       "m": {"type": "int", "description": "Count required", "example": "8"}
     }
   },
-  "quest.alpha-wolves-at-the-village.done.journal": "Done. Reported back to the Village Healer.",
+  "quest.alpha-wolves-at-the-village.done.journal": "The Village Healer thanks you.",
   "@quest.alpha-wolves-at-the-village.done.journal": {
     "description": "Journal (diary) entry of quest \"alpha-wolves-at-the-village\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.alpha-wolves-at-the-village.report.journal": "The alpha wolves are dealt with; the Village Healer waits by the campfire.",
+  "quest.alpha-wolves-at-the-village.report.journal": "The alpha wolves are dead. Report back to the Village Healer by the campfire.",
   "@quest.alpha-wolves-at-the-village.report.journal": {
     "description": "Journal (diary) entry of quest \"alpha-wolves-at-the-village\", stage \"report\": written in the player's voice, first person."
   },
@@ -79,7 +79,7 @@
   "@quest.back-to-the-pen.done.journal": {
     "description": "Journal (diary) entry of quest \"back-to-the-pen\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.back-to-the-pen.flock.journal": "Hans wants his sheep back in the pen beside his house. They will not follow me, but they run from anyone who comes close, so I have to walk them in from behind.",
+  "quest.back-to-the-pen.flock.journal": "Hans wants his sheep back in the pen beside his house. They won't follow you, but they run from anyone who comes close, so walk them in from behind.",
   "@quest.back-to-the-pen.flock.journal": {
     "description": "Journal (diary) entry of quest \"back-to-the-pen\", stage \"flock\": written in the player's voice, first person."
   },
@@ -132,11 +132,11 @@
       "m": {"type": "int", "description": "Count required", "example": "8"}
     }
   },
-  "quest.bandits-at-the-shrine.done.journal": "Done. Reported back to the Emberkeeper.",
+  "quest.bandits-at-the-shrine.done.journal": "The Emberkeeper thanks you.",
   "@quest.bandits-at-the-shrine.done.journal": {
     "description": "Journal (diary) entry of quest \"bandits-at-the-shrine\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.bandits-at-the-shrine.report.journal": "The bandits are dealt with; the Emberkeeper waits at the shrine.",
+  "quest.bandits-at-the-shrine.report.journal": "The bandits are dead. Report back to the Emberkeeper at the shrine.",
   "@quest.bandits-at-the-shrine.report.journal": {
     "description": "Journal (diary) entry of quest \"bandits-at-the-shrine\", stage \"report\": written in the player's voice, first person."
   },
@@ -161,11 +161,11 @@
       "m": {"type": "int", "description": "Count required", "example": "8"}
     }
   },
-  "quest.bears-at-the-walls.done.journal": "Done. Reported back to the City Guard.",
+  "quest.bears-at-the-walls.done.journal": "The City Guard thanks you.",
   "@quest.bears-at-the-walls.done.journal": {
     "description": "Journal (diary) entry of quest \"bears-at-the-walls\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.bears-at-the-walls.report.journal": "The bears are dealt with; the City Guard waits at the gate.",
+  "quest.bears-at-the-walls.report.journal": "The bears are dead. Report back to the City Guard at the gate.",
   "@quest.bears-at-the-walls.report.journal": {
     "description": "Journal (diary) entry of quest \"bears-at-the-walls\", stage \"report\": written in the player's voice, first person."
   },
@@ -207,7 +207,7 @@
     "description": "Quest title of \"boars-in-the-field\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.clear-the-grove.cleared.journal": "Done. Grandfather Knot's grove is clear.",
+  "quest.clear-the-grove.cleared.journal": "Grandfather Knot's grove is clear.",
   "@quest.clear-the-grove.cleared.journal": {
     "description": "Journal (diary) entry of quest \"clear-the-grove\", stage \"cleared\": written in the player's voice, first person."
   },
@@ -248,11 +248,11 @@
       "m": {"type": "int", "description": "Count required", "example": "8"}
     }
   },
-  "quest.crabs-in-the-hammocks.done.journal": "Done. Reported back to Captain Brack.",
+  "quest.crabs-in-the-hammocks.done.journal": "Captain Brack thanks you.",
   "@quest.crabs-in-the-hammocks.done.journal": {
     "description": "Journal (diary) entry of quest \"crabs-in-the-hammocks\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.crabs-in-the-hammocks.report.journal": "The crabs are dealt with; Captain Brack waits at his fire on the lake shore.",
+  "quest.crabs-in-the-hammocks.report.journal": "The crabs are dead. Report back to Captain Brack at his fire on the lake shore.",
   "@quest.crabs-in-the-hammocks.report.journal": {
     "description": "Journal (diary) entry of quest \"crabs-in-the-hammocks\", stage \"report\": written in the player's voice, first person."
   },
@@ -277,11 +277,11 @@
       "m": {"type": "int", "description": "Count required", "example": "8"}
     }
   },
-  "quest.dire-wolves-at-the-camp.done.journal": "Done. Reported back to the Shaman.",
+  "quest.dire-wolves-at-the-camp.done.journal": "The Shaman thanks you.",
   "@quest.dire-wolves-at-the-camp.done.journal": {
     "description": "Journal (diary) entry of quest \"dire-wolves-at-the-camp\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.dire-wolves-at-the-camp.report.journal": "The dire wolves are dealt with; the Shaman waits at his fire.",
+  "quest.dire-wolves-at-the-camp.report.journal": "The dire wolves are dead. Report back to the Shaman at his fire.",
   "@quest.dire-wolves-at-the-camp.report.journal": {
     "description": "Journal (diary) entry of quest \"dire-wolves-at-the-camp\", stage \"report\": written in the player's voice, first person."
   },
@@ -306,11 +306,11 @@
       "m": {"type": "int", "description": "Count required", "example": "8"}
     }
   },
-  "quest.dire-wolves-in-the-forest.done.journal": "Done. Reported back to the Wanderer.",
+  "quest.dire-wolves-in-the-forest.done.journal": "The Wanderer thanks you.",
   "@quest.dire-wolves-in-the-forest.done.journal": {
     "description": "Journal (diary) entry of quest \"dire-wolves-in-the-forest\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.dire-wolves-in-the-forest.report.journal": "The dire wolves are dealt with; the Wanderer waits at the forest edge.",
+  "quest.dire-wolves-in-the-forest.report.journal": "The dire wolves are dead. Report back to the Wanderer at the forest edge.",
   "@quest.dire-wolves-in-the-forest.report.journal": {
     "description": "Journal (diary) entry of quest \"dire-wolves-in-the-forest\", stage \"report\": written in the player's voice, first person."
   },
@@ -434,11 +434,11 @@
       "m": {"type": "int", "description": "Count required", "example": "8"}
     }
   },
-  "quest.kobolds-on-the-road.done.journal": "Done. Reported back to Fritz.",
+  "quest.kobolds-on-the-road.done.journal": "Fritz thanks you.",
   "@quest.kobolds-on-the-road.done.journal": {
     "description": "Journal (diary) entry of quest \"kobolds-on-the-road\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.kobolds-on-the-road.report.journal": "The kobolds are thinned; Fritz is on the road nearby.",
+  "quest.kobolds-on-the-road.report.journal": "The kobolds are thinned out. Report back to Fritz on the road nearby.",
   "@quest.kobolds-on-the-road.report.journal": {
     "description": "Journal (diary) entry of quest \"kobolds-on-the-road\", stage \"report\": written in the player's voice, first person."
   },
@@ -451,7 +451,7 @@
     "description": "Quest title of \"kobolds-on-the-road\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.light-feet.done.journal": "I found Fennick. He laughed at Pim's dream, then agreed to help.",
+  "quest.light-feet.done.journal": "You found Fennick. He laughed at Pim's dream, then agreed to help.",
   "@quest.light-feet.done.journal": {
     "description": "Journal (diary) entry of quest \"light-feet\", stage \"done\": written in the player's voice, first person."
   },
@@ -460,7 +460,7 @@
     "description": "Quest title of \"light-feet\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.light-feet.travel.journal": "Pim the tinker thinks the wisps of the bog drift from campfire to campfire, and that their glow could carry a body the same way. He sent me to Fennick, a gnome at the south end of the Sorrowfen, who knows the wisps.",
+  "quest.light-feet.travel.journal": "Pim the tinker thinks the wisps of the bog drift from campfire to campfire, and that their glow could carry a body the same way. He sent you to Fennick, a gnome at the south end of the Sorrowfen, who knows the wisps.",
   "@quest.light-feet.travel.journal": {
     "description": "Journal (diary) entry of quest \"light-feet\", stage \"travel\": written in the player's voice, first person."
   },
@@ -493,7 +493,7 @@
     "description": "Quest title of \"meat-for-dinner\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.mushrooms-for-the-gnome.bring.journal": "I have six blue mushrooms for the gnome at the south end of the swamp.",
+  "quest.mushrooms-for-the-gnome.bring.journal": "You have six blue mushrooms for the gnome at the south end of the swamp.",
   "@quest.mushrooms-for-the-gnome.bring.journal": {
     "description": "Journal (diary) entry of quest \"mushrooms-for-the-gnome\", stage \"bring\": written in the player's voice, first person."
   },
@@ -501,11 +501,11 @@
   "@quest.mushrooms-for-the-gnome.bring.tracker": {
     "description": "Tracker line of quest \"mushrooms-for-the-gnome\", stage \"bring\": the one objective line shown under the quest title."
   },
-  "quest.mushrooms-for-the-gnome.done.journal": "Done. The gnome Fennick has his mushrooms.",
+  "quest.mushrooms-for-the-gnome.done.journal": "Fennick has his mushrooms.",
   "@quest.mushrooms-for-the-gnome.done.journal": {
     "description": "Journal (diary) entry of quest \"mushrooms-for-the-gnome\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.mushrooms-for-the-gnome.pick.journal": "Hedda picks bog mushrooms for a gnome at the south end of the swamp, but her cough keeps her by the fire. She asked me to pick six blue mushrooms beside the planks in the dark heart of the swamp.",
+  "quest.mushrooms-for-the-gnome.pick.journal": "Hedda picks bog mushrooms for a gnome at the south end of the swamp, but her cough keeps her by the fire. She asked you to pick six blue mushrooms beside the planks in the dark heart of the swamp.",
   "@quest.mushrooms-for-the-gnome.pick.journal": {
     "description": "Journal (diary) entry of quest \"mushrooms-for-the-gnome\", stage \"pick\": written in the player's voice, first person."
   },
@@ -522,7 +522,7 @@
     "description": "Quest title of \"mushrooms-for-the-gnome\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.oil-for-the-lamps.bring.journal": "I have a flask of gnome lamp oil for the Wanderer at the edge of the dark forest.",
+  "quest.oil-for-the-lamps.bring.journal": "You have a flask of gnome lamp oil for the Wanderer at the edge of the dark forest.",
   "@quest.oil-for-the-lamps.bring.journal": {
     "description": "Journal (diary) entry of quest \"oil-for-the-lamps\", stage \"bring\": written in the player's voice, first person."
   },
@@ -530,7 +530,7 @@
   "@quest.oil-for-the-lamps.bring.tracker": {
     "description": "Tracker line of quest \"oil-for-the-lamps\", stage \"bring\": the one objective line shown under the quest title."
   },
-  "quest.oil-for-the-lamps.done.journal": "Done. The Wanderer taught me to carry a lamp.",
+  "quest.oil-for-the-lamps.done.journal": "The Wanderer taught you to carry a lamp.",
   "@quest.oil-for-the-lamps.done.journal": {
     "description": "Journal (diary) entry of quest \"oil-for-the-lamps\", stage \"done\": written in the player's voice, first person."
   },
@@ -547,7 +547,7 @@
     "description": "Quest title of \"oil-for-the-lamps\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.powder-for-pim.done.journal": "Pim finished the powder. With it I can fly from any campfire I have found to any other.",
+  "quest.powder-for-pim.done.journal": "Pim finished the powder. With it you can fly from any campfire you have found to any other.",
   "@quest.powder-for-pim.done.journal": {
     "description": "Journal (diary) entry of quest \"powder-for-pim\", stage \"done\": written in the player's voice, first person."
   },
@@ -601,11 +601,11 @@
       "m": {"type": "int", "description": "Count required", "example": "8"}
     }
   },
-  "quest.spiders-in-the-diggings.done.journal": "Done. Reported back to the Miner.",
+  "quest.spiders-in-the-diggings.done.journal": "The Miner thanks you.",
   "@quest.spiders-in-the-diggings.done.journal": {
     "description": "Journal (diary) entry of quest \"spiders-in-the-diggings\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.spiders-in-the-diggings.report.journal": "The spiders are dealt with; the Miner waits at the tunnel's west mouth.",
+  "quest.spiders-in-the-diggings.report.journal": "The spiders are dead. Report back to the Miner at the tunnel's west mouth.",
   "@quest.spiders-in-the-diggings.report.journal": {
     "description": "Journal (diary) entry of quest \"spiders-in-the-diggings\", stage \"report\": written in the player's voice, first person."
   },
@@ -618,7 +618,7 @@
     "description": "Quest title of \"spiders-in-the-diggings\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.the-alpha-bear.done.journal": "Done. Reported to Fritz.",
+  "quest.the-alpha-bear.done.journal": "Fritz thanks you.",
   "@quest.the-alpha-bear.done.journal": {
     "description": "Journal (diary) entry of quest \"the-alpha-bear\", stage \"done\": written in the player's voice, first person."
   },
@@ -643,7 +643,7 @@
     "description": "Quest title of \"the-alpha-bear\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.the-captive.done.journal": "Done. Fritz knows Zacharias is alive.",
+  "quest.the-captive.done.journal": "Fritz knows Zacharias is alive.",
   "@quest.the-captive.done.journal": {
     "description": "Journal (diary) entry of quest \"the-captive\", stage \"done\": written in the player's voice, first person."
   },
@@ -668,7 +668,7 @@
     "description": "Quest title of \"the-captive\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.the-lost-friend.done.journal": "Done. Fritz knows Illias is dead.",
+  "quest.the-lost-friend.done.journal": "Fritz knows Illias is dead.",
   "@quest.the-lost-friend.done.journal": {
     "description": "Journal (diary) entry of quest \"the-lost-friend\", stage \"done\": written in the player's voice, first person."
   },
@@ -693,7 +693,7 @@
     "description": "Quest title of \"the-lost-friend\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.the-lost-lamp.bring-it-back.journal": "The kobolds are dealt with; the Traveller waits at the tunnel mouth.",
+  "quest.the-lost-lamp.bring-it-back.journal": "The kobolds are dead. Report back to the Traveller at the tunnel mouth.",
   "@quest.the-lost-lamp.bring-it-back.journal": {
     "description": "Journal (diary) entry of quest \"the-lost-lamp\", stage \"bring-it-back\": written in the player's voice, first person."
   },
@@ -713,7 +713,7 @@
       "m": {"type": "int", "description": "Count required", "example": "8"}
     }
   },
-  "quest.the-lost-lamp.lit.journal": "Done. Learned Torch.",
+  "quest.the-lost-lamp.lit.journal": "The Traveller taught you Torch.",
   "@quest.the-lost-lamp.lit.journal": {
     "description": "Journal (diary) entry of quest \"the-lost-lamp\", stage \"lit\": written in the player's voice, first person."
   },
@@ -795,7 +795,7 @@
   "@quest.the-sleeping-roots.root-two.talk_to.StoneRoot.tracker": {
     "description": "Tracker line of one talk_to objective (Stone Root) in quest \"the-sleeping-roots\", stage \"root-two\". Write the whole line: articles, case and prepositions belong here (L8)."
   },
-  "quest.the-sleeping-roots.rooted.journal": "Done. Learned Entangling Roots.",
+  "quest.the-sleeping-roots.rooted.journal": "Grandfather Knot taught you Entangling Roots.",
   "@quest.the-sleeping-roots.rooted.journal": {
     "description": "Journal (diary) entry of quest \"the-sleeping-roots\", stage \"rooted\": written in the player's voice, first person."
   },
@@ -833,7 +833,7 @@
     "description": "Quest title of \"the-sounder-at-the-mill\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.the-spider-queen.bring.journal": "The Spider Queen is dead and I have her venom.",
+  "quest.the-spider-queen.bring.journal": "The Spider Queen is dead and you have her venom.",
   "@quest.the-spider-queen.bring.journal": {
     "description": "Journal (diary) entry of quest \"the-spider-queen\", stage \"bring\": written in the player's voice, first person."
   },
@@ -841,11 +841,11 @@
   "@quest.the-spider-queen.bring.tracker": {
     "description": "Tracker line of quest \"the-spider-queen\", stage \"bring\": the one objective line shown under the quest title."
   },
-  "quest.the-spider-queen.done.journal": "Done. Fennick brewed his cure and gave me some.",
+  "quest.the-spider-queen.done.journal": "Fennick brewed his cure and gave you some.",
   "@quest.the-spider-queen.done.journal": {
     "description": "Journal (diary) entry of quest \"the-spider-queen\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.the-spider-queen.hunt.journal": "Fennick brews a cure for the bog sickness. He needs venom from the Spider Queen, who lives in a den in the west of the swamp. He told me not to go alone.",
+  "quest.the-spider-queen.hunt.journal": "Fennick brews a cure for the bog sickness. He needs venom from the Spider Queen, who lives in a den in the west of the swamp. He told you not to go alone.",
   "@quest.the-spider-queen.hunt.journal": {
     "description": "Journal (diary) entry of quest \"the-spider-queen\", stage \"hunt\": written in the player's voice, first person."
   },
@@ -858,7 +858,7 @@
     "description": "Quest title of \"the-spider-queen\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.the-stolen-shipment.deliver.journal": "I have the shipment. It should go to the gnomes in Dionsburg.",
+  "quest.the-stolen-shipment.deliver.journal": "You have the shipment. It should go to the gnomes in Dionsburg.",
   "@quest.the-stolen-shipment.deliver.journal": {
     "description": "Journal (diary) entry of quest \"the-stolen-shipment\", stage \"deliver\": written in the player's voice, first person."
   },
@@ -866,7 +866,7 @@
   "@quest.the-stolen-shipment.deliver.tracker": {
     "description": "Tracker line of quest \"the-stolen-shipment\", stage \"deliver\": the one objective line shown under the quest title."
   },
-  "quest.the-stolen-shipment.done.journal": "Done. The gnomes have their shipment.",
+  "quest.the-stolen-shipment.done.journal": "The gnomes have their shipment.",
   "@quest.the-stolen-shipment.done.journal": {
     "description": "Journal (diary) entry of quest \"the-stolen-shipment\", stage \"done\": written in the player's voice, first person."
   },
@@ -891,7 +891,7 @@
     "description": "Quest title of \"the-stolen-shipment\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.the-strays.done.journal": "Hans has his herd back. More or less.",
+  "quest.the-strays.done.journal": "Hans has his whole herd back, dog included.",
   "@quest.the-strays.done.journal": {
     "description": "Journal (diary) entry of quest \"the-strays\", stage \"done\": written in the player's voice, first person."
   },
@@ -928,7 +928,7 @@
     "description": "Quest title of \"the-strays\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.the-wolf-den.done.journal": "Done. Reported to Fritz.",
+  "quest.the-wolf-den.done.journal": "Fritz thanks you.",
   "@quest.the-wolf-den.done.journal": {
     "description": "Journal (diary) entry of quest \"the-wolf-den\", stage \"done\": written in the player's voice, first person."
   },
@@ -965,11 +965,11 @@
       "m": {"type": "int", "description": "Count required", "example": "8"}
     }
   },
-  "quest.thin-the-orc-line.done.journal": "Done. Reported back to the Front Captain.",
+  "quest.thin-the-orc-line.done.journal": "The Front Captain thanks you.",
   "@quest.thin-the-orc-line.done.journal": {
     "description": "Journal (diary) entry of quest \"thin-the-orc-line\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.thin-the-orc-line.report.journal": "The orc line is thinned; the Front Captain waits at the staging area.",
+  "quest.thin-the-orc-line.report.journal": "The orc line is thinned out. Report back to the Front Captain at the staging area.",
   "@quest.thin-the-orc-line.report.journal": {
     "description": "Journal (diary) entry of quest \"thin-the-orc-line\", stage \"report\": written in the player's voice, first person."
   },
@@ -982,7 +982,7 @@
     "description": "Quest title of \"thin-the-orc-line\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.treasure-in-the-bog.done.journal": "Done. Captain Brack has his chest, and I have my share.",
+  "quest.treasure-in-the-bog.done.journal": "Captain Brack has his chest, and you have your share.",
   "@quest.treasure-in-the-bog.done.journal": {
     "description": "Journal (diary) entry of quest \"treasure-in-the-bog\", stage \"done\": written in the player's voice, first person."
   },
@@ -994,7 +994,7 @@
   "@quest.treasure-in-the-bog.find.talk_to.SunkChest.tracker": {
     "description": "Tracker line of one talk_to objective (Sunk Chest) in quest \"treasure-in-the-bog\", stage \"find\". Write the whole line: articles, case and prepositions belong here (L8)."
   },
-  "quest.treasure-in-the-bog.return.journal": "I found the pirates' chest, sunk to its lid in the bog.",
+  "quest.treasure-in-the-bog.return.journal": "You found the pirates' chest, sunk to its lid in the bog.",
   "@quest.treasure-in-the-bog.return.journal": {
     "description": "Journal (diary) entry of quest \"treasure-in-the-bog\", stage \"return\": written in the player's voice, first person."
   },
@@ -1007,7 +1007,7 @@
     "description": "Quest title of \"treasure-in-the-bog\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.turnip-chore.handover.journal": "The turnips are gathered; the Farmer waits by his field.",
+  "quest.turnip-chore.handover.journal": "The turnips are gathered. Bring them to the Farmer by his field.",
   "@quest.turnip-chore.handover.journal": {
     "description": "Journal (diary) entry of quest \"turnip-chore\", stage \"handover\": written in the player's voice, first person."
   },
@@ -1015,7 +1015,7 @@
   "@quest.turnip-chore.handover.tracker": {
     "description": "Tracker line of quest \"turnip-chore\", stage \"handover\": the one objective line shown under the quest title."
   },
-  "quest.turnip-chore.paid.journal": "Done. Reported back to the Farmer.",
+  "quest.turnip-chore.paid.journal": "The Farmer thanks you.",
   "@quest.turnip-chore.paid.journal": {
     "description": "Journal (diary) entry of quest \"turnip-chore\", stage \"paid\": written in the player's voice, first person."
   },
@@ -1053,7 +1053,7 @@
     "description": "Quest title of \"village-welcome\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.wisp-dust.bring.journal": "I have the dust of six wisps. Fennick is waiting for it at the south end of the swamp.",
+  "quest.wisp-dust.bring.journal": "You have the dust of six wisps. Fennick is waiting for it at the south end of the swamp.",
   "@quest.wisp-dust.bring.journal": {
     "description": "Journal (diary) entry of quest \"wisp-dust\", stage \"bring\": written in the player's voice, first person."
   },
@@ -1082,7 +1082,7 @@
     "description": "Quest title of \"wisp-dust\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.wolves-on-the-road.carry-word.journal": "The wolves are thinned; word should reach the City Guard at the city gate far to the east.",
+  "quest.wolves-on-the-road.carry-word.journal": "The wolves are thinned out. Take word to the City Guard at the city gate far to the east.",
   "@quest.wolves-on-the-road.carry-word.journal": {
     "description": "Journal (diary) entry of quest \"wolves-on-the-road\", stage \"carry-word\": written in the player's voice, first person."
   },
@@ -1107,11 +1107,11 @@
     "description": "Quest title of \"wolves-on-the-road\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.wolves-on-the-road.told-militia.journal": "Done. Reported to the City Guard.",
+  "quest.wolves-on-the-road.told-militia.journal": "The City Guard thanks you.",
   "@quest.wolves-on-the-road.told-militia.journal": {
     "description": "Journal (diary) entry of quest \"wolves-on-the-road\", stage \"told-militia\": written in the player's voice, first person."
   },
-  "quest.wolves-on-the-road.told-shaman.journal": "Done. Reported to the Shaman. Learned Slow.",
+  "quest.wolves-on-the-road.told-shaman.journal": "The Shaman taught you Slow.",
   "@quest.wolves-on-the-road.told-shaman.journal": {
     "description": "Journal (diary) entry of quest \"wolves-on-the-road\", stage \"told-shaman\": written in the player's voice, first person."
   }

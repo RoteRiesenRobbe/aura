@@ -1964,7 +1964,7 @@ func (s *SkillSystem) fireUtility(e skillEntity, kind skills.UtilityKind) {
 // the transaction did not commit. ⚑ One line rather than a diagnosis, because
 // every variant means the same thing to the player, and it is the true one:
 // nothing happened and the character is untouched.
-var ascensionRefusedLine = lang.Message{Key: lang.KeyAscensionRefused, English: "The stone is silent. Nothing has changed."}
+var ascensionRefusedLine = lang.Message{Key: lang.KeyAscensionRefused, English: "The stone doesn't respond."}
 
 // applyAscension spends a completed ceremony.
 //

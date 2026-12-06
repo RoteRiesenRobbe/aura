@@ -130,7 +130,7 @@ check(
   btTip ? btTip.slice(0, 160) : '(no tooltip)');
 check(
   'It says the burst rides whatever aura is on',
-  !!btTip && /Works with whichever aura you have on/.test(btTip),
+  !!btTip && /Works with any aura/.test(btTip),
   btTip ? 'present' : '(no tooltip)');
 
 // --- legs 3–4 (run early, while the spellbook is quiet): R3's re-priced

@@ -413,7 +413,7 @@ func TestAscensionRows_TheAscendAnywayRowIsJudgedAgainstThisSitesList(t *testing
 	p := newAscensionLearner(30)
 
 	rows := src.PresentRows(site, p)
-	_, offered := rowByText(rows, "Spend this character")
+	_, offered := rowByText(rows, "Ascend without a reward")
 	require.True(t, offered, "this site has nothing pickable, so D14's row belongs on screen")
 
 	_, ok := src.ApplyRow(site, p, ascensionEmptyPickIndex, 0)
@@ -433,7 +433,7 @@ func TestAscensionRows_ASiteOfferingNothingStillAscends(t *testing.T) {
 	rows := src.PresentRows(site, p)
 
 	require.Len(t, rows, 1)
-	assert.Contains(t, rows[0].Text, "Spend this character")
+	assert.Contains(t, rows[0].Text, "Ascend without a reward")
 	_, ok := src.ApplyRow(site, p, ascensionEmptyPickIndex, 0)
 	assert.True(t, ok)
 }

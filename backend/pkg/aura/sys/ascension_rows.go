@@ -123,7 +123,7 @@ func (a *ascensionRows) PresentRows(node *mobs.InteractionNode, p learner) []mod
 		rows = append(rows, model.ConversationOption{
 			OptionIndex: ascensionEmptyPickIndex,
 			GrantIndex:  0,
-			Text:        "Spend this character, take no reward.",
+			Text:        "Ascend without a reward.",
 			TextKey:     "conversation.ascend.no-reward",
 			Reply:       "No gift, then.",
 			ReplyKey:    "conversation.ascend.no-reward-reply",

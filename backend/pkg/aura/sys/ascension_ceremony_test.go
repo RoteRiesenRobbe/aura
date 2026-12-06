@@ -109,7 +109,7 @@ func TestCeremony_GiftRowsLeadToTheSummaryWithNoCountdown(t *testing.T) {
 
 	// The empty pick too (D14), with a reply that promises nothing.
 	rows = NewAscensionRows(testCatalog(walledGates()), appearance.Catalog{}).PresentRows(step, newAscensionLearner(30))
-	empty, ok := rowByText(rows, "take no reward")
+	empty, ok := rowByText(rows, "without a reward")
 	require.True(t, ok)
 	assert.Equal(t, mobs.CeremonySummaryNodeID, empty.Next)
 	assert.Zero(t, empty.ConfirmSeconds)

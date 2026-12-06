@@ -39,8 +39,7 @@
           }
         ],
         "lines": [
-          {"id": "you-held-the-line"},
-          {"id": "you-pick-one-reward-it"}
+          {"id": "you-held-the-line"}
         ],
         "options": [
           {
@@ -77,8 +76,7 @@
       {
         "id": "root",
         "lines": [
-          {"id": "front-stone-a-life-can"},
-          {"id": "spending-a-character-here"}
+          {"id": "front-stone-a-life-can"}
         ],
         "options": [
           {

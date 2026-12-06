@@ -270,7 +270,7 @@ func TestAscension_ASitePriceThatLapsesMidChannelRefuses(t *testing.T) {
 	id, msg := decodeEntityMessage(t, sentOf(caster)[0])
 	assert.Equal(t, caster.Basic().ID(), id, "anchored on the player")
 	assert.Equal(t, lang.KeyAscensionRefused, entityMessageKey(t, sentOf(caster)[0]))
-	assert.Equal(t, "The stone is silent. Nothing has changed.", msg, "the English fallback rides along")
+	assert.Equal(t, "The stone doesn't respond.", msg, "the English fallback rides along")
 }
 
 // ⛑ FAIL CLOSED. A pick carrying no gate at all is not an ungated site — it is a

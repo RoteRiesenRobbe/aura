@@ -73,8 +73,8 @@ const ACTOR = 'Ascension Stone';
 // ⚑ RE-WORDED BY C2 (was 'Needs a max-level character'): the preview's lines
 // stopped naming the price, because the locked row below them composes it live
 // and prose beside a gate goes stale the moment the gate moves.
-const PREVIEW_LINE = 'A life can be laid down here';
-const READY_LINE = 'you can spend this character here';
+const PREVIEW_LINE = 'Your character can ascend here';
+const READY_LINE = 'strong enough to ascend here';
 // The price and the curve are read from content and conf, never typed here.
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8'));
 const PRICE = readJson('api/mobs/ascension-stone.json').interaction.nodes
@@ -89,11 +89,11 @@ const xpToReach = (level) => {
   return total;
 };
 const CATALOG_ROW = 'Show me the rewards';
-const CATALOG_LINE = 'unlocks permanently for this character slot';
+const CATALOG_LINE = 'Every future character in this slot keeps it';
 // plan-appearance.md C5b: the main stone's bonus look, granted on any pick.
 const BONUS_LINE = 'may also wear the Gold Amulet';
 const BONUS_LOOK = 'gold-amulet';
-const EMPTY_PICK = 'take no reward';
+const EMPTY_PICK = 'Ascend without a reward';
 // FrostShield is the probe reward on purpose: it is a Troll DROP, so it is also
 // the finding-4 case, a skill the spellbook can know without the bloodline ever
 // having bought it. The client renders DISPLAY names, so it arrives spaced.
@@ -626,7 +626,7 @@ if (ungatedRow) {
   const modal = await confirmModal();
   check('Confirm opens the countdown, listing the pick (D6)',
     modal !== null && modal.body.includes(`Gift: ${UNGATED_ROW}`)
-      && modal.body.includes(`Portrait: ${PICKED_PORTRAIT_NAME}`) && /ends\./.test(modal.body),
+      && modal.body.includes(`Portrait: ${PICKED_PORTRAIT_NAME}`) && /journey ends here\./.test(modal.body),
     modal ? modal.body.replace(/\s+/g, ' ').slice(0, 90) : 'no modal');
   check('...with the confirm button counting down and disabled',
     !!modal && modal.disabled && /\(\d\)/.test(modal.confirm), modal ? modal.confirm : 'no modal');

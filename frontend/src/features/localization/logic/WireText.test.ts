@@ -89,8 +89,8 @@ describe('wireMessageText for speech bubbles', () => {
 
     it('words the ascension refusal in German', () => {
         setLocaleForTest('de');
-        expect(wireMessageText(message('ascension.refused', 'The stone is silent. Nothing has changed.')))
-            .toBe('Der Stein schweigt. Nichts hat sich verändert.');
+        expect(wireMessageText(message('ascension.refused', "The stone doesn't respond.")))
+            .toBe('Der Stein reagiert nicht.');
     });
 
     it('shows an unkeyed message (player chat) verbatim', () => {

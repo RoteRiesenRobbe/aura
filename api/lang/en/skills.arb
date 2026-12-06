@@ -74,7 +74,7 @@
     "description": "Name of the skill Blight: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
   },
-  "skill.Bloodthirst.description": "Works with whichever aura you have on.",
+  "skill.Bloodthirst.description": "Works with any aura.",
   "@skill.Bloodthirst.description": {
     "description": "Tooltip prose block of the skill Bloodthirst."
   },
@@ -302,7 +302,7 @@
     "description": "Name of the skill FireElementalAura: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
   },
-  "skill.FireShield.description": "Being hit is enough - it fires even when the hit is fully absorbed.",
+  "skill.FireShield.description": "Triggers whenever you're hit, even if your shield absorbs all of it.",
   "@skill.FireShield.description": {
     "description": "Tooltip prose block of the skill FireShield."
   },
@@ -361,7 +361,7 @@
     "description": "Name of the skill FlyYouFools: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
   },
-  "skill.FrostShield.description": "Being hit is enough - it fires even when the hit is fully absorbed.",
+  "skill.FrostShield.description": "Triggers whenever you're hit, even if your shield absorbs all of it.",
   "@skill.FrostShield.description": {
     "description": "Tooltip prose block of the skill FrostShield."
   },
@@ -533,7 +533,7 @@
     "description": "Name of the skill Paladin: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
   },
-  "skill.Paralyze.description": "Damage does not break it, your own aura included.",
+  "skill.Paralyze.description": "Unlike Calm, it holds while you attack.",
   "@skill.Paralyze.description": {
     "description": "Tooltip prose block of the skill Paralyze."
   },
@@ -586,10 +586,6 @@
   "@skill.Rejuvenation.name": {
     "description": "Name of the skill Rejuvenation: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
-  },
-  "skill.Retribution.description": "The share is of the hit as thrown, before your own mitigation.",
-  "@skill.Retribution.description": {
-    "description": "Tooltip prose block of the skill Retribution."
   },
   "skill.Retribution.name": "Retribution",
   "@skill.Retribution.name": {
@@ -715,10 +711,6 @@
   "@skill.ThickHide.name": {
     "description": "Name of the skill ThickHide: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
-  },
-  "skill.Thorns.description": "The share is of the hit as thrown, before the wearer's own mitigation.",
-  "@skill.Thorns.description": {
-    "description": "Tooltip prose block of the skill Thorns."
   },
   "skill.Thorns.name": "Thorns",
   "@skill.Thorns.name": {

@@ -1,40 +1,32 @@
 {
   "@@locale": "en",
-  "conv.AscensionStone.a-face-for-the-lives": "A face for the lives that follow. Take one, or keep the faces you have.",
+  "conv.AscensionStone.a-face-for-the-lives": "Choose a new face for your next characters, or keep your current one.",
   "@conv.AscensionStone.a-face-for-the-lives": {
     "description": "Ascension Stone speaks this in the conversation, node \"portrait\", line 1."
   },
-  "conv.AscensionStone.a-ring-to-pass-down": "A ring to pass down the line. Take it, or leave it here.",
+  "conv.AscensionStone.a-ring-to-pass-down": "Choose a ring for your next characters, or skip it.",
   "@conv.AscensionStone.a-ring-to-pass-down": {
     "description": "Ascension Stone speaks this in the conversation, node \"ring\", line 1."
   },
-  "conv.AscensionStone.ascension-stone-a-life-can": "Ascension stone. A life can be laid down here.",
+  "conv.AscensionStone.ascension-stone-a-life-can": "An ascension stone. Your character can ascend here for a lasting reward.",
   "@conv.AscensionStone.ascension-stone-a-life-can": {
     "description": "Ascension Stone speaks this in the conversation, node \"root\", line 1."
   },
-  "conv.AscensionStone.confirming-ends-this-character": "Confirming ends this character. Its name goes on the memorial.",
+  "conv.AscensionStone.confirming-ends-this-character": "If you confirm, this character is gone for good. Their name goes on the memorial.",
   "@conv.AscensionStone.confirming-ends-this-character": {
     "description": "Ascension Stone speaks this in the conversation, node \"catalog\", line 2."
   },
-  "conv.AscensionStone.pick-one-reward-it-unlocks": "Pick one reward. It unlocks permanently for this character slot.",
+  "conv.AscensionStone.pick-one-reward-it-unlocks": "Choose one reward. Every future character in this slot keeps it.",
   "@conv.AscensionStone.pick-one-reward-it-unlocks": {
     "description": "Ascension Stone speaks this in the conversation, node \"catalog\", line 1."
-  },
-  "conv.AscensionStone.spending-one-here-unlocks": "Spending one here unlocks a permanent reward for its character slot.",
-  "@conv.AscensionStone.spending-one-here-unlocks": {
-    "description": "Ascension Stone speaks this in the conversation, node \"root\", line 2."
   },
   "conv.AscensionStone.whatever-you-pick-the-line": "Whatever you pick, the line that follows may also wear the Gold Amulet.",
   "@conv.AscensionStone.whatever-you-pick-the-line": {
     "description": "Ascension Stone speaks this in the conversation, node \"catalog\", line 2."
   },
-  "conv.AscensionStone.you-are-max-level-so": "You have come far enough, so you can spend this character here.",
+  "conv.AscensionStone.you-are-max-level-so": "You're strong enough to ascend here.",
   "@conv.AscensionStone.you-are-max-level-so": {
     "description": "Ascension Stone speaks this in the conversation, node \"ready\", line 1."
-  },
-  "conv.AscensionStone.you-pick-one-reward-it": "You pick one reward. It stays unlocked for every future character in this slot.",
-  "@conv.AscensionStone.you-pick-one-reward-it": {
-    "description": "Ascension Stone speaks this in the conversation, node \"ready\", line 2."
   },
   "conv.Baabara.are-you-baabara": "Are you Baabara?",
   "@conv.Baabara.are-you-baabara": {
@@ -68,7 +60,7 @@
   "@conv.Benjamin.flora-sends-me-to-harvest": {
     "description": "A row the player picks when talking to Benjamin (node \"root\"), written as the player's own words."
   },
-  "conv.Benjamin.harvesting-is-done-standing": "Harvesting is done standing, close to the plant.",
+  "conv.Benjamin.harvesting-is-done-standing": "Stand right next to the plant to harvest it.",
   "@conv.Benjamin.harvesting-is-done-standing": {
     "description": "Benjamin answers this when the player picks \"Yes, teach me how to harvest.\" (node \"pull\"); he teaches Harvest with it."
   },
@@ -112,7 +104,7 @@
   "@conv.Campfire.where-to": {
     "description": "Campfire answers this when the player picks \"Fly\" (node \"root\")."
   },
-  "conv.Campfire.you-bind-yourself-to-this": "You bind yourself to this fire and restock.",
+  "conv.Campfire.you-bind-yourself-to-this": "This fire is now your home. Your supplies are restocked.",
   "@conv.Campfire.you-bind-yourself-to-this": {
     "description": "Campfire answers this when the player picks \"Bind & Restock\" (node \"root\")."
   },
@@ -184,7 +176,7 @@
   "@conv.CaptainBrack.what-brings-pirates": {
     "description": "A row the player picks when talking to Captain Brack (node \"root\"), written as the player's own words."
   },
-  "conv.CaptainBrack.you-look-like-someone-who": "You look like someone who walks where others sink.",
+  "conv.CaptainBrack.you-look-like-someone-who": "You made it through the bog? Then you might be just who I need.",
   "@conv.CaptainBrack.you-look-like-someone-who": {
     "description": "Captain Brack speaks this in the conversation, node \"root\", line 1."
   },
@@ -296,7 +288,7 @@
   "@conv.Emberkeeper.bandits-hide-in-the-dark": {
     "description": "Emberkeeper speaks this in the conversation, node \"news\", line 1."
   },
-  "conv.Emberkeeper.campfires-are-scattered-around": "Campfires are scattered around. Sit at one and you respawn there.",
+  "conv.Emberkeeper.campfires-are-scattered-around": "Rest at a campfire, and that's where you'll wake if you fall.",
   "@conv.Emberkeeper.campfires-are-scattered-around": {
     "description": "Emberkeeper speaks this in the conversation, node \"dir_fires\", line 1."
   },
@@ -316,7 +308,7 @@
   "@conv.Emberkeeper.kill-6-bandits-2": {
     "description": "Emberkeeper speaks this in the conversation, node \"bandits_on_it\", line 1."
   },
-  "conv.Emberkeeper.north-where-the-hills-close": "North, where the hills close in. Take a light.",
+  "conv.Emberkeeper.north-where-the-hills-close": "North, between the hills. Bring a light, it's dark there.",
   "@conv.Emberkeeper.north-where-the-hills-close": {
     "description": "Emberkeeper speaks this in the conversation, node \"dir_tunnel\", line 1."
   },
@@ -368,11 +360,11 @@
   "@conv.Farmhand.these-rats-they-were-bigger": {
     "description": "Farmhand speaks this in the conversation, node \"root\", line 2."
   },
-  "conv.Fennick.a-cure-for-the-bog": "A cure for the bog sickness. The rot gets into everyone who stays here. Hedda coughs, and so will you.",
+  "conv.Fennick.a-cure-for-the-bog": "A cure for the bog sickness. Everyone who stays here catches it sooner or later. Hedda already has.",
   "@conv.Fennick.a-cure-for-the-bog": {
     "description": "Fennick speaks this in the conversation, node \"queen\", line 1."
   },
-  "conv.Fennick.a-lamp-in-your-fist": "A lamp in your fist slows you in the mud. Hang the light on your belt and keep both hands free.",
+  "conv.Fennick.a-lamp-in-your-fist": "Bring a light, and watch your step in the mud.",
   "@conv.Fennick.a-lamp-in-your-fist": {
     "description": "Fennick speaks this in the conversation, node \"teachings\", line 1."
   },
@@ -780,29 +772,21 @@
   "@conv.Fritz.what-happened-here": {
     "description": "A row the player picks when talking to Fritz (node \"root\"), written as the player's own words."
   },
-  "conv.FrontAscensionStone.confirming-ends-this-character": "Confirming ends this character. Its name goes on the memorial.",
+  "conv.FrontAscensionStone.confirming-ends-this-character": "If you confirm, this character is gone for good. Their name goes on the memorial.",
   "@conv.FrontAscensionStone.confirming-ends-this-character": {
     "description": "Front Ascension Stone speaks this in the conversation, node \"catalog\", line 2."
   },
-  "conv.FrontAscensionStone.front-stone-a-life-can": "Front stone. A life can be laid down here.",
+  "conv.FrontAscensionStone.front-stone-a-life-can": "The front's ascension stone. Your character can ascend here for a lasting reward.",
   "@conv.FrontAscensionStone.front-stone-a-life-can": {
     "description": "Front Ascension Stone speaks this in the conversation, node \"root\", line 1."
   },
-  "conv.FrontAscensionStone.pick-one-reward-it-unlocks": "Pick one reward. It unlocks permanently for this character slot.",
+  "conv.FrontAscensionStone.pick-one-reward-it-unlocks": "Choose one reward. Every future character in this slot keeps it.",
   "@conv.FrontAscensionStone.pick-one-reward-it-unlocks": {
     "description": "Front Ascension Stone speaks this in the conversation, node \"catalog\", line 1."
   },
-  "conv.FrontAscensionStone.spending-a-character-here": "Spending a character here unlocks a permanent reward for its character slot.",
-  "@conv.FrontAscensionStone.spending-a-character-here": {
-    "description": "Front Ascension Stone speaks this in the conversation, node \"root\", line 2."
-  },
-  "conv.FrontAscensionStone.you-held-the-line": "You held the line, and you are far enough along the road. You can spend this character here.",
+  "conv.FrontAscensionStone.you-held-the-line": "You held the line. You're strong enough to ascend here.",
   "@conv.FrontAscensionStone.you-held-the-line": {
     "description": "Front Ascension Stone speaks this in the conversation, node \"ready\", line 1."
-  },
-  "conv.FrontAscensionStone.you-pick-one-reward-it": "You pick one reward. It stays unlocked for every future character in this slot.",
-  "@conv.FrontAscensionStone.you-pick-one-reward-it": {
-    "description": "Front Ascension Stone speaks this in the conversation, node \"ready\", line 2."
   },
   "conv.FrontCaptain.about-the-orcs": "About the orcs...",
   "@conv.FrontCaptain.about-the-orcs": {
@@ -844,7 +828,7 @@
   "@conv.FrontCaptain.this-is-the-southern-front": {
     "description": "Front Captain speaks this in the conversation, node \"root\", line 1."
   },
-  "conv.GladeRoot.the-wisps-drift-around": "The wisps drift around a root that hums. Somewhere, an old tree smiles.",
+  "conv.GladeRoot.the-wisps-drift-around": "The root hums, and the wisps gather around it.",
   "@conv.GladeRoot.the-wisps-drift-around": {
     "description": "Glade Root speaks this in the conversation, node \"root\", line 1."
   },
@@ -968,11 +952,11 @@
   "@conv.GrandfatherKnot.do-you-have-another-task": {
     "description": "A row the player picks when talking to Grandfather Knot (node \"root\"), written as the player's own words."
   },
-  "conv.GrandfatherKnot.east-where-the-wisps-gather": "East, where the wisps gather. The last one. Probably.",
+  "conv.GrandfatherKnot.east-where-the-wisps-gather": "East, where the wisps gather. That's the last one.",
   "@conv.GrandfatherKnot.east-where-the-wisps-gather": {
     "description": "Grandfather Knot speaks this in the conversation, node \"where_three\", line 1."
   },
-  "conv.GrandfatherKnot.good-i-will-wait-i": "Good. I will wait. I am good at waiting.",
+  "conv.GrandfatherKnot.good-i-will-wait-i": "Good. I'll be here.",
   "@conv.GrandfatherKnot.good-i-will-wait-i": {
     "description": "Grandfather Knot answers this when the player picks \"I'll do it.\" (node \"grove_brief\")."
   },
@@ -980,7 +964,7 @@
   "@conv.GrandfatherKnot.good-west-to-the-stream": {
     "description": "Grandfather Knot answers this when the player picks \"I'll do it.\" (node \"roots_brief\")."
   },
-  "conv.GrandfatherKnot.hm-that-one-was-awake": "Hm. That one was awake already. Or it is now. Try the one by the stones, to the south.",
+  "conv.GrandfatherKnot.hm-that-one-was-awake": "Hm. That one is awake now. Try the one by the stones, to the south.",
   "@conv.GrandfatherKnot.hm-that-one-was-awake": {
     "description": "Grandfather Knot answers this when the player picks \"The root by the stream is awake.\" (node \"root\")."
   },
@@ -996,7 +980,7 @@
   "@conv.GrandfatherKnot.six-heaps-will-do": {
     "description": "Grandfather Knot speaks this in the conversation, node \"deadwood\", line 1."
   },
-  "conv.GrandfatherKnot.south-the-root": "South. The root by the stones. Take your time. I do.",
+  "conv.GrandfatherKnot.south-the-root": "South, the root by the stones. There's no hurry.",
   "@conv.GrandfatherKnot.south-the-root": {
     "description": "Grandfather Knot speaks this in the conversation, node \"where_two\", line 1."
   },
@@ -1184,7 +1168,7 @@
   "@conv.Henrik.with-that-tiny-knife-you": {
     "description": "Henrik speaks this in the conversation, node \"flora\", line 1."
   },
-  "conv.Henrik.you-wont-win-by-hitting": "You won't win by hitting harder. You win by staying close.",
+  "conv.Henrik.you-wont-win-by-hitting": "Don't let it get away. Stay close and keep your spear on it.",
   "@conv.Henrik.you-wont-win-by-hitting": {
     "description": "Henrik speaks this in the conversation, node \"stags\", line 2."
   },
@@ -1336,7 +1320,7 @@
   "@conv.Lionett.youll-find-seaweed": {
     "description": "Lionett speaks this in the conversation, node \"brew_on_it\", line 1."
   },
-  "conv.MemorialStone.every-character-spent": "Every character spent at the ascension stone, newest first.",
+  "conv.MemorialStone.every-character-spent": "Characters who have ascended, newest first.",
   "@conv.MemorialStone.every-character-spent": {
     "description": "Memorial Stone speaks this in the conversation, node \"root\", line 2."
   },
@@ -1392,11 +1376,11 @@
   "@conv.PirateDeckhand.ahoy-matey-you-actually-made": {
     "description": "Pirate Deckhand speaks this in the conversation, node \"root\", line 1."
   },
-  "conv.PortalHome.it-leads-to-the-campfire": "It leads to the campfire the caster is bound to.",
+  "conv.PortalHome.it-leads-to-the-campfire": "It leads to the caster's campfire.",
   "@conv.PortalHome.it-leads-to-the-campfire": {
     "description": "Portal Home speaks this in the conversation, node \"root\", line 2."
   },
-  "conv.PortalSummon.it-leads-to-whoever-opened": "It leads to whoever opened it.",
+  "conv.PortalSummon.it-leads-to-whoever-opened": "It leads to the one who opened it.",
   "@conv.PortalSummon.it-leads-to-whoever-opened": {
     "description": "Portal Summon speaks this in the conversation, node \"root\", line 2."
   },
@@ -1660,7 +1644,7 @@
   "@conv.Shaman.kill-6-dire-wolves-around-2": {
     "description": "Shaman speaks this in the conversation, node \"direwolves_on_it\", line 1."
   },
-  "conv.Shaman.let-nature-guide-you": "Let nature guide you. But also be aware of nature. It's complicated.",
+  "conv.Shaman.let-nature-guide-you": "Let nature guide you, but don't trust it blindly.",
   "@conv.Shaman.let-nature-guide-you": {
     "description": "Shaman speaks this in the conversation, node \"root\", line 1."
   },
@@ -1884,7 +1868,7 @@
   "@conv.VillageHealer.welcome-back-you-look-like": {
     "description": "Village Healer speaks this in the conversation, node \"root\", line 1."
   },
-  "conv.Wanderer.east-is-dangerous-bandits-watch": "East is dangerous. Bandits watch that road.",
+  "conv.Wanderer.east-is-dangerous-bandits-watch": "Careful going east. Bandits watch that road.",
   "@conv.Wanderer.east-is-dangerous-bandits-watch": {
     "description": "Wanderer speaks this in the conversation, node \"roads\", line 2."
   },
@@ -1892,7 +1876,7 @@
   "@conv.Wanderer.i-am-passing-through": {
     "description": "Wanderer speaks this in the conversation, node \"root\", line 1."
   },
-  "conv.Wanderer.north-through-the-tunnel-bring": "North, through the tunnel. Bring a light.",
+  "conv.Wanderer.north-through-the-tunnel-bring": "Head north through the tunnel. You'll need a light.",
   "@conv.Wanderer.north-through-the-tunnel-bring": {
     "description": "Wanderer speaks this in the conversation, node \"roads\", line 1."
   },
