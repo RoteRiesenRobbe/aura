@@ -8,14 +8,16 @@
 //   1. Emberkeeper, E     → the panel opens on the greeting; its named branch
 //                           rows are all present, plus the synthetic "Leave."
 //                           row LAST and only at root (Q1 §4.3)
-//   2. "Teach me…"        → the teaching list: Torch available, Ignite locked
-//                           reading "level 7", Immolate locked "level 12" (D20)
+//   2. "Teach me…"        → the teaching list at level 8 (XP 4000): Firebolt
+//                           available, Ignite locked reading "level 9", Immolate
+//                           "level 12", Fire Shield "level 13" (D20)
 //   3. click Ignite       → INERT (Q1/R1): the panel text does not change and
 //                           nothing is taught — the greying is the message
-//   4. click Torch        → teaches Torch AND ONLY Torch, the row vanishes on
+//   4. click Firebolt     → teaches Firebolt AND ONLY it, the row vanishes on
 //                           the next snapshot, the unlock banner fires
 //   5. Back               → returns to the greeting
-//   6. hint branch        → "Anything new around here?" is a leaf reply
+//   6. task branch        → "Do you have a task for me?" briefs the Bluff
+//                           quest and offers Accept (not taken)
 //   7. Leave              → the ✕ closes; the "Leave." row closes; walking out
 //                           of range closes; E toggles
 //   8. Wanderer           → stops while talked to, walks on afterwards (D22)
@@ -272,6 +274,7 @@ await page.evaluate(() => {
 
 await cmd('PING'); // the first command after joining is dropped (harness note)
 await cmd('GOD on');
+await cmd('XP 4000'); // → level 8: Firebolt open, Ignite walled at 9 (curve 300 × 1.2)
 await primeRoot();
 
 const results = [];
@@ -297,7 +300,7 @@ await page.screenshot({ path: `/tmp/chunk3bii-${label}-1-greeting.png` });
 check('E opens the panel on the greeting node',
   greeting !== null && /Emberkeeper/i.test(greeting.actor)
     && greeting.rows.some((r) => /teach me something/i.test(r.text))
-    && greeting.rows.some((r) => /anything new around here/i.test(r.text)),
+    && greeting.rows.some((r) => /task for me/i.test(r.text)),
   `actor ${JSON.stringify(greeting?.actor)}, ${greeting?.rows.length} rows: ${JSON.stringify(greeting?.rows.map((r) => r.text))}`);
 check('The greeting has no Back (it is the root)',
   greeting?.canGoBack === false, `canGoBack ${greeting?.canGoBack}`);
@@ -313,7 +316,7 @@ const list = await panel();
 await page.screenshot({ path: `/tmp/chunk3bii-${label}-2-teachings.png` });
 
 // Rows NAME the skill directly since the 2026-08-02 plain-text pass.
-const torchRow = list?.rows.find((r) => /Torch/i.test(r.text));
+const fireboltRow = list?.rows.find((r) => /Firebolt/i.test(r.text));
 const igniteRow = list?.rows.find((r) => /Ignite/i.test(r.text));
 const immolateRow = list?.rows.find((r) => /Immolate/i.test(r.text));
 
@@ -325,30 +328,29 @@ const immolateRow = list?.rows.find((r) => /Immolate/i.test(r.text));
 check('Following a branch reaches the teaching list',
   list !== null && list.rows.length >= 3 && list.canGoBack === true,
   `${list?.rows.length} rows, canGoBack ${list?.canGoBack}: ${JSON.stringify(list?.rows.map((r) => r.text))}`);
-check('Torch is available at level 1',
-  torchRow !== undefined && torchRow.locked === false, `${JSON.stringify(torchRow)}`);
-check('Ignite is LOCKED and names its wall — level 7 (D20)',
-  igniteRow?.locked === true && /level 7/.test(igniteRow.text), `${JSON.stringify(igniteRow)}`);
+check('Firebolt is available at level 8',
+  fireboltRow !== undefined && fireboltRow.locked === false, `${JSON.stringify(fireboltRow)}`);
+check('Ignite is LOCKED and names its wall — level 9 (D20)',
+  igniteRow?.locked === true && /level 9/.test(igniteRow.text), `${JSON.stringify(igniteRow)}`);
 check('Immolate is LOCKED and names level 12',
   immolateRow?.locked === true && /level 12/.test(immolateRow.text), `${JSON.stringify(immolateRow)}`);
-// The fourth teaching, authored in `3b1b3ef6` — cover it rather than merely
-// tolerate it, so this NPC's whole authored wall set is under test.
-const bindRow = list?.rows.find((r) => /Bind Elemental/i.test(r.text));
-check('BindElemental is LOCKED and names level 15',
-  bindRow?.locked === true && /level 15/.test(bindRow.text), `${JSON.stringify(bindRow)}`);
+// The top of his line: cover the last wall too.
+const shieldRow = list?.rows.find((r) => /Fire Shield/i.test(r.text));
+check('Fire Shield is LOCKED and names level 13',
+  shieldRow?.locked === true && /level 13/.test(shieldRow.text), `${JSON.stringify(shieldRow)}`);
 
 // ⭐ A TEACHING ROW CARRIES THE ABILITY TOOLTIP (plan-ascension.md §13.9's
 // second consumer). The panel is the same DOM and the same delegated handler the
 // ascension catalog uses, so what is genuinely new here is the SERVER half:
 // `presentOptions` setting `skill_id` on a teach_skill row. The locked leg is
 // the one that matters: "come back at 7" is only worth showing if the player
-// can find out what waits at 7.
-const torchTip = await hoverRow('Torch');
+// can find out what waits at 9.
+const fireboltTip = await hoverRow('Firebolt');
 check('Hovering an available teaching row shows the ability tooltip',
-  torchTip?.title === 'Torch',
-  torchTip ? `"${torchTip.title}" / ${torchTip.subtitle}` : 'no tooltip appeared');
+  fireboltTip?.title === 'Firebolt',
+  fireboltTip ? `"${fireboltTip.title}" / ${fireboltTip.subtitle}` : 'no tooltip appeared');
 check('...as the LEVEL 1 preview, which is what learning it hands over',
-  !!torchTip && /Lv\s*1\s*\//.test(torchTip.subtitle), torchTip?.subtitle ?? '(no tooltip)');
+  !!fireboltTip && /Lv\s*1\s*\//.test(fireboltTip.subtitle), fireboltTip?.subtitle ?? '(no tooltip)');
 
 const igniteTip = await hoverRow('Ignite');
 check('⭐ ...and a row LOCKED behind a level wall carries it too',
@@ -373,39 +375,40 @@ check('...and teaches NOTHING',
   `spellbook ${JSON.stringify(beforeLockedBook)} → ${JSON.stringify(afterLockedBook)}`);
 
 // ================= 4. taking a row teaches exactly that row (D17) =============
-await clickRow('Torch');
+await clickRow('Firebolt');
 const taught = await panel();
-const afterTorch = await spellbook();
+const afterFirebolt = await spellbook();
 const banner = await bannerText();
 await page.screenshot({ path: `/tmp/chunk3bii-${label}-4-taught.png` });
 
-check('Clicking Torch speaks its grant line',
-  /I'll teach you Torch/i.test(taught?.lines ?? ''), `lines: ${JSON.stringify(taught?.lines)}`);
-check('...teaches Torch AND ONLY Torch (D17 retires the ordered walk)',
-  afterTorch.some((s) => /Torch/i.test(s))
-    && !afterTorch.some((s) => /Ignite|Immolate/i.test(s)),
-  `spellbook → ${JSON.stringify(afterTorch)}`);
+check('Clicking Firebolt speaks its grant line',
+  /I'll teach you Firebolt/i.test(taught?.lines ?? ''), `lines: ${JSON.stringify(taught?.lines)}`);
+check('...teaches Firebolt AND ONLY Firebolt (D17 retires the ordered walk)',
+  afterFirebolt.some((s) => /Firebolt/i.test(s))
+    && !afterFirebolt.some((s) => /Ignite|Immolate/i.test(s)),
+  `spellbook → ${JSON.stringify(afterFirebolt)}`);
 check('...fires the attribution banner',
   /Taught by: Emberkeeper/.test(banner), `banner: ${JSON.stringify(banner)}`);
 check('...and the taught row vanishes from the next snapshot',
-  (await panel())?.rows.every((r) => !/Torch/i.test(r.text)) === true,
+  (await panel())?.rows.every((r) => !/Firebolt/i.test(r.text)) === true,
   `rows now: ${JSON.stringify((await panel())?.rows.map((r) => r.text))}`);
 
-// ================= 5. Back, and the hint branch =================
+// ================= 5. Back, and the task branch =================
 await clickPanelControl('.conversationBack');
 const backAtRoot = await panel();
 check('Back returns to the greeting',
   backAtRoot !== null && backAtRoot.canGoBack === false
-    && backAtRoot.rows.some((r) => /anything new around here/i.test(r.text)),
+    && backAtRoot.rows.some((r) => /task for me/i.test(r.text)),
   `canGoBack ${backAtRoot?.canGoBack}, rows ${JSON.stringify(backAtRoot?.rows.map((r) => r.text))}`);
 
-await clickRow('Anything new around here');
-const hint = await panel();
-await page.screenshot({ path: `/tmp/chunk3bii-${label}-5-hint.png` });
-check('The hint branch is a leaf reply: lines, no rows, Back available',
-  hint !== null && hint.rows.length === 0 && hint.canGoBack === true
-    && /Bandits hide in the dark forest/i.test(hint.lines),
-  `rows ${hint?.rows.length}, canGoBack ${hint?.canGoBack}, lines ${JSON.stringify(hint?.lines)}`);
+await clickRow('Do you have a task for me');
+const task = await panel();
+await page.screenshot({ path: `/tmp/chunk3bii-${label}-5-task.png` });
+check('The task branch briefs the Bluff quest and offers Accept, Back available',
+  task !== null && task.canGoBack === true
+    && /Wrecker's Bluff/i.test(task.lines)
+    && task.rows.some((r) => /I'll do it/i.test(r.text)),
+  `rows ${JSON.stringify(task?.rows.map((r) => r.text))}, canGoBack ${task?.canGoBack}, lines ${JSON.stringify(task?.lines)}`);
 
 // ================= 6. Leave, re-open, E toggles, range =================
 

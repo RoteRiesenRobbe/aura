@@ -10,6 +10,10 @@ since have been closed. The authoritative full ledgers remain the plan-doc
 
 Entries are in the order they appeared (newest first, as of 2026-08-03).
 
+*(2026-12-06, the SH wrap: the CHARACTER ENTRIES CE1-CE3 entry fell off the cap of three and moved here verbatim.)*
+
+- **Prior: CHARACTER ENTRIES CE1-CE3, Fly is earned** ✅ BUILT 2026-12-03 `96571f45`, PO-tested locally 2026-12-03, DEPLOYED LIVE 2026-12-03 as `25e668ae` (ledger: `docs/plan-character-entries.md` §11): a `character` spellbook category (permanent, slotless, level 1, a closed `capability` enum, only `fly`); Wisp Powder carries `fly`, so the campfire Fly row is locked ("learn Wisp Powder") and `tryStartFlight` refuses until Pim's Light Feet chain (level 9, Dionsburg → Fennick, 6 Wisps → Pim) teaches it, or an ascension pick at either stone grants it. Character tab in the spellbook; the book is 30rem for the fifth tab (PO). Finding: a kill quest's mob needs its plural first. **Schema: DB none · wire none · conf none · content +1 category +1 skill +1 ascension entry +3 quests · lang en+de.** Verified: Go 0 FAIL · vitest 2068/0 · `ce3-fly-chain` 11/11 · `ct2-camp-tab` 19/19 · `c2a-ascension-site` 49/49.
+
 *(2026-12-06, the CW wrap: the VERTICAL SLICE PF6 entry fell off the cap of three and moved here verbatim.)*
 
 - **Prior: VERTICAL SLICE PF6, Sound and level-up** ✅ DONE 2026-11-30 `23966c1a`, PO walk passed 2026-11-30, DEPLOYED LIVE 2026-11-30 as `1a7715d2` (ledger: `docs/plan-vertical-slice.md` §11 PF6): forest music on Fields, FieldsForestBlend, Swamp, the sub-zones and the saltgrass beach; those borrowed shared profiles, so they got their own copies (`Fortress Interior`, `Cave Interior`, `Tunnel Interior`, `Farmland Coast`, PO ruling). Level-up: a token burst on everyone's level rise (the first wire level only seeds) + a placeholder `levelUp` one-shot (the spellbook-open file); `playUi` asks nothing while muted. **Schema: DB none · wire none · conf none · client data + 5 sub-zone files + world.json (one region).** Verified: vitest 2062/0 · Go 0 FAIL · `pf6-sound-levelup` 18/0/0 · `woods-w123` 14/15 (the Wanderer).

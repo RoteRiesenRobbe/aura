@@ -208,7 +208,8 @@ skill expressions". Against Paralyze (single target, full stun, ~30 s): Roots
 is wider and weaker.
 
 **Sole source:** this quest's turn-in row, the way the Lantern's only source is
-`the-lost-lamp`. Abandoning is safe (it re-offers).
+`the-lost-lamp`. Abandoning is safe (it re-offers). **Superseded 2026-12-06**
+(`plan-vertical-slice.md` R45): the Druid of the Circle also teaches it at 11.
 
 ---
 
@@ -295,7 +296,7 @@ walked; the PO moves anything in Tiled (U5 is dropped, PO 2026-09-10).
 - **P2:** the roots are three named definitions (forced by `talk_to` keying, §3.1).
 - **P3:** Entangling Roots is a cooldown (not an aura or a passive), so it does
   not compete for the one active-aura slot.
-- **P4:** the turn-in is the skill's only source.
+- **P4:** the turn-in is the skill's only source. Superseded 2026-12-06 by `plan-vertical-slice.md` R45.
 - **P5:** `Deadwood` got its own small sprite and enum value rather than
   borrowing `Bramble` (too big, §3.1 Art).
 - **P6:** the roots wear `Signpost`, the talkable-object reuse, until art exists.

@@ -1,6 +1,6 @@
 # Plan: Vertical slice: a short, completable playtest build (Farmlands → Woods → City → Swamp → the stone at 16 → an heir)
 
-**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R42 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). Next: SH (skill homes + city trainers, §5.6, R36-R41), then VS3.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
+**Status: DESIGNED 2026-11-22 (planning session, PO in chat). R1-R46 RULED (R27 supersedes half of R21; R29 takes CW over from the coworker) (R12 supersedes R1's cap, R20 supersedes R2's 12), D1-D9 PROPOSED, still open: §7. VS1 built and live 2026-11-22. VS-P played 2026-11-22 (no ascension yet).** **PF1 done 2026-11-22 `6ed28a92`, PF2 done 2026-11-24 `4dc4de15`, PF3 done 2026-11-25 `690591eb`, PF4 done 2026-11-25 `b18a39cb`, PF5 done 2026-11-26 `f181a85b`, PF6 done 2026-11-30 `23966c1a`, every PO look passed (§11). PF1-PF3 live 2026-11-25 as `90fcab23`. PV1-PV3 of `plan-playtest-versions.md` done 2026-11-28. CW done 2026-12-05 `63ab1161`, the Bluff doubled and PO-tested 2026-12-06 (§11). SH done 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06 (§11). Next: VS3.** Open PO calls in §7. The plan is deliberately AGILE (R4): VS0,
 the feature audit, decides which fill chunks exist; §5 lists the fixed chunks and
 the candidate fills. VS-P needs no approval; VS0 starts once the plan is approved.
 
@@ -204,13 +204,24 @@ The two wolf quests can share kills; if they do, the total is 14,699 (still 14).
 - **R39 (2026-12-05) - Skill homes through existing NPCs and quests:** Revive at Lionett (6),
   Sanctuary at the Hermit (12), Onward on `crabs-in-the-hammocks`, Strong on `the-alpha-bear`,
   Taunt at Henrik (8); these close R25's two re-homes. Tough drops from the Bear (about 20 %),
-  which opens Barrier with Hardy.
+  which opens Barrier with Hardy. **Amended 2026-12-06 (SH):** Taunt stays a Rally Drummer
+  drop only (PO: "Drummers only"); Henrik teaches Vanish (8) instead.
 - **R40 (2026-12-05) - The Shaman is placed** beside R33's Dire Wolf pack in the Deep Woods:
   Recover 4, Summon Totem 5 and `dire-wolves-at-the-camp` come with him.
 - **R41 (2026-12-05) - No Lantern quest:** `the-lost-lamp` stays without a giver for now.
 - **R42 (2026-12-06) - The Bluff doubles:** after testing CW the PO asked for "an even
   denser area of bandits, roughly double, ideally in clumps, different types together":
   camps of 6 instead of 3, same centres (§5.5).
+- **R43 (2026-12-06) - The Emberkeeper loses Torch and his debug-world text:** the Torch row,
+  the news and directions branches go; every line is rewritten for the slice. His bandits
+  quest is "Bandits on the Bluff", level 13 [PLACEHOLDER].
+- **R44 (2026-12-06) - Eight Dire Wolves, the quest stays at 6:** a second pack of 4 north of
+  the main road, far from the road; the quest text points into the Deep Woods.
+- **R45 (2026-12-06) - Entangling Roots has two sources:** the nature trainer teaches it (11)
+  beside Grandfather Knot's turn-in; this supersedes that plan's sole-source rule (P4).
+- **R46 (2026-12-06) - Trainer placement and looks:** the Emberkeeper in the mage tower, the
+  nature trainer ("Druid of the Circle") by the library; PONETI busts for both and for the
+  Shaman.
 
 ## 3. Design
 
@@ -681,6 +692,9 @@ clearances. Ledger: §11 CW.
 1 skill · zone spawns (`world.json` + its generated copy in `backend/pkg/api/zones/`).
 
 ### 5.6 SH: skill homes and the city trainers (PO 2026-12-05, R36-R41)
+
+**Built 2026-12-06 (§11 SH).** The table is the design; where the build differs, R39's
+amendment and R43-R46 rule.
 
 **Census (2026-12-05, session scratchpad script; D2 makes it a tool).** Of 96 player skills
 about 30 are reachable in the slice. Not candidates: the test rigs (Omni ×3, Overcharge),
@@ -1244,3 +1258,36 @@ F35, F50, F51 and most of F48. Ours was one session plus a follow-up. The full b
   (`world.json` + its generated copy).
 
 **Verified** (the doubling, 2026-12-06): `-validate` 0 · Go 40 ok / 0 FAIL · vitest 2072/0 (AuraTiledConvert byte-stable after integral floats were written as integers) · `pf2-slice-world` 13/13 · boot 781 world spawns. The first vitest run was red 2/2072: three new spawns had integral coordinates, which Python writes as `-86.0` and the canonical serializer as `-86`. `pf2-slice-world`'s first run timed out at the join (it ran beside both suites); alone it passed. The 2026-12-05 build's tally is in §5.5.
+
+### SH - skill homes and the city trainers ✅ DONE 2026-12-06 `fc4167b2`, PO-tested locally 2026-12-06
+
+One session. Design §5.6, rulings R36-R41, R39 amended and R43-R46 added at the build.
+
+- **Trainers (R36-R38, R43, R46):** the Emberkeeper stands in the mage tower and teaches
+  Firebolt 8, Ignite 9, Fire Ward 11, Immolate 12, Fire Shield 13; Torch, Bind Elemental and
+  the debug-world branches are gone and his text is rewritten. The new Druid of the Circle
+  (id 141, Hermit art) stands by the Moon Pool beside the library: Lightning Strike 8,
+  Thorns 10, Entangling Roots 11, Blight 12, Nature's Swiftness 13. Busts E1 (Human_65),
+  D2 (Elf_06), S1 (Shaman_nb) for the Emberkeeper, the Druid and the Shaman.
+- **Quests:** `bandits-at-the-shrine` is "Bandits on the Bluff", level 12 → 13, 1337 XP
+  (half-level rule); `dire-wolves-at-the-camp` is "Two Dire Wolf Packs", still 6 kills.
+- **Wolves and the Shaman (R40, R44):** 4 Dire Wolves (10/11) north of the main road, 15-18
+  from any road, 8 in all; the Shaman at the end of the side road east of the first pack.
+  +7 world spawns (781 → 788), not the 3 the table planned.
+- **Skill homes (R39 amended):** Lionett Revive 6, Hermit Sanctuary 12, Henrik Vanish 8,
+  crabs turn-in Onward, alpha-bear turn-in Strong, Bear drops Tough 20 %. Taunt stays a
+  drummer drop. Nova Burst, Damage Burst and Fade already drop on the Bluff: not placed twice.
+- **Unplaced skills 25 → 17** (`docs/content-skill-inventory.md`); Bind Elemental joins them.
+- ⚑ **Combinations reachable: 3 of 11, not 4.** Barrier needs Hardy, whose only sources
+  (Alpha Boar, Elite Wolf) are outside the slice. VS3's power check should count 3.
+- ⚑ **Watch:** level 6-7 Wolves stand 6-9 from the Shaman, who teaches at 4-5.
+- **Finding:** a follower grant in a quest turn-in bundle is never spoken, so it may not
+  carry `stock` or `line`; the loader refuses it as an unknown field and the boot dies.
+- **Schema:** DB none · wire none · conf none · content +1 mob, 9 mobs + 2 quests edited ·
+  zone +7 spawns · lang en + de (German a draft).
+
+**Verified:** `-validate` 0 (world and debug) · Go 40 ok / 0 FAIL · vitest 2072/0 ·
+typecheck clean · TestLang ok · lang-status 0 missing · editor smoke 0 · boot 130 mobs,
+788 world spawns · `c2-kill-quests` 23/23 · `chunk3b-ii-conversation` 30/34, rewritten for
+the new teach list (the 4 reds are the Wanderer and TownCrier legs, unchanged by SH and
+flaky before it). Not run: `tools/tiled/verify.sh` (no Tiled here).
