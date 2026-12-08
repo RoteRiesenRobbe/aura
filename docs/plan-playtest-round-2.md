@@ -1,7 +1,8 @@
 # Plan: Playtest round 2: fixing what the PT-1206 playtest found
 
 **Status: APPROVED 2026-12-07 (designed 2026-12-06, planning session, PO in chat). R1-R4
-RULED (plus the slice plan's R75-R79, cited), D1-D9 approved, nothing built.** Open PO calls
+RULED (plus the slice plan's R75-R79, cited), D1-D9 approved, nothing built. RT1 walked
+through with the PO 2026-12-08: R5-R9 (D1 superseded, D2 struck, D3 sharpened).** Open PO calls
 in §7. Nine chunks (§5), ordered by severity (no playtest date, PO 2026-12-06); RT1 is next.
 
 **Owns:** every `docs/feedback.md` PT-1206 row whose door is "plan", except the rows another
@@ -66,18 +67,42 @@ every entrance uses E · **VS R79** levelling slows, the stone stays at 16 in ab
 - **R4 - Castbars are in round 2, last** (F64, F66): others' castbars with the spell's
   name, and a visible wind-up on the Big Spider's stun.
 
+**RT1 walkthrough (PO, 2026-12-08, choice prompts before the build):**
+
+- **R5 - F61: the leave-page confirm goes entirely** (amends D1). No `onbeforeunload` at
+  all; a closed tab leaves, and the saved character is there on the next join.
+- **R6 - F41 is not fixed in round 2** (strikes D2). The fade is presentation only (the
+  server moves the player at once; the client is blind about 0.4-3.4 s); no protection is
+  tied to a visual. Watch item until the event log shows where arrival hits happen.
+- **R7 - F24: names and markers are as visible as the token** (sharpens D3). In partial
+  darkness, where the token can be made out, its name, E and quest marks show in full;
+  only where the token cannot be seen at all are they hidden.
+- **R8 - F30: Remains draw no Focus bar**, the Signpost precedent (`Mobs.ts`
+  `hasHealthBar`, passages Q9: "nothing can hurt it, so a health bar only lies").
+- **R9 - F29/F59: repro first, then the root fix; keep digging inside RT1.** The PO's
+  screenshot (2026-12-06, outdoors by the Bears-at-the-Walls area) shows a "+88 XP"
+  floating text burned black and blurred into the world under the walls AND into the
+  minimap's fog of war. Other instances may not have been XP numbers (PO). Hypothesis, not
+  a finding: a Pixi `TexturePool` texture held by two users at once (Text returns its
+  canvas texture to the pool on destroy; filters borrow from the same pool).
+
 ## 3. Design
 
 ### D1 - The leave-page confirm never fires on a reload the game starts
+⚑ **Superseded by R5 (2026-12-08): the confirm is removed outright**, which covers every
+reload at once; the text below is the original design.
 The game's own reloads (ascension, language switch, account settings, the account flow)
 first drop the confirm, e.g. one `allowLeave()` that clears `onbeforeunload` and is called
 before every `location.reload()`. Fixes F61 at the root rather than for ascension alone.
 
 ### D2 - No damage during a passage transition
+⛔ **Struck by R6 (2026-12-08): not built.** Kept for the record.
 While a player's travel fade runs, the server treats them as not targetable (the same gate
 flight or GOD use, for the transition's ticks only). F41.
 
 ### D3 - Overhead badges draw above darkness
+⚑ **R7 (2026-12-08):** "above darkness" means fully readable wherever the token can be
+made out; where the token is unseen (full darkness), name and badges hide with it.
 The E badge and the quest marks render on a layer above the darkness overlay: if the NPC's
 token is visible at all, its badges are too (F24). Prerequisite for R78.
 
@@ -118,7 +143,7 @@ part (deploy Call the Flock) can go any time with a content deploy.
 
 | # | Chunk | Rows | Contents | Size | Schema |
 |---|---|---|---|---|---|
-| **RT1** | Critical bugs | F61, F41, F24, F29/F59, F30 | D1 leave-page; D2 no hits in transition; D3 badges above darkness; the wolf den's numbers in place of textures (repro first, Q5); Illias's full Focus bar | M | DB none · wire none · conf none · content maybe Illias |
+| **RT1** | Critical bugs | F61, F24, F29/F59, F30 | R5 remove the leave-page confirm; D3/R7 names and badges as visible as the token; R9 text burned into fog/darkness textures (repro first, root fix); R8 no Focus bar on Remains. (F41 out, R6) | M | DB none · wire none · conf none · content none |
 | **RT2** | Small bugs + credit | F22, F26, F40, F52/F55, F49, S7 | White icon background after right click; leaves over the character; the church entrance offset; widescreen squish (repro, Q6); helper quest credit (VS R75, cause first); chat rate limit [PLACEHOLDER 3 lines / 5 s] | M | DB none · wire none · conf +1 optional (chat limit) · zone 1 move |
 | **RT3** | Balance | F46/S2, F28, F42, F58 | D6 XP cut (simharness, guardrails updated); D7 respawn grace + low-level aggro radius; the Warlord's dot removed | M | DB none · wire none · conf +1 optional (grace) · content XP + aggro + 1 skill |
 | **RT4** | Onboarding + campfires | F50, F35, F53, F27, F51, F19/F44 | D4 nearest-fire respawn; D5 auto-equip + unslot; in-combat tooltip (game tooltip); the lamp's drawback made visible; the bind question (Q3) | M | DB none · wire none · conf none · lang |
@@ -129,9 +154,9 @@ part (deploy Call the Flock) can go any time with a content deploy.
 | **RT9** | Castbars | F66, F64 | D9: others' castbars with names; the spider stun's wind-up | M-L | DB none · wire +cast fields on actors · conf none · content 1 cast time |
 
 **In-game (PO), per chunk:**
-- RT1: ascend on a live-like build without `&develop`, the heir plays straight on; walk
-  into a cave next to a mob, no damage during the fade; E badge visible in a half-dark cave;
-  the wolf den shows no numbers.
+- RT1: ascend on a live-like build without `&develop`, no browser prompt, the heir plays
+  straight on; in a half-dark cave an NPC's name and E show in full, in a fully dark spot
+  neither does; Illias has no bar; the R9 repro no longer burns text into fog or darkness.
 - RT2: right-click icons stay clean; walk under trees; the church stairs line up; a helper
   gets credit; spam a chat line.
 - RT3: a fresh character's pace to 10 feels slower; a respawn next to you does not attack;
@@ -143,12 +168,13 @@ part (deploy Call the Flock) can go any time with a content deploy.
 
 ## 6. Test strategy
 
-- **Go red first:** D2 (a hit during the fade ticks lands 0, the tick after lands), D4
+- **Go red first:** D4
   (nearest of three discovered fires, placed camp ignored, none discovered falls back to the
   start), D5 (learn with a free slot equips, full slots do not, unslot empties), D7 (grace
   boundary ticks; a hit ends it), R75's credit case once its cause is known.
-- **vitest:** D1 (every game-started reload clears the confirm; a completeness pin over
-  `location.reload` call sites), D3 layer order.
+- **vitest:** R5 (no `onbeforeunload` handler is installed), D3/R7 (badge and name follow
+  the token's visibility: shown in partial darkness, hidden in full), R8 (Remains has no
+  bar); R9's pin follows its cause.
 - **Content tests** derive, never hardcode: the Warlord's skills carry no `dot_aura`; every
   friendly NPC has a one-liner; low-level species' aggro radius ≤ the D7 cap.
 - **simharness** for D6 (time to 16 on the slice route) with `guardrail_test.go` updated
@@ -165,7 +191,7 @@ part (deploy Call the Flock) can go any time with a content deploy.
 - **Q3 - With VS R76, is a bind still needed?** Proposed: binding keeps Fly/HOME only, and
   no bind quest (F44) is built; the onboarding explains placed vs permanent fires (F19).
 - **Q4 - D7's numbers:** grace 5 s, low-level = level ≤ 5, radius cap 1.5 [PLACEHOLDER].
-- **Q5 - F29/F59:** where exactly, and a screenshot? (The wolf den; "sometimes" elsewhere.)
+- ~~**Q5 - F29/F59:** where exactly, and a screenshot?~~ Answered 2026-12-08 (R9).
 - **Q6 - F52/F55:** which screen size and browser showed the squish?
 - **Q7 - F48:** where were mobs stuck? (Or wait for the event log.)
 - **Q8 - VS R78:** who tells the passages owner, and does their plan change or this one?

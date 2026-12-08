@@ -75,7 +75,7 @@ Standing rules:
 | 2026-12-06 | PT-1206 F26 [Bug, Art] | Wrong layering: some leaves draw over the character. | proposed → plan (bug); → plan: `plan-playtest-round-2.md` RT2 |
 | 2026-12-06 | PT-1206 F27 [Onboarding, UI] | The in-combat state has no tooltip and is not explained. | proposed → plan (UI, game tooltip); → plan: `plan-playtest-round-2.md` RT4 |
 | 2026-12-06 | PT-1206 F28 [Balance] | A respawned mob should wait longer before aggroing when not attacked, so a respawn does not cause a death. | proposed → plan (balance); → plan: `plan-playtest-round-2.md` RT3 |
-| 2026-12-06 | PT-1206 F29 [Bug, World] | The wolf den is broken: numbers show in the world, probably replacing textures. Same as F59. | proposed → plan (bug, high); → plan: `plan-playtest-round-2.md` RT1 |
+| 2026-12-06 | PT-1206 F29 [Bug, World] | The wolf den is broken: numbers show in the world, probably replacing textures. Same as F59. | proposed → plan (bug, high); → plan: `plan-playtest-round-2.md` RT1; 2026-12-08: the PO's screenshot shows a "+88 XP" floating text burned into the world and the minimap fog (R9). |
 | 2026-12-06 | PT-1206 F30 [Bug] | "Illias", the dead man, shows a full Focus bar. | proposed → plan (bug); `fallen-traveller.json`; → plan: `plan-playtest-round-2.md` RT1 |
 | 2026-12-06 | PT-1206 F31 [Art] | Dead bodies need their own assets. | proposed → plan (art); see appearance D46 (the skull repack); → plan: `plan-appearance.md D46` (cited in `plan-playtest-round-2.md` §1.2) |
 | 2026-12-06 | PT-1206 F32 [Quests, Words] | Every friendly NPC should have a one-liner interaction. | proposed → plan (words pass); → plan: `plan-playtest-round-2.md` RT5 |
@@ -87,7 +87,7 @@ Standing rules:
 | 2026-12-06 | PT-1206 F38 [UI] | Summons: players want to know how long they last. | proposed → plan (UI); → plan: `plan-playtest-round-2.md` RT6 |
 | 2026-12-06 | PT-1206 F39 [Art] | The "Summon Companion" icon should be the dog you summon. | proposed → plan (icon pass); → plan: `plan-playtest-round-2.md` RT7 |
 | 2026-12-06 | PT-1206 F40 [Bug, World] | The church's underground entrance is offset, too far in front of the entrance. | proposed → plan (bug, zone); → plan: `plan-playtest-round-2.md` RT2 |
-| 2026-12-06 | PT-1206 F41 [Bug] | You can be attacked during the black-screen transition into the underground or another place. | proposed → plan (bug); → plan: `plan-playtest-round-2.md` RT1 |
+| 2026-12-06 | PT-1206 F41 [Bug] | You can be attacked during the black-screen transition into the underground or another place. | proposed → plan (bug); → ruled 2026-12-08 (PO, R6): not fixed in round 2, the fade is presentation only; watch item until the event log shows where arrival hits happen |
 | 2026-12-06 | PT-1206 F42 [Balance] | Low-level mobs should have a smaller aggro range. | proposed → plan (balance); → plan: `plan-playtest-round-2.md` RT3 |
 | 2026-12-06 | PT-1206 F43 [UI] | Spellbook: you cannot see what is equipped, and must page through to find the skills you want to level. | proposed → plan (spellbook pass); see F7, F53; → plan: `plan-playtest-round-2.md` RT6 |
 | 2026-12-06 | PT-1206 F44 [Onboarding, Quests] | Binding to the first campfire was not intuitive; some never got it. Maybe explain it in a quest. | proposed → plan (onboarding); evidence S5; → plan: `plan-playtest-round-2.md` RT4 (Q3) |
