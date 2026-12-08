@@ -18,6 +18,7 @@ import {authoredLightColor, lightTint, ownLightTint, WHITE_LIGHT} from './LightC
 import {fadeStops, LightShape, normalizeShape} from './LightShape';
 import {advanceEase, aimColor, aimRadius, drawnColor, gone, leave, LightEase, newEase, revive} from './LightEase';
 import {flicker as flickerMultipliers} from './LightFlicker';
+import {swallowsLabels} from './LabelDarkness';
 
 /**
  * Darkness overlay (atmosphere & recovery chunk 3).
@@ -683,8 +684,9 @@ function removeLight(id: gameObjectId, light: LightSource) {
 }
 
 /**
- * Is this world-px point swallowed by the darkness — inside an authored dark
- * area and reached by no light? Used by the overlays that render ABOVE the
+ * Is this world-px point swallowed by the darkness — inside a FULLY dark
+ * area (swallowsLabels, R7: partial darkness never hides a label) and reached
+ * by no light? Used by the overlays that render ABOVE the
  * darkness layer and would otherwise stay fully lit inside a black area
  * (mob name plates). Vision in the dark is the light role's job (GDD §6.5
  * "spotting targets"), and a readable plate over an invisible mob hands that
@@ -728,7 +730,8 @@ function inAnyCircle(x: number, y: number, circles: Circle[]): boolean {
 }
 
 /**
- * Is this world-px point swallowed by an authored atmosphere?
+ * Is this world-px point swallowed by an authored atmosphere? Only a FULLY
+ * dark one swallows (swallowsLabels, R7).
  *
  * ⭐ NO NEW GEOMETRY CODE. `resolveIn` already walks a shape list backwards and
  * answers "the last shape containing this point whose profile declares the
@@ -766,7 +769,8 @@ function inDarkness(x: number, y: number): boolean {
     if (Clearings.clearsAt('darkness', {x, y}, Clearings.loadedClearings())) {
         return false;
     }
-    return resolveIn('darkness', {x, y}, shapes, ATMOSPHERE_PROFILES) > 0;
+    // Full darkness only (R7): Gloom and Canopy dim the token, never hide it.
+    return swallowsLabels(resolveIn('darkness', {x, y}, shapes, ATMOSPHERE_PROFILES));
 }
 
 function clear() {

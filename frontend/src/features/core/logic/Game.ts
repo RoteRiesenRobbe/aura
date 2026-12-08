@@ -46,11 +46,11 @@ import * as Clearings from '../../atmospheres/logic/Clearings';
 import * as RegionPaint from '../../regions/logic/RegionPaint';
 import * as Motes from '../../atmospheres/logic/Motes';
 import {GameState, IGame, IGameLayers} from './IGame';
+import {exemptPooledTexturesFromGc} from './PooledTextureGc';
 import {gameObjectId} from '../../common/logic/Types';
 import {setGrayKnobs} from '../../../client-data/Mobs';
 import {IBackend} from '../../backend/logic/IBackend';
 import {
-    BackendValidTokenEvent,
     BeforeDeathEvent,
     GameLateSetupEvent,
     GamePlayingEvent,
@@ -192,6 +192,9 @@ export class Game implements IGame {
     }
 
     constructor() {
+        // Before any texture exists: pooled textures are never collected
+        // (R9, F29: stale text burned into terrain masks).
+        exemptPooledTexturesFromGc();
         this.application = new Application();
 
         // noinspection JSIgnoredPromiseFromCall
@@ -561,26 +564,9 @@ export class Game implements IGame {
         Music.setup(this);
         ExitAreas.setup(this);
 
-        /*
-         * https://trello.com/c/aq5lqJB7/289-schutz-gegen-versehentliches-verlassen-des-spiels
-         */
-        window.onbeforeunload = (event: BeforeUnloadEvent) => {
-            // Only ask for confirmation if the user is in-game
-            if (this.state !== GameState.PLAYING) {
-                return;
-            }
-
-            // Don't bother developers with confirmations
-            if (developEnabled) {
-                return;
-            }
-
-            let dialogText = 'Do you want to leave this game? You\'re progress will be lost.';
-            event.preventDefault();
-            // noinspection JSDeprecatedSymbols
-            event.returnValue = dialogText;
-            return dialogText;
-        };
+        // No leave-page confirm (plan-playtest-round-2.md R5, F61): it also
+        // fired on the game's own reloads and locked heirs out after an
+        // ascension. Characters are saved server-side; LeavePage.test.ts pins it.
 
         Promise.all(setupPromises).then(() => {
             GameLateSetupEvent.trigger(this);
@@ -1081,9 +1067,3 @@ UserInteraceDomReadyEvent.subscribe(() => {
  * Make sure the body can be focused.
  */
 document.body.tabIndex = 0;
-
-
-let developEnabled = false;
-BackendValidTokenEvent.subscribe(function () {
-    developEnabled = true;
-});

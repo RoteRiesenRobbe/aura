@@ -10,6 +10,10 @@ since have been closed. The authoritative full ledgers remain the plan-doc
 
 Entries are in the order they appeared (newest first, as of 2026-08-03).
 
+*(2026-12-08, the RT1 wrap: the VERTICAL SLICE VS4 entry fell off the cap of three and moved here verbatim.)*
+
+- **Prior: VERTICAL SLICE VS4, the power check (R54-R61)** ✅ DONE 2026-12-06 `d48799bd` + `46c96318`, LIVE as `ee6ec611` (ledger: `docs/plan-vertical-slice.md` §11 VS4): the city stone's catalog held against parity (§5.7), Lantern off it (R55); one fill, VS-F1. Finding: after an ascension `window.game.character` is the ancestor until the heir arrives. **Schema: DB none · wire none · conf none · content 1 reward list.**
+
 *(2026-12-06, the VS-F1 wrap: the VERTICAL SLICE VS3 entry fell off the cap of three and moved here verbatim.)*
 
 - **Prior: VERTICAL SLICE VS2, the borders (simplified, R51-R53)** ✅ DONE 2026-12-06 `32704d6a`, PO-tested locally 2026-12-06, DEPLOYED LIVE 2026-12-06 as `ee6ec611` (ledger: `docs/plan-vertical-slice.md` §11 VS2): a talking sign `PlaytestBorder` (Signpost art, radius 1.0) on the far side of the six crossings out of the slice (four roads, a treeline gap the PO found, Grimwatch's tunnel arrival); it calls out on approach, talks on E, blocks nothing; Brackenfold stays open (R53). Finding: a road scan misses gaps in blocking structures; only Sorrowfen's south edge was scanned for them. **Schema: DB none · wire none · conf none · content +1 mob · zone +6 spawns · lang en+de.** Verified: `-validate` 0 · Go 40 ok / 0 FAIL · vitest 2072/0 · `vs2-playtest-border` 11/12 ×2 (a different timing miss each run).

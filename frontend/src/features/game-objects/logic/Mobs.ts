@@ -775,6 +775,13 @@ export class Remains extends Mob {
     constructor(id: number, x: number, y: number) {
         super(id, Game.layers.mobs.turnip, x, y, maxSize('remains'), Remains.svg);
     }
+
+    // A dead body you talk to (Illias, the dead carter): nothing can hurt it,
+    // so a full Focus bar only lies - the Signpost precedent
+    // (plan-playtest-round-2.md R8, F30).
+    protected override hasHealthBar(): boolean {
+        return false;
+    }
 }
 
 // noinspection JSIgnoredPromiseFromCall

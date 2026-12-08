@@ -1,9 +1,10 @@
 # Plan: Playtest round 2: fixing what the PT-1206 playtest found
 
 **Status: APPROVED 2026-12-07 (designed 2026-12-06, planning session, PO in chat). R1-R4
-RULED (plus the slice plan's R75-R79, cited), D1-D9 approved, nothing built. RT1 walked
-through with the PO 2026-12-08: R5-R9 (D1 superseded, D2 struck, D3 sharpened).** Open PO calls
-in §7. Nine chunks (§5), ordered by severity (no playtest date, PO 2026-12-06); RT1 is next.
+RULED (plus the slice plan's R75-R79, cited), D1-D9 approved. RT1 walked
+through with the PO 2026-12-08: R5-R10 (D1 superseded, D2 struck, D3 sharpened). RT1 DONE
+2026-12-08 (§11); next RT2.** Open PO calls
+in §7. Nine chunks (§5), ordered by severity (no playtest date, PO 2026-12-06); RT1 done, RT2 next.
 
 **Owns:** every `docs/feedback.md` PT-1206 row whose door is "plan", except the rows another
 plan owns (§1.2). **Builds on:** `plan-vertical-slice.md` R75-R79 (the debrief rulings),
@@ -82,9 +83,13 @@ every entrance uses E · **VS R79** levelling slows, the stone stays at 16 in ab
 - **R9 - F29/F59: repro first, then the root fix; keep digging inside RT1.** The PO's
   screenshot (2026-12-06, outdoors by the Bears-at-the-Walls area) shows a "+88 XP"
   floating text burned black and blurred into the world under the walls AND into the
-  minimap's fog of war. Other instances may not have been XP numbers (PO). Hypothesis, not
-  a finding: a Pixi `TexturePool` texture held by two users at once (Text returns its
-  canvas texture to the pool on destroy; filters borrow from the same pool).
+  minimap's fog of war. Other instances may not have been XP numbers (PO). ⚑ Corrected at
+  RT1 (2026-12-08): the carrier is the Pit's terrain BLEND MASK (black, no texture), not a
+  fog or darkness texture; the cause is Pixi 8.4's texture GC on pooled textures (§11 RT1).
+- **R10 - F29's fix exempts pooled textures from the GC only** (PO 2026-12-08, after an
+  adversarial look): not the whole GC off (up to ~170 MB of ground + icon textures would
+  stay resident, a phone risk), not a Pixi upgrade inside RT1 (its own chunk if wanted).
+  F29/F59 stay a watch item until the next playtest shows clean ground.
 
 ## 3. Design
 
@@ -173,8 +178,9 @@ part (deploy Call the Flock) can go any time with a content deploy.
   start), D5 (learn with a free slot equips, full slots do not, unslot empties), D7 (grace
   boundary ticks; a hit ends it), R75's credit case once its cause is known.
 - **vitest:** R5 (no `onbeforeunload` handler is installed), D3/R7 (badge and name follow
-  the token's visibility: shown in partial darkness, hidden in full), R8 (Remains has no
-  bar); R9's pin follows its cause.
+  the token's visibility: shown in partial darkness, hidden in full), R10 (a pooled texture
+  is never collectable). ⚑ R8 has no vitest pin: a `Mob` needs a live `Game`, which jsdom
+  cannot build (the Signpost precedent has none either); `rt1-checks.mjs` shoots it.
 - **Content tests** derive, never hardcode: the Warlord's skills carry no `dot_aura`; every
   friendly NPC has a one-liner; low-level species' aggro radius ≤ the D7 cap.
 - **simharness** for D6 (time to 16 on the slice route) with `guardrail_test.go` updated
@@ -238,4 +244,62 @@ part (deploy Call the Flock) can go any time with a content deploy.
 
 ## 11. Chunk ledgers
 
-(none yet)
+### RT1 - Critical bugs ✅ DONE 2026-12-08 `[uncommitted]`, not deployed
+
+**Rulings:** R5-R10 (PO walkthrough by choice prompts before the build, then R10 after an
+adversarial look at the first F29 fix). D1 superseded (R5), D2 struck (R6, F41 is a watch
+item), D3 sharpened (R7).
+
+**Built (frontend only):**
+- **R5 (F61):** the leave-page confirm is gone (`Game.ts`, with the dead `developEnabled`
+  flag and its import). `LeavePage.test.ts` scans every client source for `beforeunload`.
+- **R7 (F24):** `LabelDarkness.swallowsLabels` (full darkness only, `>= 1`) replaces
+  `inDarkness`'s `> 0`; it is the one test behind `isHidden`, so names, E badges, quest
+  marks AND floating numbers now show in partial darkness (Gloom 0.55, Canopy 0.35, Storm
+  Sky 0.28). The authored dark circles already counted only their black core. Every cave
+  exit door in the kobold cave, wolf den, spider den and barn stands in Gloom: those were
+  F24's venues (no conversant stands in a dark atmosphere).
+- **R8 (F30):** `Remains.hasHealthBar()` returns false, the Signpost precedent: Illias and
+  the dead carter (the only two Remains) keep name and E, lose the bar.
+- **R10 (F29/F59):** `PooledTextureGc.exemptPooledTexturesFromGc()`, installed first thing in
+  `Game`'s constructor, wraps `TexturePool.createTexture` so every pooled texture is
+  `autoGarbageCollect: false` (Pixi 8.7 did the same upstream, PR #11222, "horrible weird
+  bugs"). Delete it with the Pixi upgrade.
+
+**F29's cause (reproduced):** in 8.4.1 only pooled textures and loaded images
+(`ImageSource`) are collectable, and the GC is the only caller of `unload()`. A pooled
+texture is a filter's render target (the render-target cache keeps a framebuffer on its GPU
+texture G1), then a Text's canvas texture; idle a minute, the GC unloads it; the Text
+re-uploads into a NEW GPU texture G2; returned to the pool, a terrain bake's blur takes it:
+it draws the silhouette into G1 through the cached framebuffer (`RenderTargetSystem` drops
+it on `destroy` only, never `unload`) and samples G2, the stale text. The mask becomes
+blurred text with no shape: the PO's "+88 XP" where the Pit's black should be, in the world
+and the minimap (both bake at once). Ruled out: a WebGL context loss (the PO's shot has no
+"context lost" banner, which persists; a forced loss re-bakes the world masks correctly),
+the GC on render textures (no `resource`, never collected), stale filter input (bound with
+clear), the 8.13.1 double-return bug (8.4.1 returns text textures on one path only).
+
+**Verified:**
+- vitest 2080/2080 (+6: LeavePage 1, LabelDarkness 3, PooledTextureGc 2), typecheck clean. Red-first: LabelDarkness fails 1/3 on the old `> 0`;
+  PooledTextureGc fails 2/2 with the guard a no-op; LeavePage failed on the old handler.
+- `f29-pit-mask.mjs MODE=gc` (new; GC compressed to frames, every one of 186 blend masks read
+  back against a clean bake; needs a temporary `window.__f29` hook, see its header): GC on
+  21 masks changed ×2, GC off 0 ×2; whole GC off 0, `GC=force` on it 21; the shipped guard
+  with `GC=force` 0 ×4 (9-27 other textures still unloaded, 0 stale targets). One guard run
+  logged a page error the output filter cut; the next three logged none.
+- `rt1-checks.mjs` (new): R5 2/2 on a live-like page (no `&develop`, no token: no handler,
+  closing asks nothing); shots: Illias with name + E, no bar; the wolf den door's E in Gloom
+  at 1.2 u (outside the 0.33 u own light), and with the old rule rebuilt the same shot shows
+  the door with NO E.
+- Harness gate: `chunk3b-interact` 9/14 at RT1, 8/14 at HEAD (stash + rebuild, the same five
+  badge/verb legs red plus a flaky R leg): pre-existing. `filler-batch` 1 red = known leg 1
+  (its own parse: "did NOT empty the pool, got Focus 0/100"). `l6-light-ease` throws before
+  joining (`zone.darkAreas` no longer exists): venue rot, independent of RT1.
+
+**Findings for later (not built):** after a WebGL context loss the minimap stays black
+(only the world's masks are re-baked); Pixi 8.4.1 → 8.23 would carry this fix and
+Text-after-context-loss regeneration (8.21), but changes BlurFilter's look (8.17, `legacy`).
+F29/F59 is closed for the reproduced mechanism, not proven for the field: watch the next
+playtest (a context loss there is the other path to look at).
+
+**Schema:** DB none · wire none · conf none · content none.
