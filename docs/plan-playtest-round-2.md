@@ -244,7 +244,7 @@ part (deploy Call the Flock) can go any time with a content deploy.
 
 ## 11. Chunk ledgers
 
-### RT1 - Critical bugs ✅ DONE 2026-12-08 `[uncommitted]`, not deployed
+### RT1 - Critical bugs ✅ DONE 2026-12-08 `23db335f`, not deployed
 
 **Rulings:** R5-R10 (PO walkthrough by choice prompts before the build, then R10 after an
 adversarial look at the first F29 fix). D1 superseded (R5), D2 struck (R6, F41 is a watch
