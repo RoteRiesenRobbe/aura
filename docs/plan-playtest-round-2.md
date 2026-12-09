@@ -3,7 +3,8 @@
 **Status: APPROVED 2026-12-07 (designed 2026-12-06, planning session, PO in chat). R1-R4
 RULED (plus the slice plan's R75-R79, cited), D1-D9 approved. RT1 walked
 through with the PO 2026-12-08: R5-R10 (D1 superseded, D2 struck, D3 sharpened). RT1 DONE
-2026-12-08 (§11); next RT2.** Open PO calls
+2026-12-08 (§11). RT2 walked through with the PO 2026-12-09: R11-R16 (S7 leaves the plan);
+next RT2.** Open PO calls
 in §7. Nine chunks (§5), ordered by severity (no playtest date, PO 2026-12-06); RT1 done, RT2 next.
 
 **Owns:** every `docs/feedback.md` PT-1206 row whose door is "plan", except the rows another
@@ -11,8 +12,8 @@ plan owns (§1.2). **Builds on:** `plan-vertical-slice.md` R75-R79 (the debrief 
 §5.3 (round 1, the same pattern). **Amends:** VS R66 (narrowed by VS R77), the campfire
 traits respawn rule (VS R76), the passages plan's touch areas (VS R78).
 **Schema (as designed):** DB none · wire +cast fields on other actors (RT9 only) · conf
-+2-3 optional keys [PLACEHOLDER] · content edits (skills, mobs, quests, one new NPC) · zone
-edits (RT5, RT8) · lang en+de.
++1-2 optional keys [PLACEHOLDER] · content edits (skills, mobs, quests, one new NPC) · zone
+edits (RT2, RT5, RT8) · lang en+de.
 
 ⚑ Line references pinned 2026-12-06 at `fe6380e5` (main); re-verify before relying on them.
 
@@ -91,6 +92,41 @@ every entrance uses E · **VS R79** levelling slows, the stone stays at 16 in ab
   stay resident, a phone risk), not a Pixi upgrade inside RT1 (its own chunk if wanted).
   F29/F59 stay a watch item until the next playtest shows clean ground.
 
+**RT2 walkthrough (PO, 2026-12-09, choice prompts before the build; code facts pinned at
+`6186337a`):**
+
+- **R11 - F22: repro first, then fix.** Nothing in the client paints a white icon
+  background; the suspect is a `:focus`/`:active` state a right click leaves behind
+  (`resetFocus()` runs on a left `click` only, `Game.ts:547`). Right-click every icon
+  surface in a real browser (action bar, spellbook, loadout, buff tray, HUD tiles), fix the
+  state that sticks, pin it in vitest.
+- **R12 - F26 is about walk-over props drawn over the character, not trees.** Trees stay
+  above players by design (`Game.ts:464`). A prop's draw layer is per placement; only
+  `props.underfoot` draws below characters. Every walk-over placement moves into
+  `props.underfoot` in the zone files (data only, no code): BerryBush 5, Bush 65, Bedroll 9,
+  BrokenCrate 13, BrokenFence 4, Stretcher 4, RubbishHeap 4, Chains 5, Fish 3,
+  WreckDebris 2, GraveMound 1, Remains 1 (counts across all zones, 2026-12-09). What you
+  walk UNDER stays above: LazaretTent, LeanTo, SlumTent, roofs, CaveMouth, CemeteryGate. The
+  same edit moves the blocking props stray on the canopy layer back to `default`: Barrel 2,
+  Boulder 2, SackPile 1, Rowboat 1. New placements are the author's call (a line in the
+  content manual), no enforcement.
+- **R13 - F40 is the Mausoleum's stairs.** The hidden `stairs-down` exit in `city-hub`
+  (-7.6, -7, to `tunnel-east`) sits about 0.7 m in front of the Mausoleum's edge (body 4x3
+  at -7.6, -9.2); it moves flush against the door. Not the CryptEntrance placeholder.
+- **R14 - F49 (VS R75): cause first, then a narrow fix.** Quest credit and kill XP are one
+  rule (`mob.go` `forEachCredited`: hitters, healers of a hitter within 10 s, active-aura
+  presence within 8 m). A red Go test per suspected gap (a buff-only helper, a heal older
+  than 10 s, a mob that regenerates before it dies and wipes `participants`); fix only what
+  is a bug, keep the rule's shape, XP and quest credit stay one rule.
+- **R15 - F52/F55: an aspect audit.** Nothing scales x and y differently by screen size
+  (uniform zoom, 18 m width cap); squish can only come from a prop sprite whose baked aspect
+  differs from its body (`Props.ts:207`). A content test compares every prop's sprite aspect
+  with its body, the mismatches are fixed, the flagged ones are looked at in the walk.
+  Ultrawide (wider than the 18 m cap) stays out. Answers Q6.
+- **R16 - S7 (chat spam) leaves round 2**, sender logging included: parked until a full
+  list of "chat protection" features is drawn up. The event log (E1) records chat with its
+  sender anyway. Answers Q9.
+
 ## 3. Design
 
 ### D1 - The leave-page confirm never fires on a reload the game starts
@@ -149,7 +185,7 @@ part (deploy Call the Flock) can go any time with a content deploy.
 | # | Chunk | Rows | Contents | Size | Schema |
 |---|---|---|---|---|---|
 | **RT1** | Critical bugs | F61, F24, F29/F59, F30 | R5 remove the leave-page confirm; D3/R7 names and badges as visible as the token; R9 text burned into fog/darkness textures (repro first, root fix); R8 no Focus bar on Remains. (F41 out, R6) | M | DB none · wire none · conf none · content none |
-| **RT2** | Small bugs + credit | F22, F26, F40, F52/F55, F49, S7 | White icon background after right click; leaves over the character; the church entrance offset; widescreen squish (repro, Q6); helper quest credit (VS R75, cause first); chat rate limit [PLACEHOLDER 3 lines / 5 s] | M | DB none · wire none · conf +1 optional (chat limit) · zone 1 move |
+| **RT2** | Small bugs + credit | F22, F26, F40, F52/F55, F49 | R11 white icon background after right click (repro first); R12 walk-over props below characters (~116 placements to underfoot, 6 canopy strays to default); R13 the Mausoleum stairs flush; R15 prop aspect audit; R14 helper quest credit (VS R75, cause first). S7 out (R16) | M | DB none · wire none · conf none · zone layer moves + 1 exit move |
 | **RT3** | Balance | F46/S2, F28, F42, F58 | D6 XP cut (simharness, guardrails updated); D7 respawn grace + low-level aggro radius; the Warlord's dot removed | M | DB none · wire none · conf +1 optional (grace) · content XP + aggro + 1 skill |
 | **RT4** | Onboarding + campfires | F50, F35, F53, F27, F51, F19/F44 | D4 nearest-fire respawn; D5 auto-equip + unslot; in-combat tooltip (game tooltip); the lamp's drawback made visible; the bind question (Q3) | M | DB none · wire none · conf none · lang |
 | **RT5** | Words + quests | F8, F34, F57, F62, F5, F16, F36, F37, F32, F65, F14 | Fokus; "All Focus cost:"; "Restock at a campfire"; flavour names (First Aid → Healing Tea, ids unchanged); Henrik split + fewer options; breadcrumbs to the city and the Sorrowfen; one-liners for every friendly NPC; a heal teacher in the church; deploy Call the Flock | M-L | DB none · wire none · conf none · content +1 NPC +1 quest · zone +1 spawn · lang en+de |
@@ -162,8 +198,9 @@ part (deploy Call the Flock) can go any time with a content deploy.
 - RT1: ascend on a live-like build without `&develop`, no browser prompt, the heir plays
   straight on; in a half-dark cave an NPC's name and E show in full, in a fully dark spot
   neither does; Illias has no bar; the R9 repro no longer burns text into fog or darkness.
-- RT2: right-click icons stay clean; walk under trees; the church stairs line up; a helper
-  gets credit; spam a chat line.
+- RT2: right-click icons stay clean; walk over bushes and floor clutter, still behind trees
+  and under tents; the Mausoleum stairs line up; a helper gets credit; the flagged props
+  look unsquished.
 - RT3: a fresh character's pace to 10 feels slower; a respawn next to you does not attack;
   the Warlord fight without the dot.
 - RT4: die far from your bind, wake at the nearest fire; reach 5, Discipline is slotted;
@@ -198,10 +235,12 @@ part (deploy Call the Flock) can go any time with a content deploy.
   no bind quest (F44) is built; the onboarding explains placed vs permanent fires (F19).
 - **Q4 - D7's numbers:** grace 5 s, low-level = level ≤ 5, radius cap 1.5 [PLACEHOLDER].
 - ~~**Q5 - F29/F59:** where exactly, and a screenshot?~~ Answered 2026-12-08 (R9).
-- **Q6 - F52/F55:** which screen size and browser showed the squish?
+- ~~**Q6 - F52/F55:** which screen size and browser showed the squish?~~ Answered
+  2026-12-09 (R15: an aspect audit, no screen repro).
 - **Q7 - F48:** where were mobs stuck? (Or wait for the event log.)
 - **Q8 - VS R78:** who tells the passages owner, and does their plan change or this one?
-- **Q9 - S7:** the chat limit's numbers, and a mute for the PO?
+- ~~**Q9 - S7:** the chat limit's numbers, and a mute for the PO?~~ Answered 2026-12-09
+  (R16: S7 leaves round 2 for a chat protection list).
 
 ## 8. Landmines
 
@@ -228,7 +267,7 @@ part (deploy Call the Flock) can go any time with a content deploy.
 - **DB:** none in any chunk (loadout, campfires and quest ledger tables already exist).
 - **Wire:** none in RT1-RT8 (RT6 may add a summon expiry, decided at build); RT9 adds cast
   progress + skill id on other actors.
-- **Conf:** up to 3 optional keys (chat limit, respawn grace, maybe the cast-time default),
+- **Conf:** up to 2 optional keys (respawn grace, maybe the cast-time default; the chat limit left with R16),
   all [PLACEHOLDER].
 - **Content:** skills (Warlord, spider cast time), mobs (aggro radii, token sizes, a heal
   teacher), quests (Henrik's step, breadcrumbs), icon keys.

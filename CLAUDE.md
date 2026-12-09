@@ -27,7 +27,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **⭐ FEEDBACK SURVEY: DESIGNED 2026-12-06, approval owed, nothing built; one chunk FS1** (`docs/plan-feedback-survey.md`, R1-R5): a settings-panel survey (scale 1-5 + text, client-side question list, survey id); `POST /api/feedback` appends JSONL beside the bug report file. Not for the playtest. **Schema: DB none · wire none · conf none · lang +~19.**
 
-- **⭐ PLAYTEST ROUND 2: RT1 DONE 2026-12-08; ⭐ NEXT: RT2, then RT3-RT9 by severity** (`docs/plan-playtest-round-2.md`, Q1-Q9 open): F41 + F29/F59 are watch items for the next playtest; unruled: a Pixi upgrade, the minimap re-bake after a context loss. **Schema: DB none · wire RT9 only · conf ≤3 optional keys · content + zone edits · lang en+de.**
+- **⭐ PLAYTEST ROUND 2: RT1 DONE 2026-12-08; ⭐ NEXT: RT2 (walked through 2026-12-09, R11-R16; S7 chat parked for a chat protection list), then RT3-RT9 by severity** (`docs/plan-playtest-round-2.md`, Q1-Q4 + Q7-Q8 open): F41 + F29/F59 are watch items for the next playtest; unruled: a Pixi upgrade, the minimap re-bake after a context loss. **Schema: DB none · wire RT9 only · conf ≤2 optional keys · content + zone edits · lang en+de.**
 
 - **⭐ EVENT LOG: DESIGNED 2026-12-06, approval owed, nothing built; chunks E1-E2** (`docs/plan-event-log.md`, R1): one JSON line per gameplay event (kills with credited XP, level-ups, deaths with killer and place, quests, chat and cheats with sender, sessions, heartbeat) in a daily `events-*.jsonl` beside the bug reports, written off the tick; answers PT-1206 S8. E1 proposed before the next playtest. **Schema: DB none · wire none · conf +1 optional key · content none.**
 
