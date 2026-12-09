@@ -2431,6 +2431,106 @@
             "y": 9.17,
             "rotation": 3.109,
             "scale": 0.533
+          },
+          {
+            "type": "BrokenFence",
+            "x": -195.38,
+            "y": -2.87,
+            "rotation": 0,
+            "scale": 0.833
+          },
+          {
+            "type": "BrokenFence",
+            "x": -195.03,
+            "y": 31.29,
+            "rotation": 0,
+            "scale": 0.833
+          },
+          {
+            "type": "BrokenCrate",
+            "x": -194.65,
+            "y": 27.71,
+            "rotation": 5.865
+          },
+          {
+            "type": "BrokenCrate",
+            "x": -196.08,
+            "y": 34.18,
+            "rotation": 0.641
+          },
+          {
+            "type": "BrokenCrate",
+            "x": -201.36,
+            "y": 35.27,
+            "rotation": 0.031
+          },
+          {
+            "type": "BrokenCrate",
+            "x": -202.49,
+            "y": 34.91,
+            "rotation": 0.031
+          },
+          {
+            "type": "Fish",
+            "x": -236.71,
+            "y": -30.9,
+            "rotation": 3.847
+          },
+          {
+            "type": "Fish",
+            "x": -236.55,
+            "y": -30.67,
+            "rotation": 5.43
+          },
+          {
+            "type": "Fish",
+            "x": -203.08,
+            "y": -30.56,
+            "rotation": 2.764
+          },
+          {
+            "type": "Bush",
+            "x": -247.2,
+            "y": 26.6,
+            "rotation": 2.357
+          },
+          {
+            "type": "Bush",
+            "x": -235.97,
+            "y": 33.63,
+            "rotation": 4.509,
+            "scale": 1.37
+          },
+          {
+            "type": "Bush",
+            "x": -255.38,
+            "y": 34.62,
+            "rotation": 1.327,
+            "scale": 1.481
+          },
+          {
+            "type": "Bush",
+            "x": -245.4,
+            "y": 44.2,
+            "rotation": 3.506
+          },
+          {
+            "type": "Bush",
+            "x": -262,
+            "y": 42,
+            "rotation": 5.692
+          },
+          {
+            "type": "BerryBush",
+            "x": -249.9,
+            "y": 40.38,
+            "rotation": 0
+          },
+          {
+            "type": "BerryBush",
+            "x": -246.7,
+            "y": 26.4,
+            "rotation": 0
           }
         ],
         "default": [
@@ -2689,49 +2789,11 @@
             "rotation": 0
           },
           {
-            "type": "BrokenFence",
-            "x": -195.38,
-            "y": -2.87,
-            "rotation": 0,
-            "scale": 0.833
-          },
-          {
-            "type": "BrokenFence",
-            "x": -195.03,
-            "y": 31.29,
-            "rotation": 0,
-            "scale": 0.833
-          },
-          {
             "type": "BurntCart",
             "x": -204.4,
             "y": 36.46,
             "rotation": 5.944,
             "scale": 0.833
-          },
-          {
-            "type": "BrokenCrate",
-            "x": -194.65,
-            "y": 27.71,
-            "rotation": 5.865
-          },
-          {
-            "type": "BrokenCrate",
-            "x": -196.08,
-            "y": 34.18,
-            "rotation": 0.641
-          },
-          {
-            "type": "BrokenCrate",
-            "x": -201.36,
-            "y": 35.27,
-            "rotation": 0.031
-          },
-          {
-            "type": "BrokenCrate",
-            "x": -202.49,
-            "y": 34.91,
-            "rotation": 0.031
           },
           {
             "type": "Crate",
@@ -2759,24 +2821,6 @@
             "x": -239.56,
             "y": 29.26,
             "rotation": 0
-          },
-          {
-            "type": "Fish",
-            "x": -236.71,
-            "y": -30.9,
-            "rotation": 3.847
-          },
-          {
-            "type": "Fish",
-            "x": -236.55,
-            "y": -30.67,
-            "rotation": 5.43
-          },
-          {
-            "type": "Fish",
-            "x": -203.08,
-            "y": -30.56,
-            "rotation": 2.764
           },
           {
             "type": "NetRack",
@@ -2820,38 +2864,6 @@
             "x": -239.27,
             "y": 25.95,
             "rotation": 0.922
-          },
-          {
-            "type": "Bush",
-            "x": -247.2,
-            "y": 26.6,
-            "rotation": 2.357
-          },
-          {
-            "type": "Bush",
-            "x": -235.97,
-            "y": 33.63,
-            "rotation": 4.509,
-            "scale": 1.37
-          },
-          {
-            "type": "Bush",
-            "x": -255.38,
-            "y": 34.62,
-            "rotation": 1.327,
-            "scale": 1.481
-          },
-          {
-            "type": "Bush",
-            "x": -245.4,
-            "y": 44.2,
-            "rotation": 3.506
-          },
-          {
-            "type": "Bush",
-            "x": -262,
-            "y": 42,
-            "rotation": 5.692
           },
           {
             "type": "Rowboat",
@@ -2900,18 +2912,6 @@
             "type": "Boulder",
             "x": -223.05,
             "y": -37.97,
-            "rotation": 0
-          },
-          {
-            "type": "BerryBush",
-            "x": -249.9,
-            "y": 40.38,
-            "rotation": 0
-          },
-          {
-            "type": "BerryBush",
-            "x": -246.7,
-            "y": 26.4,
             "rotation": 0
           },
           {
@@ -8193,26 +8193,6 @@
             "y": 3.4,
             "rotation": 0.004,
             "scale": 0.833
-          }
-        ],
-        "default": [
-          {
-            "type": "Torch",
-            "x": -173.77,
-            "y": 6.72,
-            "rotation": 0
-          },
-          {
-            "type": "BurntCart",
-            "x": -176.58,
-            "y": 6.79,
-            "rotation": 6.033
-          },
-          {
-            "type": "BurntCart",
-            "x": -131.82,
-            "y": -13.96,
-            "rotation": 6.033
           },
           {
             "type": "Bush",
@@ -8245,69 +8225,10 @@
             "rotation": 0
           },
           {
-            "type": "FallenLog",
-            "x": -174.02,
-            "y": 9.3,
-            "rotation": 5.811
-          },
-          {
-            "type": "FallenLog",
-            "x": -144.34,
-            "y": 20.05,
-            "rotation": 5.811
-          },
-          {
-            "type": "FallenLog",
-            "x": -159.3,
-            "y": 4.59,
-            "rotation": 0.575
-          },
-          {
-            "type": "FallenLog",
-            "x": -169.8,
-            "y": 33.33,
-            "rotation": 0.051,
-            "scale": 1.196
-          },
-          {
-            "type": "Torch",
-            "x": -163.06,
-            "y": -25.29,
-            "rotation": 0,
-            "scale": 1.603
-          },
-          {
-            "type": "Rock",
-            "x": -143.1,
-            "y": 17.07,
-            "rotation": 0,
-            "scale": 1.994
-          },
-          {
-            "type": "BurntCart",
-            "x": -112.61,
-            "y": -6.23,
-            "rotation": 2.4
-          },
-          {
             "type": "BrokenCrate",
             "x": -112.51,
             "y": -9.04,
             "rotation": 0.3,
-            "scale": 0.8
-          },
-          {
-            "type": "Crate",
-            "x": -113.82,
-            "y": -13.7,
-            "rotation": 1.1,
-            "scale": 0.75
-          },
-          {
-            "type": "Barrel",
-            "x": -115.44,
-            "y": -20.17,
-            "rotation": 0,
             "scale": 0.8
           },
           {
@@ -8332,51 +8253,6 @@
             "scale": 0.8
           },
           {
-            "type": "Crate",
-            "x": -118.22,
-            "y": -30.61,
-            "rotation": 0.6,
-            "scale": 0.75
-          },
-          {
-            "type": "Crate",
-            "x": -117.52,
-            "y": -30.91,
-            "rotation": 6.076,
-            "scale": 0.75
-          },
-          {
-            "type": "Tent",
-            "x": -108.51,
-            "y": -25.29,
-            "rotation": 1.511,
-            "scale": 1.471
-          },
-          {
-            "type": "Tent",
-            "x": -105.73,
-            "y": -23.2,
-            "rotation": 2.9
-          },
-          {
-            "type": "Tent",
-            "x": -105.58,
-            "y": -21.54,
-            "rotation": 3.241
-          },
-          {
-            "type": "FallenLog",
-            "x": -112.19,
-            "y": -19.53,
-            "rotation": 1.2
-          },
-          {
-            "type": "FallenLog",
-            "x": -105.41,
-            "y": -27.1,
-            "rotation": 0.1
-          },
-          {
             "type": "BrokenCrate",
             "x": -110.57,
             "y": -24.74,
@@ -8387,54 +8263,6 @@
             "x": -107.17,
             "y": -21.68,
             "rotation": 0.9
-          },
-          {
-            "type": "Stump",
-            "x": -112.08,
-            "y": -23.4,
-            "rotation": 0,
-            "scale": 1.505
-          },
-          {
-            "type": "Stump",
-            "x": -103.57,
-            "y": -24.25,
-            "rotation": 0,
-            "scale": 1.459
-          },
-          {
-            "type": "Stump",
-            "x": -105.09,
-            "y": -17.45,
-            "rotation": 0,
-            "scale": 1.413
-          },
-          {
-            "type": "Stump",
-            "x": -110.09,
-            "y": -16.24,
-            "rotation": 0,
-            "scale": 1.413
-          },
-          {
-            "type": "Stump",
-            "x": -117.17,
-            "y": -17.37,
-            "rotation": 0,
-            "scale": 1.413
-          },
-          {
-            "type": "Stump",
-            "x": -116.91,
-            "y": -23.38,
-            "rotation": 0,
-            "scale": 0.954
-          },
-          {
-            "type": "FallenLog",
-            "x": -105.27,
-            "y": -14.75,
-            "rotation": 0.7
           },
           {
             "type": "BrokenFence",
@@ -8491,86 +8319,10 @@
             "rotation": 0
           },
           {
-            "type": "Rock",
-            "x": -152.85,
-            "y": -14.04,
-            "rotation": 0.8,
-            "scale": 1.569
-          },
-          {
-            "type": "Rock",
-            "x": -126.6,
-            "y": -33.2,
-            "rotation": 2.1,
-            "scale": 0.7
-          },
-          {
-            "type": "Crate",
-            "x": -171.52,
-            "y": -30.26,
-            "rotation": 0.4,
-            "scale": 0.85
-          },
-          {
-            "type": "Crate",
-            "x": -171.56,
-            "y": -30.3,
-            "rotation": 0.037,
-            "scale": 0.85
-          },
-          {
-            "type": "Crate",
-            "x": -171.5,
-            "y": -30.31,
-            "rotation": 0.78,
-            "scale": 0.85
-          },
-          {
-            "type": "Crate",
-            "x": -170.83,
-            "y": -29.76,
-            "rotation": 0.225,
-            "scale": 0.85
-          },
-          {
-            "type": "Crate",
-            "x": -171.84,
-            "y": -29.56,
-            "rotation": 1.2,
-            "scale": 0.75
-          },
-          {
-            "type": "Barrel",
-            "x": -171.24,
-            "y": -28.81,
-            "rotation": 0,
-            "scale": 0.8
-          },
-          {
-            "type": "BrokenCrate",
-            "x": -173.2,
-            "y": -30.59,
-            "rotation": 2.1,
-            "blocksMovement": true,
-            "scale": 0.8
-          },
-          {
             "type": "Bedroll",
             "x": -176.99,
             "y": -30.53,
             "rotation": 1.6
-          },
-          {
-            "type": "Torch",
-            "x": -175.2,
-            "y": -25.4,
-            "rotation": 0
-          },
-          {
-            "type": "Torch",
-            "x": -173.1,
-            "y": -28.78,
-            "rotation": 0
           },
           {
             "type": "Bush",
@@ -8787,6 +8539,254 @@
             "x": -113.2,
             "y": -1.78,
             "rotation": 3.93
+          }
+        ],
+        "default": [
+          {
+            "type": "Torch",
+            "x": -173.77,
+            "y": 6.72,
+            "rotation": 0
+          },
+          {
+            "type": "BurntCart",
+            "x": -176.58,
+            "y": 6.79,
+            "rotation": 6.033
+          },
+          {
+            "type": "BurntCart",
+            "x": -131.82,
+            "y": -13.96,
+            "rotation": 6.033
+          },
+          {
+            "type": "FallenLog",
+            "x": -174.02,
+            "y": 9.3,
+            "rotation": 5.811
+          },
+          {
+            "type": "FallenLog",
+            "x": -144.34,
+            "y": 20.05,
+            "rotation": 5.811
+          },
+          {
+            "type": "FallenLog",
+            "x": -159.3,
+            "y": 4.59,
+            "rotation": 0.575
+          },
+          {
+            "type": "FallenLog",
+            "x": -169.8,
+            "y": 33.33,
+            "rotation": 0.051,
+            "scale": 1.196
+          },
+          {
+            "type": "Torch",
+            "x": -163.06,
+            "y": -25.29,
+            "rotation": 0,
+            "scale": 1.603
+          },
+          {
+            "type": "Rock",
+            "x": -143.1,
+            "y": 17.07,
+            "rotation": 0,
+            "scale": 1.994
+          },
+          {
+            "type": "BurntCart",
+            "x": -112.61,
+            "y": -6.23,
+            "rotation": 2.4
+          },
+          {
+            "type": "Crate",
+            "x": -113.82,
+            "y": -13.7,
+            "rotation": 1.1,
+            "scale": 0.75
+          },
+          {
+            "type": "Barrel",
+            "x": -115.44,
+            "y": -20.17,
+            "rotation": 0,
+            "scale": 0.8
+          },
+          {
+            "type": "Crate",
+            "x": -118.22,
+            "y": -30.61,
+            "rotation": 0.6,
+            "scale": 0.75
+          },
+          {
+            "type": "Crate",
+            "x": -117.52,
+            "y": -30.91,
+            "rotation": 6.076,
+            "scale": 0.75
+          },
+          {
+            "type": "Tent",
+            "x": -108.51,
+            "y": -25.29,
+            "rotation": 1.511,
+            "scale": 1.471
+          },
+          {
+            "type": "Tent",
+            "x": -105.73,
+            "y": -23.2,
+            "rotation": 2.9
+          },
+          {
+            "type": "Tent",
+            "x": -105.58,
+            "y": -21.54,
+            "rotation": 3.241
+          },
+          {
+            "type": "FallenLog",
+            "x": -112.19,
+            "y": -19.53,
+            "rotation": 1.2
+          },
+          {
+            "type": "FallenLog",
+            "x": -105.41,
+            "y": -27.1,
+            "rotation": 0.1
+          },
+          {
+            "type": "Stump",
+            "x": -112.08,
+            "y": -23.4,
+            "rotation": 0,
+            "scale": 1.505
+          },
+          {
+            "type": "Stump",
+            "x": -103.57,
+            "y": -24.25,
+            "rotation": 0,
+            "scale": 1.459
+          },
+          {
+            "type": "Stump",
+            "x": -105.09,
+            "y": -17.45,
+            "rotation": 0,
+            "scale": 1.413
+          },
+          {
+            "type": "Stump",
+            "x": -110.09,
+            "y": -16.24,
+            "rotation": 0,
+            "scale": 1.413
+          },
+          {
+            "type": "Stump",
+            "x": -117.17,
+            "y": -17.37,
+            "rotation": 0,
+            "scale": 1.413
+          },
+          {
+            "type": "Stump",
+            "x": -116.91,
+            "y": -23.38,
+            "rotation": 0,
+            "scale": 0.954
+          },
+          {
+            "type": "FallenLog",
+            "x": -105.27,
+            "y": -14.75,
+            "rotation": 0.7
+          },
+          {
+            "type": "Rock",
+            "x": -152.85,
+            "y": -14.04,
+            "rotation": 0.8,
+            "scale": 1.569
+          },
+          {
+            "type": "Rock",
+            "x": -126.6,
+            "y": -33.2,
+            "rotation": 2.1,
+            "scale": 0.7
+          },
+          {
+            "type": "Crate",
+            "x": -171.52,
+            "y": -30.26,
+            "rotation": 0.4,
+            "scale": 0.85
+          },
+          {
+            "type": "Crate",
+            "x": -171.56,
+            "y": -30.3,
+            "rotation": 0.037,
+            "scale": 0.85
+          },
+          {
+            "type": "Crate",
+            "x": -171.5,
+            "y": -30.31,
+            "rotation": 0.78,
+            "scale": 0.85
+          },
+          {
+            "type": "Crate",
+            "x": -170.83,
+            "y": -29.76,
+            "rotation": 0.225,
+            "scale": 0.85
+          },
+          {
+            "type": "Crate",
+            "x": -171.84,
+            "y": -29.56,
+            "rotation": 1.2,
+            "scale": 0.75
+          },
+          {
+            "type": "Barrel",
+            "x": -171.24,
+            "y": -28.81,
+            "rotation": 0,
+            "scale": 0.8
+          },
+          {
+            "type": "BrokenCrate",
+            "x": -173.2,
+            "y": -30.59,
+            "rotation": 2.1,
+            "blocksMovement": true,
+            "scale": 0.8
+          },
+          {
+            "type": "Torch",
+            "x": -175.2,
+            "y": -25.4,
+            "rotation": 0
+          },
+          {
+            "type": "Torch",
+            "x": -173.1,
+            "y": -28.78,
+            "rotation": 0
           },
           {
             "type": "Bench",
@@ -14699,6 +14699,20 @@
         }
       ],
       "props": {
+        "underfoot": [
+          {
+            "type": "Bedroll",
+            "x": -39.5,
+            "y": 46,
+            "rotation": 0
+          },
+          {
+            "type": "Bedroll",
+            "x": -38.8,
+            "y": 47.8,
+            "rotation": 0
+          }
+        ],
         "default": [
           {
             "type": "Palisade",
@@ -14751,18 +14765,6 @@
           {
             "type": "Tent",
             "x": -44,
-            "y": 47.8,
-            "rotation": 0
-          },
-          {
-            "type": "Bedroll",
-            "x": -39.5,
-            "y": 46,
-            "rotation": 0
-          },
-          {
-            "type": "Bedroll",
-            "x": -38.8,
             "y": 47.8,
             "rotation": 0
           },
@@ -16150,6 +16152,235 @@
             "y": -0.8,
             "rotation": 1.571,
             "scale": 1.6
+          },
+          {
+            "type": "RubbishHeap",
+            "x": -69.73,
+            "y": 25.2,
+            "rotation": 0
+          },
+          {
+            "type": "RubbishHeap",
+            "x": -61.3,
+            "y": 26.57,
+            "rotation": 0
+          },
+          {
+            "type": "RubbishHeap",
+            "x": -61,
+            "y": 16.33,
+            "rotation": 0
+          },
+          {
+            "type": "Remains",
+            "x": -13.73,
+            "y": -30.52,
+            "rotation": 1.584
+          },
+          {
+            "type": "Chains",
+            "x": -13.35,
+            "y": -29.01,
+            "rotation": 1.584
+          },
+          {
+            "type": "Chains",
+            "x": -13.39,
+            "y": -25.51,
+            "rotation": 1.584
+          },
+          {
+            "type": "Chains",
+            "x": -13.45,
+            "y": -21.01,
+            "rotation": 1.584
+          },
+          {
+            "type": "Bedroll",
+            "x": -14.38,
+            "y": -26.82,
+            "rotation": 1.584
+          },
+          {
+            "type": "Bedroll",
+            "x": -14.46,
+            "y": -20.03,
+            "rotation": 1.584
+          },
+          {
+            "type": "Chains",
+            "x": -22,
+            "y": -15.7,
+            "rotation": 0
+          },
+          {
+            "type": "Chains",
+            "x": -8.5,
+            "y": 6.8,
+            "rotation": 0
+          },
+          {
+            "type": "GraveMound",
+            "x": -7.9,
+            "y": 4.2,
+            "rotation": 0
+          },
+          {
+            "type": "Bedroll",
+            "x": -72.45,
+            "y": 17.95,
+            "rotation": 0
+          },
+          {
+            "type": "Bedroll",
+            "x": -80.38,
+            "y": 17.5,
+            "rotation": 1.278
+          },
+          {
+            "type": "Bedroll",
+            "x": -75.83,
+            "y": 20.42,
+            "rotation": 6.169
+          },
+          {
+            "type": "Stretcher",
+            "x": -56.52,
+            "y": 30.2,
+            "rotation": 0.096
+          },
+          {
+            "type": "Stretcher",
+            "x": -55.56,
+            "y": 25.3,
+            "rotation": 4.827
+          },
+          {
+            "type": "RubbishHeap",
+            "x": -81.5,
+            "y": 23.5,
+            "rotation": 0
+          },
+          {
+            "type": "BrokenCrate",
+            "x": -80.67,
+            "y": 22,
+            "rotation": 0
+          },
+          {
+            "type": "BrokenCrate",
+            "x": -70.9,
+            "y": 27.57,
+            "rotation": 0
+          },
+          {
+            "type": "BrokenFence",
+            "x": -86,
+            "y": 24,
+            "rotation": 0
+          },
+          {
+            "type": "Stretcher",
+            "x": -57.5,
+            "y": 30.2,
+            "rotation": 0
+          },
+          {
+            "type": "Stretcher",
+            "x": -58.4,
+            "y": 30.2,
+            "rotation": 0
+          },
+          {
+            "type": "Bush",
+            "x": -55.1,
+            "y": -3,
+            "rotation": 0
+          },
+          {
+            "type": "Bush",
+            "x": -55.02,
+            "y": 1.5,
+            "rotation": 0
+          },
+          {
+            "type": "Bush",
+            "x": -60.23,
+            "y": -7.73,
+            "rotation": 0
+          },
+          {
+            "type": "Bush",
+            "x": -65.7,
+            "y": -7.63,
+            "rotation": 0,
+            "scale": 1.3
+          },
+          {
+            "type": "Bush",
+            "x": -72.16,
+            "y": -1.42,
+            "rotation": 0,
+            "scale": 1.3
+          },
+          {
+            "type": "Bush",
+            "x": -84.05,
+            "y": 5.47,
+            "rotation": 5.975,
+            "scale": 1.3
+          },
+          {
+            "type": "Bush",
+            "x": -71.33,
+            "y": -1.17,
+            "rotation": 0,
+            "scale": 1.3
+          },
+          {
+            "type": "Bush",
+            "x": -83.18,
+            "y": 5.46,
+            "rotation": 5.975,
+            "scale": 1.3
+          },
+          {
+            "type": "Bush",
+            "x": -28.6,
+            "y": -14.4,
+            "rotation": 0
+          },
+          {
+            "type": "Bush",
+            "x": -84.6,
+            "y": -12.5,
+            "rotation": 0,
+            "scale": 1.2
+          },
+          {
+            "type": "BerryBush",
+            "x": -61,
+            "y": 21.3,
+            "rotation": 0
+          },
+          {
+            "type": "BerryBush",
+            "x": -33.74,
+            "y": 24.49,
+            "rotation": 0
+          },
+          {
+            "type": "BerryBush",
+            "x": -41.19,
+            "y": 28.78,
+            "rotation": 0
+          },
+          {
+            "type": "Bush",
+            "x": -17,
+            "y": 31.5,
+            "rotation": 0,
+            "scale": 1.3
           }
         ],
         "default": [
@@ -16374,24 +16605,6 @@
             "type": "Pillar",
             "x": -33.7,
             "y": -4.8,
-            "rotation": 0
-          },
-          {
-            "type": "RubbishHeap",
-            "x": -69.73,
-            "y": 25.2,
-            "rotation": 0
-          },
-          {
-            "type": "RubbishHeap",
-            "x": -61.3,
-            "y": 26.57,
-            "rotation": 0
-          },
-          {
-            "type": "RubbishHeap",
-            "x": -61,
-            "y": 16.33,
             "rotation": 0
           },
           {
@@ -17217,42 +17430,6 @@
             "rotation": 0
           },
           {
-            "type": "Remains",
-            "x": -13.73,
-            "y": -30.52,
-            "rotation": 1.584
-          },
-          {
-            "type": "Chains",
-            "x": -13.35,
-            "y": -29.01,
-            "rotation": 1.584
-          },
-          {
-            "type": "Chains",
-            "x": -13.39,
-            "y": -25.51,
-            "rotation": 1.584
-          },
-          {
-            "type": "Chains",
-            "x": -13.45,
-            "y": -21.01,
-            "rotation": 1.584
-          },
-          {
-            "type": "Bedroll",
-            "x": -14.38,
-            "y": -26.82,
-            "rotation": 1.584
-          },
-          {
-            "type": "Bedroll",
-            "x": -14.46,
-            "y": -20.03,
-            "rotation": 1.584
-          },
-          {
             "type": "CellDoor",
             "x": -16.04,
             "y": -29.9,
@@ -17313,12 +17490,6 @@
             "rotation": 0
           },
           {
-            "type": "Chains",
-            "x": -22,
-            "y": -15.7,
-            "rotation": 0
-          },
-          {
             "type": "Brazier",
             "x": -19.5,
             "y": -15.2,
@@ -17346,12 +17517,6 @@
             "type": "IronFence",
             "x": -8.5,
             "y": 6.2,
-            "rotation": 0
-          },
-          {
-            "type": "Chains",
-            "x": -8.5,
-            "y": 6.8,
             "rotation": 0
           },
           {
@@ -17451,12 +17616,6 @@
             "rotation": 0
           },
           {
-            "type": "GraveMound",
-            "x": -7.9,
-            "y": 4.2,
-            "rotation": 0
-          },
-          {
             "type": "Tombstone",
             "x": -6,
             "y": -3,
@@ -17487,36 +17646,6 @@
             "rotation": 0.129
           },
           {
-            "type": "Bedroll",
-            "x": -72.45,
-            "y": 17.95,
-            "rotation": 0
-          },
-          {
-            "type": "Bedroll",
-            "x": -80.38,
-            "y": 17.5,
-            "rotation": 1.278
-          },
-          {
-            "type": "Bedroll",
-            "x": -75.83,
-            "y": 20.42,
-            "rotation": 6.169
-          },
-          {
-            "type": "Stretcher",
-            "x": -56.52,
-            "y": 30.2,
-            "rotation": 0.096
-          },
-          {
-            "type": "Stretcher",
-            "x": -55.56,
-            "y": 25.3,
-            "rotation": 4.827
-          },
-          {
             "type": "Crate",
             "x": -75.12,
             "y": 20.1,
@@ -17532,30 +17661,6 @@
             "type": "Brazier",
             "x": -81.7,
             "y": 19.4,
-            "rotation": 0
-          },
-          {
-            "type": "RubbishHeap",
-            "x": -81.5,
-            "y": 23.5,
-            "rotation": 0
-          },
-          {
-            "type": "BrokenCrate",
-            "x": -80.67,
-            "y": 22,
-            "rotation": 0
-          },
-          {
-            "type": "BrokenCrate",
-            "x": -70.9,
-            "y": 27.57,
-            "rotation": 0
-          },
-          {
-            "type": "BrokenFence",
-            "x": -86,
-            "y": 24,
             "rotation": 0
           },
           {
@@ -17631,113 +17736,10 @@
             "rotation": 0
           },
           {
-            "type": "Stretcher",
-            "x": -57.5,
-            "y": 30.2,
-            "rotation": 0
-          },
-          {
-            "type": "Stretcher",
-            "x": -58.4,
-            "y": 30.2,
-            "rotation": 0
-          },
-          {
             "type": "Cart",
             "x": -54.73,
             "y": 29.78,
             "rotation": 0.271
-          },
-          {
-            "type": "Bush",
-            "x": -55.1,
-            "y": -3,
-            "rotation": 0
-          },
-          {
-            "type": "Bush",
-            "x": -55.02,
-            "y": 1.5,
-            "rotation": 0
-          },
-          {
-            "type": "Bush",
-            "x": -60.23,
-            "y": -7.73,
-            "rotation": 0
-          },
-          {
-            "type": "Bush",
-            "x": -65.7,
-            "y": -7.63,
-            "rotation": 0,
-            "scale": 1.3
-          },
-          {
-            "type": "Bush",
-            "x": -72.16,
-            "y": -1.42,
-            "rotation": 0,
-            "scale": 1.3
-          },
-          {
-            "type": "Bush",
-            "x": -84.05,
-            "y": 5.47,
-            "rotation": 5.975,
-            "scale": 1.3
-          },
-          {
-            "type": "Bush",
-            "x": -71.33,
-            "y": -1.17,
-            "rotation": 0,
-            "scale": 1.3
-          },
-          {
-            "type": "Bush",
-            "x": -83.18,
-            "y": 5.46,
-            "rotation": 5.975,
-            "scale": 1.3
-          },
-          {
-            "type": "Bush",
-            "x": -28.6,
-            "y": -14.4,
-            "rotation": 0
-          },
-          {
-            "type": "Bush",
-            "x": -84.6,
-            "y": -12.5,
-            "rotation": 0,
-            "scale": 1.2
-          },
-          {
-            "type": "BerryBush",
-            "x": -61,
-            "y": 21.3,
-            "rotation": 0
-          },
-          {
-            "type": "BerryBush",
-            "x": -33.74,
-            "y": 24.49,
-            "rotation": 0
-          },
-          {
-            "type": "BerryBush",
-            "x": -41.19,
-            "y": 28.78,
-            "rotation": 0
-          },
-          {
-            "type": "Bush",
-            "x": -17,
-            "y": 31.5,
-            "rotation": 0,
-            "scale": 1.3
           },
           {
             "type": "Stump",
@@ -18633,8 +18635,8 @@
       ],
       "exits": [
         {
-          "x": -7.6,
-          "y": -7,
+          "x": -7.65,
+          "y": -7.7,
           "anchor": "tunnel-east",
           "look": "stairs-down",
           "hidden": true
@@ -24563,6 +24565,60 @@
         }
       ],
       "props": {
+        "underfoot": [
+          {
+            "type": "WreckDebris",
+            "x": -171.9,
+            "y": 46.27,
+            "rotation": 0
+          }
+        ],
+        "default": [
+          {
+            "type": "Rowboat",
+            "x": -176.57,
+            "y": 51.62,
+            "rotation": 0.241
+          },
+          {
+            "type": "Barrel",
+            "x": -173.64,
+            "y": 45.93,
+            "rotation": 0
+          },
+          {
+            "type": "Barrel",
+            "x": -173.12,
+            "y": 45.32,
+            "rotation": 0
+          },
+          {
+            "type": "SackPile",
+            "x": -175.82,
+            "y": 50.77,
+            "rotation": 0.364
+          },
+          {
+            "type": "Boulder",
+            "x": -169.2,
+            "y": 62.4,
+            "rotation": 0
+          },
+          {
+            "type": "Boulder",
+            "x": -174.77,
+            "y": 88.1,
+            "rotation": 0.649,
+            "scale": 0.788
+          },
+          {
+            "type": "Fish",
+            "x": -173.58,
+            "y": 46,
+            "rotation": 5.835,
+            "scale": 1.226
+          }
+        ],
         "buildings": [
           {
             "type": "CaveMouth",
@@ -24740,56 +24796,6 @@
             "y": 102.81,
             "rotation": 4.61,
             "scale": 1.04
-          },
-          {
-            "type": "Rowboat",
-            "x": -176.57,
-            "y": 51.62,
-            "rotation": 0.241
-          },
-          {
-            "type": "WreckDebris",
-            "x": -171.9,
-            "y": 46.27,
-            "rotation": 0
-          },
-          {
-            "type": "Barrel",
-            "x": -173.64,
-            "y": 45.93,
-            "rotation": 0
-          },
-          {
-            "type": "Barrel",
-            "x": -173.12,
-            "y": 45.32,
-            "rotation": 0
-          },
-          {
-            "type": "SackPile",
-            "x": -175.82,
-            "y": 50.77,
-            "rotation": 0.364
-          },
-          {
-            "type": "Fish",
-            "x": -173.58,
-            "y": 46,
-            "rotation": 5.835,
-            "scale": 1.226
-          },
-          {
-            "type": "Boulder",
-            "x": -169.2,
-            "y": 62.4,
-            "rotation": 0
-          },
-          {
-            "type": "Boulder",
-            "x": -174.77,
-            "y": 88.1,
-            "rotation": 0.649,
-            "scale": 0.788
           },
           {
             "type": "DeadTree",

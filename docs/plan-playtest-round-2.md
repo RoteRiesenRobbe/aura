@@ -4,8 +4,8 @@
 RULED (plus the slice plan's R75-R79, cited), D1-D9 approved. RT1 walked
 through with the PO 2026-12-08: R5-R10 (D1 superseded, D2 struck, D3 sharpened). RT1 DONE
 2026-12-08 (§11). RT2 walked through with the PO 2026-12-09: R11-R16 (S7 leaves the plan);
-next RT2.** Open PO calls
-in §7. Nine chunks (§5), ordered by severity (no playtest date, PO 2026-12-06); RT1 done, RT2 next.
+RT2 DONE 2026-12-10 (§11); next RT3.** Open PO calls
+in §7. Nine chunks (§5), ordered by severity (no playtest date, PO 2026-12-06); RT1 + RT2 done, RT3 next.
 
 **Owns:** every `docs/feedback.md` PT-1206 row whose door is "plan", except the rows another
 plan owns (§1.2). **Builds on:** `plan-vertical-slice.md` R75-R79 (the debrief rulings),
@@ -126,6 +126,15 @@ every entrance uses E · **VS R79** levelling slows, the stone stays at 16 in ab
 - **R16 - S7 (chat spam) leaves round 2**, sender logging included: parked until a full
   list of "chat protection" features is drawn up. The event log (E1) records chat with its
   sender anyway. Answers Q9.
+
+**RT2 build (PO, 2026-12-09, choice prompts):**
+
+- **R17 - R14's first-tick gap is measured before it is fixed.** A kill on the tick its
+  fight opens credits no presence bystander (§11 RT2); no code change until the event log
+  (E1) shows how often kills land on their first tick.
+- **R18 - R11 (F22) closes as not reproduced**: a watch item for the next playtest (ask
+  which icon and browser). The harness's side finding, a right click acting as a left
+  click on the HUD, is filed in `feedback.md`, not built in RT2.
 
 ## 3. Design
 
@@ -342,3 +351,74 @@ F29/F59 is closed for the reproduced mechanism, not proven for the field: watch 
 playtest (a context loss there is the other path to look at).
 
 **Schema:** DB none · wire none · conf none · content none.
+
+### RT2 - Small bugs + credit ✅ DONE 2026-12-10 `[uncommitted]`, not deployed
+
+**Rulings:** R11-R16 (PO walkthrough 2026-12-09), plus R17 (R14's first-tick gap is
+measured before it is fixed) and R18 (R11 closes as not reproduced) during the build.
+
+**Built (zone data, one test, one harness; no game code):**
+- **R12 (F26):** in `api/zones/world.json`, 113 walk-over placements moved from `default`
+  (and two from `canopy`) to the end of each area's `props.underfoot`, file order kept:
+  BerryBush 5, Bush 65, Bedroll 9, BrokenCrate 11, BrokenFence 4, Stretcher 4, RubbishHeap
+  4, Chains 5, Fish 3, WreckDebris 1, GraveMound 1, Remains 1. The canopy strays went to the
+  end of `default`: Barrel 2, Boulder 2, SackPile 1, Rowboat 1. Three departures from the
+  ruled 116, found by checking each moved centre against every solid body: 4 placements
+  author `blocksMovement: true` (2 WreckDebris, 2 BrokenCrate, Farmlands, Deep Woods,
+  Wrecker's Bluff), so they are not walk-over and stay; Sorrowfen's Fish lies ON a Barrel
+  (both were canopy), so it follows the Barrel to `default`, after it; the canopy
+  WreckDebris beside them (unruled, walk-over) went underfoot. Two Bedrolls sit under a
+  SlumTent and a LeanTo; `buildings` drew over them before too. Areas keep their sparse
+  layer keys (southgate and sorrowfen gained `underfoot`, sorrowfen `default`).
+- **R13 (F40):** the hidden `stairs-down` exit in `city-hub` (to `tunnel-east`) moved from
+  (-7.6, -7) to (-7.65, -7.70): the Mausoleum's front-centre, its 4x3 body at
+  (-7.6, -9.2) rotated 0.033 rad, where the sprite's steps are. Arrivals still land on
+  `surface-east2` (-7.6, -5.2), 2.5 m south, clear of the collider.
+- **R15 (F52/F55):** the audit found NO mismatch. A prop's sprite is baked square and then
+  squashed to its body's aspect (`Preloading.ts:90`, `Props.ts` `SimpleProp.initShape`),
+  so art only distorts when its viewBox (or PNG) aspect differs from the body, or a
+  non-square SVG lacks `preserveAspectRatio="none"` (Firefox letterboxes it). All 101
+  sprite-drawn props match within 3 %; the 25 `PropPlaceholder`s are drawn as vector
+  rectangles at body extents with uniform text; shared entity types (Stone, the roof kits)
+  agree; placement `scale` is uniform. The only non-square SVGs without the attribute are
+  four HTML UI images, never baked. `PropSpriteAspect.test.ts` pins both rules (red-first
+  by a falsified Mausoleum body). F52/F55's squish stays unexplained; no props to flag.
+- **R14 (F49, VS R75):** none of the three ruled suspects is a bug; each is pinned design:
+  the 10 s heal window, the full-regen participant reset (`TestMob_FullOutOfCombatRegen…`)
+  and presence needing an aura on (`TestPresenceScan_AuraOff_NoCredit`). Every player heal
+  (heal aura, hot, self heal) registers the healer. **The real gap, measured first (PO):**
+  a mob that dies on the tick its fight opens pays out before the presence scan can admit
+  a bystander (P2 needs a participant already), so a helper beside an overlevelled fighter
+  who one-shots gets no XP and no quest credit. A red test proved it
+  (`presenceFixture`, one `s.Update` before a 1000-HP `PlayerTouches`: fighter 20 XP,
+  bystander nil) and was deleted; rewrite it when E1 shows how often kills land on their
+  first tick. The proposed fix, if ruled: at payout, also credit players with an aura on
+  inside the presence radius.
+- **R11 (F22):** not reproduced; closed, watch item (`feedback.md` F22 row: ask which icon
+  and browser if seen again). `verify/rt2-rightclick.mjs` (new) right-clicks the aura,
+  cooldown, utility and passive slots, five HUD tiles, zoom-in and a spellbook icon, then
+  left-clicks the world: no selection, focus, class or background change in headless
+  Chromium or Firefox (`BROWSER=firefox`). **Its finding, filed in `feedback.md`, not
+  built:** a right click acts as a left click on the HUD (it switched an aura on and
+  zoomed); the `pointerdown` handlers never check the button.
+
+**Findings for later:** a participant who dies mid-fight and respawns loses that kill's XP
+(the participant map keeps the old struct; `progression` is copied by value at respawn)
+but keeps the quest credit (the ledger is shared by pointer). `the-millers-ring`'s 6 %
+Seaweed find rolls per player, so two players on one harvest can diverge (live since
+before PT-1206). Herding credit is its own rule (`herders`, the run radius, 10 s memory,
+herding R2), untouched. The embedded `backend/pkg/api/lang/de/{mobs,skills}.translated-from.json`
+were stale against `api/lang` (from `25ed7eac`); the build refreshed them.
+
+**Verified:**
+- `aurad -validate` 0 findings, `-validate -debug-zones` 0 findings (two known herd-pen
+  warnings).
+- `go test -count=1 ./...` 40 packages ok, no FAIL; vitest 2083/2083 (+3:
+  PropSpriteAspect), typecheck clean.
+- Harness gate: `bridge-underfoot` PASS, `p1-prop-order` 10/10 (spawn order shifted by the
+  layer moves; both need `LD_LIBRARY_PATH` set by the caller and the token URL).
+  `passages.mjs` not run: known red, venue drift, throws before joining.
+- `rt2-rightclick.mjs` (report-style) in both browsers as above.
+
+**Schema:** DB none · wire none · conf none · content none · zone 113 + 7 layer moves, 1
+exit move.

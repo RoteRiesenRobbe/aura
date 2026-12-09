@@ -10,6 +10,10 @@ since have been closed. The authoritative full ledgers remain the plan-doc
 
 Entries are in the order they appeared (newest first, as of 2026-08-03).
 
+*(2026-12-10, the RT2 wrap: the VERTICAL SLICE VS-F1 entry fell off the cap of three and moved here verbatim.)*
+
+- **Prior: VERTICAL SLICE VS-F1, the Orc Warlord at the south gate (R58-R61)** ✅ DONE 2026-12-06 `0ebda69b` + `3e4e04b5`, LIVE as `ee6ec611` (ledger: `docs/plan-vertical-slice.md` §11 VS-F1): the arena just south of the city gate; the front stone outside it, price 16 + the Warlord killed this life, heirs at Reinhard's farmstead (R67, R68). Killed twice in PT-1206 by 6 and 4 players. Finding: a heir home must exist in the debug world too. **Schema: DB none · wire none · conf none · content 3 levels + stone gates · zone 4 anchors, 1 stone, 1 sign · lang 1 line.**
+
 *(2026-12-08, the RT1 wrap: the VERTICAL SLICE VS4 entry fell off the cap of three and moved here verbatim.)*
 
 - **Prior: VERTICAL SLICE VS4, the power check (R54-R61)** ✅ DONE 2026-12-06 `d48799bd` + `46c96318`, LIVE as `ee6ec611` (ledger: `docs/plan-vertical-slice.md` §11 VS4): the city stone's catalog held against parity (§5.7), Lantern off it (R55); one fill, VS-F1. Finding: after an ascension `window.game.character` is the ancestor until the heir arrives. **Schema: DB none · wire none · conf none · content 1 reward list.**

@@ -332,6 +332,7 @@ Run the harnesses whose "Re-run when" column matches what you changed BEFORE wri
 | `mob-separation.mjs` | soft mob separation by screenshot |  | `steer`, `AppendCircleDynamics`, the separation weight |
 | `ctxloss-warning.mjs` | WebGL context-loss banner, clean reports 0 |  | the client boot path |
 | `rt1-checks.mjs` | RT1: no leave-page prompt (live-like page), Illias without a bar, the E badge in Gloom |  | `onbeforeunload`, `hasHealthBar`, `LabelDarkness`/`isHidden` |
+| `rt2-rightclick.mjs` | RT2: right click on every HUD icon surface, selection/focus/background before and after (Chromium, or `BROWSER=firefox`) |  | HUD icon `pointerdown` handlers, focus and selection styles, the context-menu suppression |
 | `f29-pit-mask.mjs` | F29: terrain blend masks read back after a compressed texture GC (needs a temporary hook) |  | `PooledTextureGc.ts`, Pixi upgrades, the mask bake |
 
 
