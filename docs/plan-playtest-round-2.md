@@ -352,7 +352,7 @@ playtest (a context loss there is the other path to look at).
 
 **Schema:** DB none · wire none · conf none · content none.
 
-### RT2 - Small bugs + credit ✅ DONE 2026-12-10 `[uncommitted]`, not deployed
+### RT2 - Small bugs + credit ✅ DONE 2026-12-10 `95e16eed`, not deployed
 
 **Rulings:** R11-R16 (PO walkthrough 2026-12-09), plus R17 (R14's first-tick gap is
 measured before it is fixed) and R18 (R11 closes as not reproduced) during the build.
