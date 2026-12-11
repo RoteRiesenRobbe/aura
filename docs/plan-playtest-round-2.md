@@ -445,7 +445,7 @@ were stale against `api/lang` (from `25ed7eac`); the build refreshed them.
 **Schema:** DB none · wire none · conf none · content none · zone 113 + 7 layer moves, 1
 exit move.
 
-### RT3 - Balance ✅ DONE 2026-12-11 `[uncommitted]`, not deployed, PO look owed
+### RT3 - Balance ✅ DONE 2026-12-11 `7f37d957`, not deployed, PO look owed
 
 **Rulings:** R19 (D6: quest XP and kill XP both cut about 40 %, after "measure first"),
 R20 (D7's grace 5 s), R21 (aggro shrinks with the player's level over the mob's, WoW's
