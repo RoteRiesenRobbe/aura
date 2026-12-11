@@ -20,6 +20,7 @@ package quests
 
 import (
 	"fmt"
+	"math"
 	"strings"
 	"testing"
 
@@ -278,7 +279,7 @@ func TestContent_TheWolfQuestTurnsInAtTheCityGuardOnly(t *testing.T) {
 	}
 
 	require.Len(t, legs, 1, "one turn-in row finishes the wolf cull")
-	assert.Equal(t, leg{mob: "CityGuard", toStage: "told-militia", xp: 400}, legs[0], "the City Guard pays XP and teaches nothing (F22)")
+	assert.Equal(t, leg{mob: "CityGuard", toStage: "told-militia", xp: uint64(math.Round(400 * questXPCut))}, legs[0], "the City Guard pays XP and teaches nothing (F22)")
 	assert.True(t, q.IsTerminal(q.Stage("told-militia")), "the turn-in ENDS the quest: L10 permits grant_xp nowhere else")
 }
 
@@ -373,12 +374,20 @@ func TestContent_EveryStageIsReachable(t *testing.T) {
 	}
 }
 
+// questXPCut is D6's cut on every quest's half-level price (0.6 × ½ = 0.3 of a
+// level at the quest's level) [PLACEHOLDER, re-measured by the next playtest].
+const questXPCut = 0.6
+
 // L9's authoring budget, written down where an edit trips over it. The band lock
 // is an OFFLINE convention with no runtime clamp of any kind, so these numbers
 // are only ever as correct as somebody's memory — which is what this pin is for.
 // PO-ruled 2026-07-30 ("punchy — about half a level each"): a level-1 player needs
 // 300 XP, a level-5 one 622, so a quest is worth roughly half the level it is
 // aimed at, and none of them approaches the ~560 XP the wolf cull's own kills pay.
+//
+// ⚑ D6 (plan-playtest-round-2.md RT3, PO 2026-12-11): after PT-1206 every quest
+// pays questXPCut of its half-level price, so 0.3 of a level [PLACEHOLDER]. The
+// map keeps the half-level prices and their reasoning; the cut is one factor.
 func TestContent_QuestXPBudget(t *testing.T) {
 	mr, _ := contentRegistries(t)
 
@@ -406,7 +415,9 @@ func TestContent_QuestXPBudget(t *testing.T) {
 		}
 	}
 
-	assert.Equal(t, map[string]uint64{
+	// The half-level prices as authored before the D6 cut; the content pays
+	// questXPCut of each (see the constant).
+	halfLevel := map[string]uint64{
 		"village-welcome":    150,
 		"turnip-chore":       150,
 		"wolves-on-the-road": 400, // the City Guard's leg alone since F25 (the Shaman's is retired)
@@ -482,7 +493,59 @@ func TestContent_QuestXPBudget(t *testing.T) {
 		"the-spider-queen":        1925, // L15, ½ × 300 × 1.2¹⁴ ≈ 1926, plus FenTonic
 		"treasure-in-the-bog":     1925, // L15 at the chest, ½ × 300 × 1.2¹⁴ ≈ 1926
 		"crabs-in-the-hammocks":   1765, // L14/L15 crabs, split the pair like the bandits: (1605 + 1926) / 2 ≈ 1765
-	}, total)
+	}
+
+	want := make(map[string]uint64, len(halfLevel))
+	for q, xp := range halfLevel {
+		want[q] = uint64(math.Round(float64(xp) * questXPCut))
+	}
+	assert.Equal(t, want, total)
+}
+
+// The D6 guardrail (plan-playtest-round-2.md RT3, VS R79): quest XP alone must
+// not carry a player to the ascension stone. PT-1206 measured the defect: the
+// quests up to level 15 paid 25,080 XP against level 16's 21,611, so testers
+// arrived at 17-20 with kill XP on top. Derived from the authored quest levels
+// and the conf's level curve defaults (levelUpXPBase 300, growth 1.2), never a
+// hardcoded total.
+func TestContent_QuestXPAloneStaysBelowTheStone(t *testing.T) {
+	mr, qr := contentRegistries(t)
+
+	const stoneLevel = 16 // VS R79: the stone stays at 16 [PLACEHOLDER]
+	toStone := 0.0
+	for l := 1; l < stoneLevel; l++ {
+		toStone += 300 * math.Pow(1.2, float64(l-1))
+	}
+
+	level := map[string]int{}
+	for _, q := range qr.All() {
+		level[q.ID] = q.Level
+	}
+	var below uint64
+	for _, def := range mr.Mobs() {
+		if def.Interaction == nil {
+			continue
+		}
+		for _, node := range def.Interaction.Nodes {
+			for _, opt := range node.Options {
+				quest := ""
+				var xp uint64
+				for _, g := range opt.Grants {
+					switch g.Kind {
+					case mobs.GrantAdvanceQuest:
+						quest = g.Quest
+					case mobs.GrantXP:
+						xp += g.XP
+					}
+				}
+				if quest != "" && level[quest] < stoneLevel {
+					below += xp
+				}
+			}
+		}
+	}
+	assert.Less(t, float64(below), toStone,
+		"quests below level %d pay %d XP, the stone needs %.0f: quest XP alone reaches it", stoneLevel, below, toStone)
 }
 
 // EntanglingRoots (docs/plan-grandfather-knot.md §3.5) was QUEST-ONLY, the

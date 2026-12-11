@@ -4,8 +4,9 @@
 RULED (plus the slice plan's R75-R79, cited), D1-D9 approved. RT1 walked
 through with the PO 2026-12-08: R5-R10 (D1 superseded, D2 struck, D3 sharpened). RT1 DONE
 2026-12-08 (§11). RT2 walked through with the PO 2026-12-09: R11-R16 (S7 leaves the plan);
-RT2 DONE 2026-12-10 (§11); next RT3.** Open PO calls
-in §7. Nine chunks (§5), ordered by severity (no playtest date, PO 2026-12-06); RT1 + RT2 done, RT3 next.
+RT2 DONE 2026-12-10 (§11). RT3 built 2026-12-11 with R19-R21 (§11), PO look owed; next
+RT4.** Open PO calls in §7. Nine chunks (§5), ordered by severity (no playtest date, PO
+2026-12-06); RT1-RT3 done, RT4 next.
 
 **Owns:** every `docs/feedback.md` PT-1206 row whose door is "plan", except the rows another
 plan owns (§1.2). **Builds on:** `plan-vertical-slice.md` R75-R79 (the debrief rulings),
@@ -136,6 +137,26 @@ every entrance uses E · **VS R79** levelling slows, the stone stays at 16 in ab
   which icon and browser). The harness's side finding, a right click acting as a left
   click on the HUD, is filed in `feedback.md`, not built in RT2.
 
+**RT3 build (PO, 2026-12-11, choice prompts):**
+
+- **R19 - D6 cuts quest XP AND kill XP by about 40 %** (answers Q2, after "measure
+  first"). The measurement: every quest paid exactly half a level at its quest level
+  (`TestContent_QuestXPBudget`); the quests up to level 15 paid 25,080 XP against level
+  16's 21,611, so quest XP alone passed the stone. Testers at 17-20 had about 38-46k,
+  estimated 60 % quest and 40 % kill XP; landing near 16 where they reached 19 needs about
+  40 % less in total, and a kill-only cut cannot get there. Built: every quest row pays 0.6
+  of its half-level price (0.3 of a level), `killXP.base` 20 → 12 (~25 at-level kills per
+  level, was ~15). The level curve is unchanged (L7). [PLACEHOLDER, re-measured by the next
+  playtest's event log]
+- **R20 - D7's grace as proposed** (answers Q4): 5 s [PLACEHOLDER]. The aggro half
+  (level ≤ 5, cap 1.5) was built as a per-species content cap, then replaced by R21.
+- **R21 - Aggro range shrinks with the player's level over the mob's, like WoW** (amends
+  D7's content half; PO 2026-12-11, after the per-species cap left an L5 Bear and DireWolf
+  out): every level the player is above the mob takes 10 % off the authored
+  `aggroRadius`, floor 50 % [PLACEHOLDER both]. Shrink only (a lower player meets the
+  authored radius), proactive acquisition only, the sensor keeps its size. The content
+  caps are reverted (PO): GiantRat 2.2, YoungWolf 3, SandClamper 2 stand.
+
 ## 3. Design
 
 ### D1 - The leave-page confirm never fires on a reload the game starts
@@ -175,7 +196,7 @@ and/or kill XP); the level curve never changes (saved characters keep their leve
 ### D7 - Respawned mobs wait before aggroing
 A freshly respawned mob ignores players for N seconds unless hit [PLACEHOLDER 5 s] (F28).
 Low-level mobs (level ≤ 5 [PLACEHOLDER]) get a smaller aggro radius via content, not a new
-rule (F42).
+rule (F42). ⚑ Superseded by R21 (2026-12-11): a level-relative rule, no content caps.
 
 ### D8 - E everywhere [from VS R78]
 Every touch-area exit becomes a talk exit; the touch-area kind stays in code only if
@@ -238,11 +259,12 @@ part (deploy Call the Flock) can go any time with a content deploy.
 ## 7. Open PO calls
 
 - **Q1 - F15: how a level-up shows** (R2): a separate discussion; nothing offered yet fits.
-- **Q2 - D6: how much XP, and where:** quest XP, kill XP or both; proposed start: cut quest
-  XP 30 % [PLACEHOLDER], re-measure.
+- ~~**Q2 - D6: how much XP, and where:** quest XP, kill XP or both; proposed start: cut quest
+  XP 30 % [PLACEHOLDER], re-measure.~~ Answered 2026-12-11 (R19: both, about 40 %).
 - **Q3 - With VS R76, is a bind still needed?** Proposed: binding keeps Fly/HOME only, and
   no bind quest (F44) is built; the onboarding explains placed vs permanent fires (F19).
-- **Q4 - D7's numbers:** grace 5 s, low-level = level ≤ 5, radius cap 1.5 [PLACEHOLDER].
+- ~~**Q4 - D7's numbers:** grace 5 s, low-level = level ≤ 5, radius cap 1.5 [PLACEHOLDER].~~
+  Answered 2026-12-11 (R20: grace as proposed; R21 replaced the aggro cap).
 - ~~**Q5 - F29/F59:** where exactly, and a screenshot?~~ Answered 2026-12-08 (R9).
 - ~~**Q6 - F52/F55:** which screen size and browser showed the squish?~~ Answered
   2026-12-09 (R15: an aspect audit, no screen repro).
@@ -422,3 +444,63 @@ were stale against `api/lang` (from `25ed7eac`); the build refreshed them.
 
 **Schema:** DB none · wire none · conf none · content none · zone 113 + 7 layer moves, 1
 exit move.
+
+### RT3 - Balance ✅ DONE 2026-12-11 `[uncommitted]`, not deployed, PO look owed
+
+**Rulings:** R19 (D6: quest XP and kill XP both cut about 40 %, after "measure first"),
+R20 (D7's grace 5 s), R21 (aggro shrinks with the player's level over the mob's, WoW's
+shrink half; replaced the per-species content cap built first, which the PO reverted).
+The Dragon borrows `WarlordCleave` and loses the bleed with it (PO: fine, a placeholder).
+
+**Built:**
+- **D6 / R19 (F46, S2):** every quest turn-in row pays 0.6 of its half-level price
+  (0.3 of a level at the quest level; 36 rows in `api/mobs/*`, their `_comment` prices
+  set from the rows, four that were already wrong included). `curve.DefaultKillXP` Base
+  20 → 12 (~25 at-level kills per level, was ~15), restated in both `conf.default.json`.
+  `TestContent_QuestXPBudget` keeps the half-level map and asserts the 0.6 factor;
+  new `TestContent_QuestXPAloneStaysBelowTheStone` (red first: 25,080 vs 21,611). The
+  manual's quest-pricing line names the new price. Level curve untouched (L7).
+- **D7 / R20 (F28):** a respawn arms `Mob.SetRespawnGrace(MobRespawnGraceTicks)` (conf
+  `game.mob.respawnGraceSeconds`, optional, default 5 s = 150 ticks); the boot spawn does
+  not. While in grace the mob acquires nobody from its sensor; a hit ends it and
+  retaliation is never gated. The countdown runs at the top of `updateAggro` so the
+  calmed, pacifist and follower branches burn it too, and `Pristine()` refuses a mob in
+  grace, so it counts real ticks instead of sleeping on them (a first version counted
+  only on the targeting path: a pacifist would never have slept again; caught by review,
+  pinned red first).
+- **R21 (F42):** `findAggroTarget` skips a player beyond `aggroRadius × factor + body`,
+  factor = 1 − 0.1 per level the player is above the mob, floor 0.5 [PLACEHOLDER]. The
+  sensor keeps its authored size (no broadphase cost); retaliation and the leash read the
+  authored radius. The manual's `aggroRadius` entry says to author for an at-level player.
+- **F58:** `WarlordCleave` lost its `dot_aura`; `TestContent_TheOrcWarlordHasNoDot`
+  derives from his kit. Three code comments that cited the cleave's bleed as an example
+  now cite the GiantSpider or none.
+
+**Measured (D6):** `tools/progression/census.mjs`, the slice's route model (VS D2): a
+completer of every slice quest plus their required kills ends at level 17.5 before, 14.9
+after (quests alone 15.7 → 13.1). Testers reached 17-20, 0-2.5 levels of extra kills on
+top; cut 40 %, that extra is about 1-1.5 levels, so about 16 is expected. simharness
+cannot time the route; the event log measures it at the next playtest. The slice route
+was laid out for the old pace: players now reach its later stops one or two levels under
+the quest level (the Sorrowfen quests are 14-15).
+
+**Findings for later:** `TestNewMob_VarianceRollUsesSaltedSeedNotEntityIDAlone` compared one
+salted roll to the id-only roll, which coincide about 1 time in 200; RT3's extra mobs
+shifted the ids onto one. It now asks any of 8 mobs to diverge. `content-npcs.md`,
+`content-zone-7-swamp.md` and `plan-grandfather-knot.md` still quote the old quest XP
+(design records, not updated).
+
+**Verified:**
+- `go test -count=1 ./...` 40 packages ok, no FAIL (`AURA_TEST_DB_URL` unset: store and
+  accounts DB legs skipped; no persisted state changed); vitest 2083/2083, typecheck clean.
+- `aurad -validate` 0 findings, `-validate -debug-zones` 0 findings (two known herd-pen
+  warnings).
+- Harness gate: `pf2-slice-world` 13/13 (its crab turn-in now asserts 1059 XP).
+  `c1-kill-quests` rewritten to 171 XP (it asserted 180 while the row paid 285) but red
+  2 PASS / 10 FAIL / 2 SKIP at the giver root-row legs before any XP, identical on a HEAD
+  worktree (port 2100): pre-existing drift, recorded in the verify skill.
+- In-game (PO, GOD off): the pace to 10, a respawn beside you waits, an outlevelled mob
+  lets you closer, the Warlord without the bleed. Not done.
+
+**Schema:** DB none · wire none · conf +1 optional key (`game.mob.respawnGraceSeconds`) ·
+content 36 quest-XP rows + 1 skill · zone none · lang none.

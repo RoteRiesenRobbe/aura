@@ -4,7 +4,7 @@
 // Boundary: this script owns the FOUR C1 quests — that each giver carries the
 // offer row, that one of them (boars-in-the-field) walks end to end (accept →
 // tracker → six real kills → dialogue-stage tracker → turn-in pays exactly its
-// authored 180 XP, once), and that the show-rule closes the row afterwards.
+// authored 171 XP, once), and that the show-rule closes the row afterwards.
 // The C4 quests belong to chunkC4-quests.mjs; the panel itself to
 // chunk3b-ii-conversation.mjs. It never asserts how much quest content exists.
 //
@@ -24,7 +24,7 @@
 // ⚑ XP 20000 first (→ level 15): scales the seeded Damage aura enough to kill
 // an L2 boar in a few ticks, AND makes every mob near the farm gray (≤ L9
 // pays 0), so the only XP the bar can move by during leg A is the turn-in's
-// authored 180 — the payment assert cannot be contaminated by hunt kills or a
+// authored 171 (RT3 R19; it read 180 while the row paid 285) — the payment assert cannot be contaminated by hunt kills or a
 // mid-window ding.
 //
 // ⚑ Restart aurad first and run this script ALONE (standing conversant rule).
@@ -360,8 +360,8 @@ try {
     await clickRow("I've killed the boars");
     const done = await waitForJournal((j) => inList(j.completed, titleOf('boars-in-the-field')));
     const xpAfter = await xpInLevel();
-    check('A9 the turn-in completes the quest and pays EXACTLY the authored 180 XP',
-      inList(done?.completed ?? [], titleOf('boars-in-the-field')) && xpAfter - xpBefore === 180,
+    check('A9 the turn-in completes the quest and pays EXACTLY the authored 171 XP',
+      inList(done?.completed ?? [], titleOf('boars-in-the-field')) && xpAfter - xpBefore === 171,
       `XP ${xpBefore} → ${xpAfter}, completed=${JSON.stringify((done?.completed ?? []).map((q) => q.title))}`);
 
     // Same C2 D1 consequence as A4: the journal read above left the Reinhard.

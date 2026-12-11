@@ -1,5 +1,5 @@
 {
-  "_comment": "The Wanderer's (id Lamplighter) Dire Wolf cull. Its pack is the four Dire Wolves by the Shaman in the Deep Woods, placed at levels 9-10; the quest level follows the pack's top level, and the turn-in row in lamplighter.json pays the half-level price at that level (774 XP). Count 4 leans on the pack's respawn. Level and XP [PLACEHOLDER].",
+  "_comment": "The Wanderer's (id Lamplighter) Dire Wolf cull. Its pack is the four Dire Wolves by the Shaman in the Deep Woods, placed at levels 9-10; the quest level follows the pack's top level, and the turn-in row in lamplighter.json pays the quest-XP price at that level (464 XP). Count 4 leans on the pack's respawn. Level and XP [PLACEHOLDER].",
   "id": "dire-wolves-in-the-forest",
   "level": 10,
   "stages": [

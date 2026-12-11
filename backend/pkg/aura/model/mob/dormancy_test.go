@@ -124,3 +124,12 @@ func TestDormantFlag_RoundTrips(t *testing.T) {
 	m.SetDormant(false)
 	assert.False(t, m.Dormant())
 }
+
+// The clause that keeps the respawn grace (plan-playtest-round-2.md D7)
+// counting real ticks: a sleeping mob would hold its grace until a player
+// woke it, and hand out a fresh window to whoever walks up.
+func TestPristine_RespawnGraceIsRefused(t *testing.T) {
+	m := pristineMob(t)
+	m.SetRespawnGrace(150)
+	assert.False(t, m.Pristine(), "a running grace has to keep counting down")
+}

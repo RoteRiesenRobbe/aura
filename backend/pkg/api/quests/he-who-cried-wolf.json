@@ -1,5 +1,5 @@
 {
-  "_comment": "Hans's wolf quest: kill 6 wolves, report to Hans, who sends the player to the Town Crier, who sends them on to the Governor of Dionsburg. The Governor's turn-in pays, the L9 half-level rule at L3 (the pasture wolves). Count and reward [PLACEHOLDER].",
+  "_comment": "Hans's wolf quest: kill 6 wolves, report to Hans, who sends the player to the Town Crier, who sends them on to the Governor of Dionsburg. The Governor's turn-in pays, the quest-XP rule (0.3 of a level since RT3 D6) at L3 (the pasture wolves). Count and reward [PLACEHOLDER].",
   "id": "he-who-cried-wolf",
   "level": 3,
   "stages": [

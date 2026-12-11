@@ -1,5 +1,5 @@
 {
-  "_comment": "The orc warlord's cleave: a heavy sweep hitting up to 3 nearest enemies for 50 HP plus 7.5 per level, plus a bleed dot on the nearest enemy for 11 HP plus 2 per level over 4 ticks at 45-tick intervals, both within a 1.6-unit ring on the same 90-tick beat. The boss's only active aura; the shared cadence makes both halves land together every swing. All values placeholder.",
+  "_comment": "The orc warlord's cleave: a heavy sweep hitting up to 3 nearest enemies for 50 HP plus 7.5 per level within a 1.6-unit ring every 90 ticks. The boss's only active aura. No bleed: the playtest asked for the fight without a dot. All values placeholder.",
   "id": 128,
   "name": "WarlordCleave",
   "icon": "lorc/meat-cleaver",
@@ -23,22 +23,6 @@
       "targetsEnemies": true,
       "selector": "nearest",
       "maxTargets": 3,
-      "tickInterval": 90
-    },
-    {
-      "type": "dot_aura",
-      "radius": 1.6,
-      "radiusPerLevel": 0.0,
-      "damageHP": 11,
-      "damageHPPerLevel": 2.0,
-      "damageTags": ["physical", "bleed"],
-      "dotTicks": 4,
-      "dotTickInterval": 45,
-      "variance": 0.15,
-      "targetsAllies": false,
-      "targetsEnemies": true,
-      "selector": "nearest",
-      "maxTargets": 1,
       "tickInterval": 90
     }
   ]

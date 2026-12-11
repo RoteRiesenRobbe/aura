@@ -100,8 +100,8 @@ func TestAuraSpecOf_RejectsDivergentGeometry(t *testing.T) {
 	assert.Contains(t, err.Error(), "radius")
 }
 
-// WarlordCleave's shape: a 35-tick sweep on 3 targets plus a 50-tick bleed on
-// 1. Divergent cadence and target count are real authored content and must be
+// A sweep+bleed shape (WarlordCleave's until RT3 removed its bleed): a 35-tick
+// sweep on 3 targets plus a 50-tick bleed on 1. Divergent cadence and target count are real authored content and must be
 // modelled faithfully, not rejected — this is exactly what the old
 // firstDamageEffect mapping dropped on the floor.
 func TestAuraSpecOf_ModelsDivergentCadenceAndTargets(t *testing.T) {

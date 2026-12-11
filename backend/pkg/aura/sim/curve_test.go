@@ -240,13 +240,16 @@ func TestXPModel_GrayTruncatesTheTaperAtAMeaningfulPay(t *testing.T) {
 // KillsPerLevel divides by the unrounded base(P) while KillsPerLevelAt divides
 // by the rounded award the server actually hands out, so the sweep column has
 // always been very slightly optimistic (7.5005 vs 7.47 at L6, worst case
-// ~1.25% = half an XP over the smallest base). Recorded rather than
-// "corrected": the column's meaning is what must not move.
+// = half an XP over that level's base). Recorded rather than "corrected": the
+// column's meaning is what must not move. The tolerance is that half XP, so it
+// follows the base (RT3 D6 cut it from 20 to 12, which made 0.5 XP worth 2.9 %
+// at L2).
 func TestXPModel_KillsPerLevelAtAgreesWithTheAtLevelColumn(t *testing.T) {
 	x := defaultXPModel()
 
 	for level := 1; level <= 30; level++ {
-		assert.InEpsilon(t, x.KillsPerLevel(level), x.KillsPerLevelAt(level, level, 1, 1), 0.02,
+		base := x.KillBase * math.Pow(x.KillGrowth, float64(level-1))
+		assert.InEpsilon(t, x.KillsPerLevel(level), x.KillsPerLevelAt(level, level, 1, 1), 0.5/base+0.001,
 			"the diagonal is the at-level reading, L%d", level)
 	}
 

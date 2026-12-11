@@ -201,15 +201,24 @@ func TestNewMob_VarianceRollUsesSaltedSeedNotEntityIDAlone(t *testing.T) {
 	def.Factors.BaseMaxHealth = 1000
 	def.Factors.MaxHealthVariance = 0.1
 
-	m := NewMob(def, 0, nil)
-	id := m.Basic().ID()
+	// Several mobs, not one: the pool rounds to whole HP in [900, 1100], so a
+	// salted roll equals the id-only roll by chance about 1 time in 200, and
+	// which id a test gets depends on how many entities earlier tests made
+	// (RT3's grace tests shifted it onto such a coincidence). Eight matching
+	// by chance is ~1e-18; eight matching because the salt is ignored is certain.
+	diverged := false
+	for i := 0; i < 8; i++ {
+		m := NewMob(def, 0, nil)
+		// Reproduce the roll the pre-fix id-only seed (rand.NewSource(int64(id)))
+		// would have produced for this exact mob.
+		oldRng := rand.New(rand.NewSource(int64(m.Basic().ID())))
+		oldHP := vitals.VitalSign(vitals.HP(vitals.RollVariance(1000, 0.1, oldRng)))
+		if oldHP != m.MaxHealth() {
+			diverged = true
+		}
+	}
 
-	// Reproduce the roll the pre-fix id-only seed (rand.NewSource(int64(id)))
-	// would have produced for this exact mob.
-	oldRng := rand.New(rand.NewSource(int64(id)))
-	oldHP := vitals.VitalSign(vitals.HP(vitals.RollVariance(1000, 0.1, oldRng)))
-
-	assert.NotEqual(t, oldHP, m.MaxHealth(),
+	assert.True(t, diverged,
 		"with a process salt set, the variance roll must diverge from the entity-ID-only roll (§27.2.2)")
 }
 

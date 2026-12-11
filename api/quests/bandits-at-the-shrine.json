@@ -1,5 +1,5 @@
 {
-  "_comment": "The Emberkeeper's kill quest: 6 Bandits. The objective counts the Bandit species only, so archers, pyromancers, healers and drummers do not credit it. Turn-in XP on his row: the half-level rule at L13, ½ × 300 × 1.2¹². All values [PLACEHOLDER].",
+  "_comment": "The Emberkeeper's kill quest: 6 Bandits. The objective counts the Bandit species only, so archers, pyromancers, healers and drummers do not credit it. Turn-in XP on his row: the quest-XP rule at L13, 0.3 × 300 × 1.2¹². All values [PLACEHOLDER].",
   "id": "bandits-at-the-shrine",
   "level": 13,
   "stages": [

@@ -122,6 +122,12 @@ type GameConfig struct {
 	DayTimeSeconds         uint64
 	MobChaseIntoAuraMargin float32
 
+	// MobRespawnGraceTicks is how many ticks a respawned mob ignores players
+	// unless hit (plan-playtest-round-2.md D7), resolved from the conf's
+	// game.mob.respawnGraceSeconds. Only the respawn arms it, never the boot
+	// spawn.
+	MobRespawnGraceTicks int
+
 	// Mob dormancy's wake volume (plan-world-scale.md D6), as DIMENSIONLESS
 	// multiples of the AOI box rather than distances in units: the volume is
 	// derived from constant.ViewPortWidth/Height at the read site, so it tracks

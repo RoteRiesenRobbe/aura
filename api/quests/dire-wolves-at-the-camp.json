@@ -1,5 +1,5 @@
 {
-  "_comment": "The Shaman's kill quest: 6 Dire Wolves. The Wanderer's dire-wolves-in-the-forest counts the same species, so one kill credits both. Turn-in XP on his row: the half-level rule at L11. All values [PLACEHOLDER].",
+  "_comment": "The Shaman's kill quest: 6 Dire Wolves. The Wanderer's dire-wolves-in-the-forest counts the same species, so one kill credits both. Turn-in XP on his row: the quest-XP rule at L11. All values [PLACEHOLDER].",
   "id": "dire-wolves-at-the-camp",
   "level": 11,
   "stages": [

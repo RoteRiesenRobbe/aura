@@ -1,5 +1,5 @@
 {
-  "_comment": "Lore NPC at the city gate in the standing talkable-NPC shape (role creature + speed 0, faction townsfolk, collisionLayer 96 so players walk through and no aura targets him, xpFactor 0). Turns in wolves-on-the-road (carry-word to told-militia, 400 XP); turns in bears-at-the-walls for characters still holding it, offers it no longer; teaches nothing. All values [PLACEHOLDER].",
+  "_comment": "Lore NPC at the city gate in the standing talkable-NPC shape (role creature + speed 0, faction townsfolk, collisionLayer 96 so players walk through and no aura targets him, xpFactor 0). Turns in wolves-on-the-road (carry-word to told-militia, 240 XP); turns in bears-at-the-walls for characters still holding it, offers it no longer; teaches nothing. All values [PLACEHOLDER].",
 
   "id": 56,
   "name": "CityGuard",
@@ -42,7 +42,7 @@
               },
               {
                 "kind": "grant_xp",
-                "xp": 400
+                "xp": 240
               }
             ]
           },
@@ -68,7 +68,7 @@
               },
               {
                 "kind": "grant_xp",
-                "xp": 2300
+                "xp": 1380
               }
             ]
           },

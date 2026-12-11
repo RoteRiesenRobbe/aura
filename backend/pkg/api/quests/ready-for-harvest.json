@@ -1,5 +1,5 @@
 {
-  "_comment": "Flora's first quest, the opening. Benjamin teaches Harvest on the talk; a Beet takes damage only from a `harvest`-tagged aura, so the talk orders the field by content. Objectives in one stage are unordered. Reward on Flora's turn-in, the L9 half-level rule at L1. Count and reward [PLACEHOLDER].",
+  "_comment": "Flora's first quest, the opening. Benjamin teaches Harvest on the talk; a Beet takes damage only from a `harvest`-tagged aura, so the talk orders the field by content. Objectives in one stage are unordered. Reward on Flora's turn-in, the quest-XP rule (0.3 of a level since RT3 D6) at L1. Count and reward [PLACEHOLDER].",
   "id": "ready-for-harvest",
   "level": 1,
   "stages": [

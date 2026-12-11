@@ -413,6 +413,11 @@ type Mob struct {
 	campEngagementTicks int
 	ignoreAcquireID     uint64
 	ignoreAcquireTicks  int
+	// respawnGraceTicks: a freshly respawned mob acquires nobody from its
+	// sensor until this runs out, unless it is hit first
+	// (plan-playtest-round-2.md D7, F28). Threat retaliation is never gated.
+	respawnGraceTicks int
+	inRespawnGrace    bool // this tick is in grace; set by updateAggro
 
 	health vitals.VitalSign
 	// baseMaxHealth is the mob's pool at the BASELINE curve position, with its
@@ -1026,6 +1031,16 @@ func (m *Mob) SetTTLTicks(t int) {
 	m.ttlTicks = t
 }
 
+// SetRespawnGrace arms D7's respawn grace (plan-playtest-round-2.md): for t
+// ticks the mob acquires nobody from its sensor; a hit ends it at once. The
+// spawn point's respawn is its only caller.
+func (m *Mob) SetRespawnGrace(t int) {
+	m.respawnGraceTicks = t
+}
+
+// RespawnGrace reports the ticks of respawn grace left.
+func (m *Mob) RespawnGrace() int { return m.respawnGraceTicks }
+
 // SetDespawnOnCooldownFire marks this mob as consumed by its own detonation
 // (spawn site only) - see the field's note. The projectile spawn path is its
 // only caller.
@@ -1545,6 +1560,19 @@ func (m *Mob) updateAggro() {
 		m.buffs.DropCalm()
 	}
 
+	// D7's respawn grace (plan-playtest-round-2.md): counted here, above the
+	// branches, because every branch must burn it (Pristine refuses a mob with
+	// grace left) and the branches clear tookDamage. This tick is in grace
+	// unless it was hit; a hit ends the grace for good. Only the ordinary
+	// targeting path reads it, and only to skip sensor acquisition: threat
+	// retaliation is never gated.
+	m.inRespawnGrace = m.respawnGraceTicks > 0 && !m.tookDamage
+	if m.tookDamage {
+		m.respawnGraceTicks = 0
+	} else if m.respawnGraceTicks > 0 {
+		m.respawnGraceTicks--
+	}
+
 	switch {
 	// A calmed mob acquires nothing and holds no target — it has walked out of
 	// the fight. Ahead of the pacifist branch because calm is the stronger
@@ -1604,6 +1632,7 @@ func (m *Mob) updateEnemyTargeting() {
 		m.ignoreAcquireTicks--
 	}
 
+
 	// Campfire hard safe-zone (Pass A, decision 4): a target that reaches the
 	// fire breaks the chase outright — threat cleared, aura off, walk home.
 	// Checked BEFORE retention, so the cleared table cannot re-latch the same
@@ -1620,6 +1649,9 @@ func (m *Mob) updateEnemyTargeting() {
 	}
 
 	if m.aggroTarget == nil {
+		if m.inRespawnGrace {
+			return
+		}
 		if target := m.findAggroTarget(); target != nil {
 			m.setAggroTarget(target)
 		}
@@ -1747,6 +1779,14 @@ func (m *Mob) findAggroTarget() model.Combatant {
 		if m.blockedBySafeZone(target.Position()) {
 			continue
 		}
+		// A player who outlevels the mob must come closer (R21): the sensor
+		// keeps its authored size, the reach shrinks per target.
+		if p, ok := target.(leveledTarget); ok {
+			f := aggroReachFactor(int(p.Progression().Level), m.Level())
+			if f < 1 && target.Position().Sub(m.Position()).Abs() > m.aggroAura.Radius*f+target.Radius() {
+				continue
+			}
+		}
 		d := target.Position().Sub(m.Position()).AbsSq()
 		if nearest == nil || d < bestDistance {
 			nearest = target
@@ -1755,6 +1795,37 @@ func (m *Mob) findAggroTarget() model.Combatant {
 	}
 
 	return nearest
+}
+
+// Level-relative aggro range (plan-playtest-round-2.md R21, F42; WoW's rule,
+// shrink half only): every level the player is above the mob takes
+// aggroShrinkPerLevel off the authored aggroRadius, down to aggroShrinkFloor.
+// A player at or below the mob's level meets the full radius. Proactive
+// acquisition only: retaliation and the leash read the authored sensor.
+// [PLACEHOLDER both]
+const (
+	aggroShrinkPerLevel = 0.1
+	aggroShrinkFloor    = 0.5
+)
+
+// leveledTarget is a target with a player level (players; the slice of
+// model.PlayerEntity the reach rule reads).
+type leveledTarget interface {
+	Progression() model.PlayerProgression
+}
+
+// aggroReachFactor is the multiplier on the authored aggro radius for a player
+// of playerLevel against a mob of mobLevel.
+func aggroReachFactor(playerLevel, mobLevel int) float32 {
+	above := playerLevel - mobLevel
+	if above <= 0 {
+		return 1
+	}
+	f := 1 - aggroShrinkPerLevel*float32(above)
+	if f < aggroShrinkFloor {
+		return aggroShrinkFloor
+	}
+	return f
 }
 
 // threatEntry holds one threat-table row: the accumulated threat plus the

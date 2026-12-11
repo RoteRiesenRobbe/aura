@@ -1,5 +1,5 @@
 {
-  "_comment": "The City Guard's bear cull: 5 Bears near the city walls, 2300 XP on his turn-in row (the L9 half-level rule at L16). PARKED: nobody offers it; the turn-in stays for characters who hold it. Text deliberately plain.",
+  "_comment": "The City Guard's bear cull: 5 Bears near the city walls, 1380 XP on his turn-in row (the quest-XP rule (0.3 of a level since RT3 D6) at L16). PARKED: nobody offers it; the turn-in stays for characters who hold it. Text deliberately plain.",
 
   "id": "bears-at-the-walls",
   "level": 16,

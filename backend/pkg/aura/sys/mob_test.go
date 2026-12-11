@@ -348,6 +348,27 @@ func TestSpawnPoint_RespawnsAtSameSpotAfterTimer(t *testing.T) {
 	assert.NotEqual(t, first.Basic().ID(), second.Basic().ID(), "respawn is a fresh mob")
 }
 
+// D7 (plan-playtest-round-2.md RT3, F28): only a RESPAWN arms the grace. The
+// boot spawn does not: nobody stands beside a mob the server just placed.
+func TestSpawnPoint_ARespawnArmsTheGraceAndTheBootSpawnDoesNot(t *testing.T) {
+	ms, g := newMobSystemWith([]world.Spawn{
+		{Def: testMobDef(), X: 3, Y: 8, RespawnTicks: 10},
+	})
+	g.cfg.MobRespawnGraceTicks = 150
+
+	g.tick = 0
+	ms.Update(0)
+	require.Len(t, g.added, 1)
+	assert.Zero(t, g.added[0].(*mob.Mob).RespawnGrace(), "the boot spawn has no grace")
+
+	killMob(g.added[0])
+	ms.Update(0)
+	g.tick = 10
+	ms.Update(0)
+	require.Len(t, g.added, 2)
+	assert.Equal(t, 150, g.added[1].(*mob.Mob).RespawnGrace(), "the respawn waits the configured ticks")
+}
+
 func TestSpawnPoint_RespawnVarianceWithinBand(t *testing.T) {
 	ms, _ := newMobSystemWith(nil)
 	p := &spawnPoint{respawnTicks: 100, variancePct: 0.2}

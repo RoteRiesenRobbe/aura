@@ -285,7 +285,9 @@ func (n *MobSystem) Update(dt float32) {
 	tick := n.game.Ticks()
 	for i := range n.points {
 		if p := &n.points[i]; p.liveMobID == 0 && tick >= p.respawnAt {
-			n.spawnAt(i)
+			// D7 (plan-playtest-round-2.md, F28): a respawn waits before it
+			// aggroes; the boot spawn above does not.
+			n.spawnAt(i).SetRespawnGrace(n.game.Config().MobRespawnGraceTicks)
 		}
 	}
 }
@@ -470,7 +472,7 @@ func (n *MobSystem) rollDelay(p *spawnPoint) int {
 // within its radius (chunk 5a); the wander anchor stays the AUTHORED point —
 // anchoring on the roll would drift the territory (gotcha #7). Waypoint and
 // stationary mobs spawn exactly at the authored spot.
-func (n *MobSystem) spawnAt(idx int) {
+func (n *MobSystem) spawnAt(idx int) *mob.Mob {
 	p := &n.points[idx]
 	m := mob.NewMob(p.def, n.game.Config().MobChaseIntoAuraMargin, n.space)
 	pos := p.pos
@@ -505,6 +507,7 @@ func (n *MobSystem) spawnAt(idx int) {
 	// (onMobDeath) or ineligible for dormancy (pointOwned).
 	n.pointByMob[p.liveMobID] = idx
 	n.game.AddEntity(m)
+	return m
 }
 
 // randomInDisc rolls a uniform offset within a disc of the given radius.

@@ -169,3 +169,17 @@ func mustFactions(t *testing.T) factions.Registry {
 	require.NoError(t, err)
 	return fr
 }
+
+// F58 (plan-playtest-round-2.md RT3): the Orc Warlord carries no damage over
+// time. PT-1206's testers liked the group fight and asked for the bleed to go.
+// Derived from whatever kit he authors, so a new skill with a dot trips it too.
+func TestContent_TheOrcWarlordHasNoDot(t *testing.T) {
+	warlord, err := contentRegistry(t).GetByName("OrcWarlord")
+	require.NoError(t, err)
+	require.NotEmpty(t, warlord.Skills)
+	for _, s := range warlord.Skills {
+		for _, e := range s.Def.Effects {
+			assert.NotEqual(t, skills.EffectTypeDotAura, e.Type, "%s carries a dot_aura", s.Def.Name)
+		}
+	}
+}

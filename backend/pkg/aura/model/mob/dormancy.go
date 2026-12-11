@@ -65,8 +65,9 @@ func (m *Mob) Pristine() bool {
 	if m.owner != nil || m.charmer != nil {
 		return false
 	}
-	// Anything with a countdown must keep counting.
-	if m.ttlTicks > 0 {
+	// Anything with a countdown must keep counting: the respawn grace too, or
+	// a sleeping mob would keep its grace until a player woke it.
+	if m.ttlTicks > 0 || m.respawnGraceTicks > 0 {
 		return false
 	}
 	// Structures — campfires, braziers, totems — are excluded deliberately and

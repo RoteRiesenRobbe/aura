@@ -10,6 +10,10 @@ since have been closed. The authoritative full ledgers remain the plan-doc
 
 Entries are in the order they appeared (newest first, as of 2026-08-03).
 
+*(2026-12-11, the RT3 wrap: the PT-1206 entry fell off the cap of three and moved here verbatim.)*
+
+- **Prior: PT-1206, the vertical-slice playtest, and its round-2 plan** ✅ 2026-12-06/07 (docs only; `fe6380e5` capture + R75-R79, plan APPROVED 2026-12-07): 9 outside testers on live `20aac683` on version A, 0 bug reports. Feedback filed as `feedback.md` PT-1206 F1-F68 + server pull S1-S8; debrief rulings in `plan-vertical-slice.md` R75-R79; the plan rows became `docs/plan-playtest-round-2.md` RT1-RT9. Findings: testers ascended at 17-20 after about 2 h (stone 16, so levelling is too fast, R79); only 1 of 5 fresh ascenders came back as an heir (the leave-page lockout, RT1). **Schema: none (docs).**
+
 *(2026-12-10, the RT2 wrap: the VERTICAL SLICE VS-F1 entry fell off the cap of three and moved here verbatim.)*
 
 - **Prior: VERTICAL SLICE VS-F1, the Orc Warlord at the south gate (R58-R61)** ✅ DONE 2026-12-06 `0ebda69b` + `3e4e04b5`, LIVE as `ee6ec611` (ledger: `docs/plan-vertical-slice.md` §11 VS-F1): the arena just south of the city gate; the front stone outside it, price 16 + the Warlord killed this life, heirs at Reinhard's farmstead (R67, R68). Killed twice in PT-1206 by 6 and 4 players. Finding: a heir home must exist in the debug world too. **Schema: DB none · wire none · conf none · content 3 levels + stone gates · zone 4 anchors, 1 stone, 1 sign · lang 1 line.**

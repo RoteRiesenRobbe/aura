@@ -14,9 +14,10 @@ import (
 func TestKillXP_PlanWorkedExamples(t *testing.T) {
 	k := DefaultKillXP()
 
-	// "Carried level-3 at a level-23 boss kill: base(3) × 1.20 × 5 ≈ 173."
-	assert.EqualValues(t, 173, k.Award(3, 23, k.TierBoss, 1),
-		"§3.2: a carried level-3 gets ~0.4 of a level from an endgame boss, once")
+	// "Carried level-3 at a level-23 boss kill: base(3) × 1.20 × 5 ≈ 173" at
+	// base 20; base 12 since plan-playtest-round-2.md RT3 (D6) makes it ≈ 104.
+	assert.EqualValues(t, 104, k.Award(3, 23, k.TierBoss, 1),
+		"§3.2: a carried level-3 gets ~0.24 of a level from an endgame boss, once")
 
 	// "Level-30 farming rabbits (Δ = −29, GD = 8): mod = 0. Nothing, forever."
 	assert.Equal(t, 8, k.GrayDistance(30))
@@ -53,7 +54,7 @@ func TestKillXP_FlatKillsPerLevelWhenGrowthMatchesTheRequirement(t *testing.T) {
 		required := levelUpBase * math.Pow(levelUpGrowth, float64(level-1))
 		assert.InDelta(t, first, required/k.BaseAt(level), 0.0001, "kills per level at L%d", level)
 	}
-	assert.InDelta(t, 15, first, 0.01, "§3.1/D19: ~15 normal kills per level at the defaults")
+	assert.InDelta(t, 25, first, 0.01, "RT3 D6 (was D19's ~15): ~25 normal kills per level at the defaults")
 }
 
 func TestKillXP_UpwardBonusAndItsCap(t *testing.T) {

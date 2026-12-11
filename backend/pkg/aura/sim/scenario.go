@@ -32,8 +32,8 @@ type AuraSpec struct {
 	//
 	// DotHP defaults to DamageHP, the long-standing dot-only shorthand every
 	// roster preset uses. Setting BOTH to non-zero gives the aura a direct hit
-	// AND a dot from one application — WarlordCleave's sweep+bleed, the
-	// GiantSpider's bite+venom — and the spec then maps onto TWO effects.
+	// AND a dot from one application (the GiantSpider's bite+venom) and the
+	// spec then maps onto TWO effects.
 	//
 	// The two payloads may run at different cadences and target counts, as
 	// authored content does; DotApplyInterval and DotMaxTargets default to the

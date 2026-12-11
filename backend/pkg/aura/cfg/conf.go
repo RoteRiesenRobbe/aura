@@ -141,6 +141,10 @@ type Config struct {
 			// version A (off). [PLACEHOLDER]
 			CrowdPerAttacker float32 `json:"crowdPerAttacker"`
 			CrowdCap         float32 `json:"crowdCap"`
+			// RespawnGraceSeconds is how long a freshly respawned mob ignores
+			// players unless hit (plan-playtest-round-2.md D7, F28). Absent or
+			// ≤ 0 → the built-in 5 s. [PLACEHOLDER]
+			RespawnGraceSeconds float32 `json:"respawnGraceSeconds"`
 		} `json:"mob"`
 
 		// Combat holds factors that apply to every acting entity (player, mob,

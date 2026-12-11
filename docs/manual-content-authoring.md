@@ -199,7 +199,10 @@ faction and skills without a schema append (see §5).
    - `body`: `radius`, `aggroRadius` (required and `> 0` for a `creature`,
      which is every mob that is not a `structure`, pets included; **omit it on
      a `structure`** — a structure acquires nothing, and requiring one is what
-     produced the old `0.1` dummies)
+     produced the old `0.1` dummies). ⚑ It is the radius against a player at or
+     below the mob's level: each level the player is above takes 10 % off,
+     floor 50 % (`plan-playtest-round-2.md` R21), so author it for an at-level
+     player.
    - **Solid-obstacle mobs (campfire/bramble pattern):** optional
      `body.collisionLayer` / `collisionMask` override the defaults (layer
      34 = Viewport|Action, mask 80 = MobStatic|Border). Campfire `32/16` =
@@ -1640,8 +1643,11 @@ chunks C1–C3. `make -C backend build` (or `-content ../api`) picks it up.
 target player level, 1 or more; the loader hard-fails without it. It is what the
 giver's `!` and the quest's title are tinted by, with the mob nameplate's rule
 (grey / green / yellow / orange / red by its distance from the player's level).
-Aim it at the level the turn-in XP is priced for (the L9 half-level rule,
-`TestContent_QuestXPBudget`): a quest priced for L6 dire wolves is level 6.
+Aim it at the level the turn-in XP is priced for (`TestContent_QuestXPBudget`): a
+quest priced for L6 dire wolves is level 6. ⚑ The price is 0.3 of a level at the
+quest's level, `0.3 × 300 × 1.2^(L−1)` (the L9 half-level rule cut by 0.6,
+`plan-playtest-round-2.md` R19), and `TestContent_QuestXPAloneStaysBelowTheStone`
+fails if the quests below 16 add up to the stone on their own.
 
 ⭐ **Quest and stage ids are slugs**: lowercase letters, digits and `-`
 (`wolves-on-the-road`, `bring-it-back`), the rule region and area ids follow; the

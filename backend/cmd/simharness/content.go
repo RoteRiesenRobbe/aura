@@ -499,7 +499,7 @@ func auraSpecOf(def *skills.SkillDefinition, level int, powerScale float32) (sim
 		// authored radius does not mean what it looks like: that effect still
 		// reaches the full distance. Reject it instead of modelling a lie.
 		// Cadence and target count DO differ faithfully per effect
-		// (WarlordCleave's 35-tick sweep + 50-tick bleed) and are modelled.
+		// (a sweep and a bleed on different beats) and are modelled.
 		r := skills.Scaled(e.Radius, e.RadiusPerLevel, level)
 		if geometry == nil {
 			geometry = e

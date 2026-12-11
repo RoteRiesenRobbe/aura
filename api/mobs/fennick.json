@@ -62,7 +62,7 @@
             "id": "here-are-six-blue-mushrooms",
             "grants": [
               { "id": "good-ones-and-fresh-thank", "kind": "advance_quest", "quest": "mushrooms-for-the-gnome", "fromStage": "bring", "toStage": "done" },
-              { "kind": "grant_xp", "xp": 1605 }
+              { "kind": "grant_xp", "xp": 963 }
             ]
           },
           { "stock": "quest-progress", "next": "mushrooms_on_it" }
@@ -104,7 +104,7 @@
             "grants": [
               { "id": "now-i-can-brew", "kind": "advance_quest", "quest": "the-spider-queen", "fromStage": "bring", "toStage": "done" },
               { "kind": "teach_skill", "skill": "FenTonic" },
-              { "kind": "grant_xp", "xp": 1925 }
+              { "kind": "grant_xp", "xp": 1155 }
             ]
           },
           { "stock": "quest-progress", "next": "queen_on_it" }
@@ -129,7 +129,7 @@
             "id": "he-wants-the-glow",
             "grants": [
               { "id": "then-he-shall-have-it", "kind": "advance_quest", "quest": "light-feet", "fromStage": "travel", "toStage": "done" },
-              { "kind": "grant_xp", "xp": 645 }
+              { "kind": "grant_xp", "xp": 387 }
             ]
           }
         ]
@@ -161,7 +161,7 @@
             "id": "here-is-the-dust",
             "grants": [
               { "id": "still-glowing-i-will-grind", "kind": "advance_quest", "quest": "wisp-dust", "fromStage": "bring", "toStage": "done" },
-              { "kind": "grant_xp", "xp": 1114 }
+              { "kind": "grant_xp", "xp": 668 }
             ]
           },
           { "stock": "quest-progress", "next": "wisp_on_it" }

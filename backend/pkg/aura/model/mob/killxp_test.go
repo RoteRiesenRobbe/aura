@@ -5,6 +5,7 @@ package mob
 // fan-out stays participation-based no matter what the award comes to (L3).
 
 import (
+	"math"
 	"testing"
 
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/curve"
@@ -63,8 +64,10 @@ func TestKillXP_CarriedLowLevelIsBoundedAtAnEndgameBoss(t *testing.T) {
 	award := carried.xp[0]
 	assert.EqualValues(t, k.Award(3, 23, k.TierBoss, 1), award)
 
-	ceiling := uint64(float64(k.Award(3, 3, 1, 1)) * (1 + k.UpBonus*float64(k.UpCap)) * k.TierBoss)
-	assert.LessOrEqual(t, award, ceiling+1,
+	// From the unrounded base: a rounded at-level award times 6 would carry its
+	// half-XP rounding six times over (base 12 since RT3 D6 made that visible).
+	ceiling := uint64(math.Round(k.BaseAt(3) * (1 + k.UpBonus*float64(k.UpCap)) * k.TierBoss))
+	assert.LessOrEqual(t, award, ceiling,
 		"no kill in the world can beat their own at-level kill × the up-cap × the tier")
 }
 

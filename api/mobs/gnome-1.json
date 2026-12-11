@@ -46,7 +46,7 @@
             "id": "i-brought-the-shipment",
             "grants": [
               { "id": "wonderful-and-reinhards-letter", "kind": "advance_quest", "quest": "the-stolen-shipment", "fromStage": "deliver", "toStage": "done" },
-              { "kind": "grant_xp", "xp": 774 }
+              { "kind": "grant_xp", "xp": 464 }
             ]
           },
           { "stock": "quest-progress", "next": "shipment_on_it" }
@@ -126,7 +126,7 @@
             "grants": [
               { "id": "a-drop-of-lamp-oil", "kind": "advance_quest", "quest": "powder-for-pim", "fromStage": "travel", "toStage": "done" },
               { "kind": "teach_skill", "skill": "WispPowder" },
-              { "kind": "grant_xp", "xp": 1114 }
+              { "kind": "grant_xp", "xp": 668 }
             ]
           }
         ]

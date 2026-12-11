@@ -24,3 +24,17 @@ func TestConfig_EmptyPlayerBlock_ResolvesToDefaults(t *testing.T) {
 	assert.Equal(t, float32(0.05), g.PlayerConfig.WalkingSpeedPerTick,
 		"absent player.walkingSpeedPerTick must resolve to the built-in default, not an unmoving player")
 }
+
+// D7's respawn grace (plan-playtest-round-2.md RT3): an optional key in
+// seconds, resolved to ticks. Absent means the built-in 5 s [PLACEHOLDER].
+func TestConfig_RespawnGrace_DefaultsAndConvertsToTicks(t *testing.T) {
+	var g cfg.GameConfig
+	require.NoError(t, Config(&cfg.Config{})(&g))
+	assert.Equal(t, 150, g.MobRespawnGraceTicks, "absent: 5 s at 30 ticks per second")
+
+	conf := &cfg.Config{}
+	conf.Game.Mob.RespawnGraceSeconds = 2
+	g = cfg.GameConfig{}
+	require.NoError(t, Config(conf)(&g))
+	assert.Equal(t, 60, g.MobRespawnGraceTicks, "authored: 2 s")
+}

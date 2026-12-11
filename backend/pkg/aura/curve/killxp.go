@@ -80,8 +80,11 @@ type KillXP struct {
 // predates the block (the live server, §35/L5) paying a working economy
 // instead of nothing.
 //
-// Base 20 × Growth 1.2 is ~15 normal kills per level, flat across all 30
-// levels (D19, from the in-game pass: "too much XP overall"; D15 keeps growth
+// Base 12 × Growth 1.2 is ~25 normal kills per level, flat across all 30
+// levels: plan-playtest-round-2.md RT3 (D6, PO 2026-12-11) cut it from D19's
+// 20 (~15 kills) together with quest XP, after PT-1206 testers reached 17-20
+// at about 2 h against the stone's 16. (D19 itself came from an in-game pass:
+// "too much XP overall"; D15 keeps growth
 // flat — levels 21–30 are empty, so a late-game slowdown would lengthen a span
 // with no content). GrayBase 5 × GrayStep 10 is WoW Classic's OWN gray
 // distance (5 + ⌊P/10⌋: 5→8 across the span) — D18, ruled at the game surface:
@@ -92,7 +95,7 @@ type KillXP struct {
 // [PLACEHOLDER]
 func DefaultKillXP() KillXP {
 	return KillXP{
-		Base:         20,
+		Base:         12,
 		Growth:       1.2,
 		UpBonus:      0.05,
 		UpCap:        4,

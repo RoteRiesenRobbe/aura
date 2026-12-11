@@ -1,5 +1,5 @@
 {
-  "_comment": "The first quest: the Hermit sends a newcomer to Flora. A handoff with no objectives, turned in on Flora's root row 'The Hermit sent me.' (the eliza-sends-me shape). Reward: 150 XP (half of the level-1 requirement). The stage ids are persisted in quest progress.",
+  "_comment": "The first quest: the Hermit sends a newcomer to Flora. A handoff with no objectives, turned in on Flora's root row 'The Hermit sent me.' (the eliza-sends-me shape). Reward: 90 XP (0.3 of the level-1 requirement). The stage ids are persisted in quest progress.",
   "id": "village-welcome",
   "level": 1,
   "stages": [

@@ -1,11 +1,14 @@
 package core
 
 import (
+	"math"
+
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/appearance"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/ascension"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/cfg"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/items/mobs"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/mapfog"
+	"github.com/RoteRiesenRobbe/aura/pkg/aura/model/constant"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/model/player"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/quests"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/skills"
@@ -21,6 +24,13 @@ func Config(conf *cfg.Config) Configuration {
 		g.MobChaseIntoAuraMargin = conf.Game.MobChaseIntoAuraMargin
 		g.MobWakeMargin = conf.Game.Mob.WakeMargin
 		g.MobSleepMargin = conf.Game.Mob.SleepMargin
+
+		// D7's respawn grace (plan-playtest-round-2.md RT3). [PLACEHOLDER] 5 s.
+		graceSeconds := conf.Game.Mob.RespawnGraceSeconds
+		if graceSeconds <= 0 {
+			graceSeconds = 5
+		}
+		g.MobRespawnGraceTicks = int(math.Round(float64(graceSeconds) * constant.TicksPerSecond))
 
 		g.PlayerConfig.HealthGainTick = conf.Game.Player.HealthGainTick
 		g.PlayerConfig.WalkingSpeedPerTick = conf.Game.Player.WalkingSpeedPerTick
