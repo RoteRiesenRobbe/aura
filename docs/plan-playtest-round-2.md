@@ -567,7 +567,7 @@ shifted the ids onto one. It now asks any of 8 mobs to diverge. `content-npcs.md
 **Schema:** DB none · wire none · conf +1 optional key (`game.mob.respawnGraceSeconds`) ·
 content 36 quest-XP rows + 1 skill · zone none · lang none.
 
-### RT4a - Onboarding + campfires, the server half ✅ DONE 2026-12-13 `[uncommitted]`, not deployed
+### RT4a - Onboarding + campfires, the server half ✅ DONE 2026-12-13 `011546b2`, not deployed
 
 **Rulings:** R22, R23, R25 from the walkthrough; R31 (any fire completes the bind quest's
 first step) and R32 (death keeps the rest buffs) at the build. RT4b carries R26-R30.
