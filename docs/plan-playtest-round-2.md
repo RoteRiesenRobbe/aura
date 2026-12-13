@@ -7,7 +7,7 @@ through with the PO 2026-12-08: R5-R10 (D1 superseded, D2 struck, D3 sharpened).
 RT2 DONE 2026-12-10 (§11). RT3 built 2026-12-11 with R19-R21 (§11), PO look owed. RT4
 walked through with the PO 2026-12-13: R22-R30 (D5's auto-equip withdrawn, F20 reversed);
 RT4 split in two: RT4a (server + content: R22, R23, R25) DONE 2026-12-13 with R31-R32 (§11),
-RT4b (the client half: R26-R30) next.** Open PO calls in §7. Nine chunks (§5), ordered by
+RT4b (the client half: R26-R30) next.** §7 answered 2026-12-13 (R33-R35). Nine chunks (§5), ordered by
 severity (no playtest date, PO 2026-12-06); RT1-RT3 and RT4a done, RT4b next.
 
 **Owns:** every `docs/feedback.md` PT-1206 row whose door is "plan", except the rows another
@@ -213,6 +213,17 @@ every entrance uses E · **VS R79** levelling slows, the stone stays at 16 in ab
   R25 a respawn lands in a permanent fire's ring, which gives the player's own buffs back
   after 2 s; a login at the bound fire does the same. Accepted as is.
 
+**Open calls answered (PO, 2026-12-13, choice prompts):**
+
+- **R33 - Q7 (F48): two stuck mobs, found from the PO's memory:** a wisp in the bog inside
+  a wall or untraversable ground, and a goblin (kobold) in a cave. Zone loading refuses a
+  spawn inside a blocking structure, but not one on a prop or a wander radius reaching into
+  either. Parked: the PO checks both on live once round 2 is done; no sweep before that.
+- **R34 - Q8 (VS R78): convert, retire nothing** (amends D8). Every existing touch-area exit
+  becomes a talk exit (E). The touch-area kind and its code stay as they are; nothing is
+  removed. A zone edit only, so the passages plan is unchanged.
+- **R35 - Q1 (F15) gets its own session** after this one; it stays out of round 2.
+
 ## 3. Design
 
 ### D1 - The leave-page confirm never fires on a reload the game starts
@@ -257,8 +268,8 @@ Low-level mobs (level ≤ 5 [PLACEHOLDER]) get a smaller aggro radius via conten
 rule (F42). ⚑ Superseded by R21 (2026-12-11): a level-relative rule, no content caps.
 
 ### D8 - E everywhere [from VS R78]
-Every touch-area exit becomes a talk exit; the touch-area kind stays in code only if
-something else still uses it (checked at build). The passages plan's owner is told first.
+Every touch-area exit becomes a talk exit. **R34:** the touch-area kind and its code stay;
+only the placed exits change, so the passages plan is untouched.
 
 ### D9 - Others' castbars [from R4]
 Other actors' cast progress and skill id go on the wire; a small bar with the skill's name
@@ -279,7 +290,7 @@ part (deploy Call the Flock) can go any time with a content deploy.
 | **RT5** | Words + quests | F8, F34, F57, F62, F5, F16, F36, F37, F32, F65, F14 | Fokus; "All Focus cost:"; "Restock at a campfire"; flavour names (First Aid → Healing Tea, ids unchanged); Henrik split + fewer options; breadcrumbs to the city and the Sorrowfen; one-liners for every friendly NPC; a heal teacher in the church; deploy Call the Flock | M-L | DB none · wire none · conf none · content +1 NPC +1 quest · zone +1 spawn · lang en+de |
 | **RT6** | UI | F23, F43, F7, F25, F38, F6, F56, F37 (map half) | Spellbook: close button, equipped marks, skills with points to spend findable, drag and drop; quest rewards in the journal; summon time left; map: outline, zoom, place names on hover, player hover | L | DB none · wire maybe (summon expiry) · conf none · lang |
 | **RT7** | Looks | F3, F4, F39, F47 | Human NPC tokens at player size; Harvest, Summon Companion (the dog) and Sunk Chest icons (PONETI) | S-M | DB none · wire none · conf none · content sizes + icon keys |
-| **RT8** | World | VS R77, VS R78, F63, F48 | Remove the underworld exit into the city; D8 E everywhere; the Spider Queen lair smaller or filled; stuck mobs (places from the event log, Q7) | M | DB none · wire none · conf none · zone edits |
+| **RT8** | World | VS R77, VS R78, F63, F48 | Remove the underworld exit into the city; D8 E everywhere; the Spider Queen lair smaller or filled; stuck mobs parked (R33) | M | DB none · wire none · conf none · zone edits |
 | **RT9** | Castbars | F66, F64 | D9: others' castbars with names; the spider stun's wind-up | M-L | DB none · wire +cast fields on actors · conf none · content 1 cast time |
 
 **In-game (PO), per chunk:**
@@ -319,7 +330,8 @@ part (deploy Call the Flock) can go any time with a content deploy.
 
 ## 7. Open PO calls
 
-- **Q1 - F15: how a level-up shows** (R2): a separate discussion; nothing offered yet fits.
+- ~~**Q1 - F15: how a level-up shows** (R2): a separate discussion; nothing offered yet fits.~~
+  Answered 2026-12-13 (R35: a dedicated session after this one).
 - ~~**Q2 - D6: how much XP, and where:** quest XP, kill XP or both; proposed start: cut quest
   XP 30 % [PLACEHOLDER], re-measure.~~ Answered 2026-12-11 (R19: both, about 40 %).
 - ~~**Q3 - With VS R76, is a bind still needed?** Proposed: binding keeps Fly/HOME only, and
@@ -330,8 +342,10 @@ part (deploy Call the Flock) can go any time with a content deploy.
 - ~~**Q5 - F29/F59:** where exactly, and a screenshot?~~ Answered 2026-12-08 (R9).
 - ~~**Q6 - F52/F55:** which screen size and browser showed the squish?~~ Answered
   2026-12-09 (R15: an aspect audit, no screen repro).
-- **Q7 - F48:** where were mobs stuck? (Or wait for the event log.)
-- **Q8 - VS R78:** who tells the passages owner, and does their plan change or this one?
+- ~~**Q7 - F48:** where were mobs stuck? (Or wait for the event log.)~~ Answered 2026-12-13
+  (R33: a bog wisp and a cave goblin, the PO checks on live after round 2).
+- ~~**Q8 - VS R78:** who tells the passages owner, and does their plan change or this one?~~
+  Answered 2026-12-13 (R34: convert the exits, retire no code).
 - ~~**Q9 - S7:** the chat limit's numbers, and a mute for the PO?~~ Answered 2026-12-09
   (R16: S7 leaves round 2 for a chat protection list).
 
