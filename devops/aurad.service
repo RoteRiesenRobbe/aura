@@ -1,7 +1,16 @@
 [Unit]
 Description=Run aurad server
-After=network-online.target
-Wants=network-online.target
+# postgresql.service, not postgresql@18-main: Ubuntu orders every cluster unit
+# Before= that wrapper, so this waits for the database whatever its version.
+# Without it an unattended upgrade restarted both at once (2026-12-10) and the
+# boot's first query hit a database that was shutting down.
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+# The start rate limit is a [Unit] setting: under [Service] systemd ignored the
+# interval (warning on every reload), so the default 10 s window applied and 5
+# quick crashes would have stopped the restarts. 0 = never stop restarting.
+StartLimitIntervalSec=0
+StartLimitBurst=5
 
 [Service]
 Type=simple
@@ -25,8 +34,6 @@ AmbientCapabilities=CAP_NET_BIND_SERVICE
 # auto-restart
 RestartSec=3
 Restart=always
-StartLimitBurst=5
-StartLimitIntervalSec=0
 
 [Install]
 WantedBy=multi-user.target
