@@ -1615,6 +1615,26 @@ func (m *mobDefinition) mapGrant(where string, kind GrantKind, jg jsonInteractio
 func (m *mobDefinition) checkStandaloneRowShape(nodeID string, j int, opt *InteractionOption) error {
 	where := fmt.Sprintf("mob %q: interaction node %q option %d", m.Name, nodeID, j)
 
+	// ⭐ THE ONE BUNDLE ALLOWED (plan-playtest-round-2.md RT4 R23): a single
+	// bind_restock trailing a quest op, the bind quest's row. applyQuestRow
+	// performs it once the quest has moved, and the panel hides the fire's plain
+	// Bind & Restock while the row shows, so it neither renders twice nor is
+	// swallowed. Its line is the quest op's: the trailing grant says nothing.
+	if len(opt.Grants) >= 2 && opt.Grants[0].Kind.IsQuestKind() {
+		binds, otherStandalone := 0, 0
+		for i := 1; i < len(opt.Grants); i++ {
+			switch k := opt.Grants[i].Kind; {
+			case k == GrantBindRestock:
+				binds++
+			case k.isStandaloneKind():
+				otherStandalone++
+			}
+		}
+		if binds == 1 && otherStandalone == 0 {
+			return nil
+		}
+	}
+
 	standalone, others := 0, 0
 	var kind GrantKind
 	for i := range opt.Grants {

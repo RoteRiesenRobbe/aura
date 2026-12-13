@@ -91,7 +91,7 @@ Second round, same day (§7 Q1-Q6, each taken as proposed; plan approved):
   new maximum, never below 1** (Q3).
 - **R18. A weaker buff stream is kept** and takes over if a stronger one expires first (Q4).
 - **R19. Taking damage does not reset the rest clock**; only leaving the ring does (Q5).
-- **R20. Permanent world fires give no rest buffs** (Q6).
+- **R20. Permanent world fires give no rest buffs** (Q6). ⚑ Reversed 2026-12-13 by `plan-playtest-round-2.md` R25: a permanent fire gives each rester their own buffs, and the rest time is 2 s everywhere.
 
 Third round, 2026-11-03 (CT1 session start, PO in chat):
 
@@ -227,6 +227,9 @@ mobs). A camp with no buff traits skips the clock entirely.
 
 Per R12, nothing is persisted (`CharacterState` already excludes buffs). Death must clear
 them: verify whether respawn rebuilds the buff store or keeps it (L6).
+⚑ Amended 2026-12-13 (`plan-playtest-round-2.md` R32): death still clears the store, but the
+respawn now lands at a permanent fire (R22) that hands the player's own buffs back after 2 s
+(R25), so in practice death no longer costs them. Accepted by the PO.
 
 ## 4. What changes for the author
 

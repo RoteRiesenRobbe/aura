@@ -165,6 +165,7 @@ export function applyOwnEffects(state: TrayState, effects: OwnEffectData[] | und
             existing.kinds = e.kinds;
             existing.totalTicks = e.totalTicks;
             existing.expiresTick = e.expiresTick;
+            existing.level = e.level; // a stronger stream can take over mid-life (RT4 R25)
             existing.sustained = isSustained(e, isAura);
             existing.leavingAt = undefined; // caught again mid-sweep: steady, in place
         } else {

@@ -1053,6 +1053,31 @@
     "description": "Quest title of \"village-welcome\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
+  "quest.warm-by-the-fire.done.journal": "Flora told you how the fires work: if you fall, you wake at the nearest fire you have found, and Recall takes you back to your home fire.",
+  "@quest.warm-by-the-fire.done.journal": {
+    "description": "Journal (diary) entry of quest \"warm-by-the-fire\", stage \"done\": written in the player's voice, first person."
+  },
+  "quest.warm-by-the-fire.home.journal": "You warmed up at the fire and made it your home. Flora will want to hear.",
+  "@quest.warm-by-the-fire.home.journal": {
+    "description": "Journal (diary) entry of quest \"warm-by-the-fire\", stage \"home\": written in the player's voice, first person."
+  },
+  "quest.warm-by-the-fire.home.tracker": "Talk to Flora",
+  "@quest.warm-by-the-fire.home.tracker": {
+    "description": "Tracker line of quest \"warm-by-the-fire\", stage \"home\": the one objective line shown under the quest title."
+  },
+  "quest.warm-by-the-fire.title": "Warm by the Fire",
+  "@quest.warm-by-the-fire.title": {
+    "description": "Quest title of \"warm-by-the-fire\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
+    "x-maxLength": 30
+  },
+  "quest.warm-by-the-fire.warm.journal": "Flora told you to warm up at a campfire and make it your home. Hers is right beside her.",
+  "@quest.warm-by-the-fire.warm.journal": {
+    "description": "Journal (diary) entry of quest \"warm-by-the-fire\", stage \"warm\": written in the player's voice, first person."
+  },
+  "quest.warm-by-the-fire.warm.tracker": "Make the fire your home",
+  "@quest.warm-by-the-fire.warm.tracker": {
+    "description": "Tracker line of quest \"warm-by-the-fire\", stage \"warm\": the one objective line shown under the quest title."
+  },
   "quest.wisp-dust.bring.journal": "You have the dust of six wisps. Fennick is waiting for it at the south end of the swamp.",
   "@quest.wisp-dust.bring.journal": {
     "description": "Journal (diary) entry of quest \"wisp-dust\", stage \"bring\": written in the player's voice, first person."

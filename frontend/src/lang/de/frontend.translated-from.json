@@ -279,7 +279,7 @@
   "tooltip.at-campfire": " at your campfire",
   "tooltip.berserker": "Berserker: up to +{pct} damage at low Focus",
   "tooltip.calm": "Calms enemies in range for {duration}",
-  "tooltip.camp-trait.buff": "Resting at your camp: {stat} {amount}",
+  "tooltip.camp-trait.buff": "Resting at a campfire: {stat} {amount}",
   "tooltip.camp-trait.charges": "Camp charges: {amount}",
   "tooltip.camp-trait.duration": "Camp lifetime: {amount}",
   "tooltip.camp-trait.heal": "Camp aura level: {amount}",

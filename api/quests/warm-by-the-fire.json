@@ -1,0 +1,16 @@
+{
+  "_comment": "Flora's fire quest (plan-playtest-round-2.md RT4 R23, F44): binding taught in play. Offered on Flora's root from arrival; `warm` is advanced by the quest row on any campfire, which also binds (a trailing bind_restock); `home` is turned in on Flora's root row. Reward on the turn-in, the quest-XP rule (0.3 of a level) at L1. Reward [PLACEHOLDER].",
+  "id": "warm-by-the-fire",
+  "level": 1,
+  "stages": [
+    {
+      "id": "warm"
+    },
+    {
+      "id": "home"
+    },
+    {
+      "id": "done"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ package sys
 import (
 	"fmt"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/lang"
+	"slices"
 	"strings"
 
 	"github.com/EngoEngine/ecs"
@@ -1248,7 +1249,39 @@ func presentOptions(in *mobs.Interaction, node *mobs.InteractionNode, p learner,
 			})
 		}
 	}
-	return rows
+	return dropCampfireRowsAQuestRowCarries(node, rows)
+}
+
+// dropCampfireRowsAQuestRowCarries hides a plain campfire row while a shown
+// quest row carries the same campfire kind (plan-playtest-round-2.md RT4 R23):
+// the fire's Bind & Restock steps aside for the bind quest's row, which binds
+// too, so the panel never offers one act twice.
+func dropCampfireRowsAQuestRowCarries(node *mobs.InteractionNode, rows []model.ConversationOption) []model.ConversationOption {
+	var carried []mobs.GrantKind
+	for _, r := range rows {
+		opt := &node.Options[r.OptionIndex]
+		if r.Locked || len(opt.Grants) == 0 || !opt.Grants[0].Kind.IsQuestKind() {
+			continue
+		}
+		for _, g := range opt.Grants[1:] {
+			if g.Kind.IsCampfireKind() {
+				carried = append(carried, g.Kind)
+			}
+		}
+	}
+	if len(carried) == 0 {
+		return rows
+	}
+	kept := rows[:0]
+	for _, r := range rows {
+		opt := &node.Options[r.OptionIndex]
+		plain := r.GrantIndex != 255 && int(r.GrantIndex) < len(opt.Grants) &&
+			!opt.Grants[0].Kind.IsQuestKind() && slices.Contains(carried, opt.Grants[r.GrantIndex].Kind)
+		if !plain {
+			kept = append(kept, r)
+		}
+	}
+	return kept
 }
 
 // travelClosedReason is the wall a travel_to row names when it has no
@@ -1463,7 +1496,7 @@ func applyGrant(in *mobs.Interaction, p learner, src RowSource, travel travelSea
 		}
 		return g.Line, nil, true
 	case grant == 0 && g.Kind.IsQuestKind():
-		return applyQuestRow(opt, p)
+		return applyQuestRow(opt, p, travel)
 	default:
 		// A quest row's rewards are reached through the row itself (grant 0), never
 		// addressed directly — and a bare navigation row is not a grant at all.
@@ -1516,7 +1549,7 @@ func applyTravel(g *mobs.InteractionGrant, travel travelSeam) (string, *skills.S
 //
 // A refusal is silent and ordinary: a stale click from a player whose quest state
 // changed a tick ago looks exactly like this.
-func applyQuestRow(opt *mobs.InteractionOption, p learner) (string, *skills.SkillID, bool) {
+func applyQuestRow(opt *mobs.InteractionOption, p learner, travel travelSeam) (string, *skills.SkillID, bool) {
 	lead := &opt.Grants[0]
 	ledger := p.QuestLedger()
 	if ledger == nil {
@@ -1558,6 +1591,13 @@ func applyQuestRow(opt *mobs.InteractionOption, p learner) (string, *skills.Skil
 			// refusal (already running, or done) skips this reward alone, the
 			// way a skill already known is skipped above.
 			_ = ledger.AcceptAt(g.Quest, g.ToStage)
+		case mobs.GrantBindRestock:
+			// The bind quest's row binds too (RT4 R23). The quest has moved by
+			// now, the atomic rule's order; the row stands on the fire, so the
+			// seam refuses only when there is none (a test without travel).
+			if travel != nil {
+				travel.Campfire(g.Kind)
+			}
 		}
 	}
 	// The reply is the QUEST grant's line — the actor's answer to the row, which is

@@ -253,3 +253,68 @@ func TestRestClock_ARealPlayerRestingAtARealCamp(t *testing.T) {
 
 	assert.InDelta(t, 0.03, p.(model.StatBuffable).EffectiveStats().DamageDealtBonus, 1e-6)
 }
+
+// --- permanent fires (RT4 R25, plan-playtest-round-2.md) ----------------------------
+
+func TestRestTicks_TwoSeconds(t *testing.T) {
+	assert.Equal(t, 60, campRestTicks, "R25: 2 s at every fire [PLACEHOLDER]")
+}
+
+// A permanent fire has no owner: each player resting there gets THEIR OWN
+// traits, read when they land (a respec shows at the next rest).
+func TestRestClock_APermanentFireGivesEachResterTheirOwnBuffs(t *testing.T) {
+	strong, weak, none := newFakePlayer(), newFakePlayer(), newFakePlayer()
+	strong.campBuffs = damageOnly(0.04)
+	weak.campBuffs = damageOnly(0.01)
+	rc := newOwnRestFire(0.75, 60)
+	in := colliderSetOf(model.PlayerEntity(strong), model.PlayerEntity(weak), model.PlayerEntity(none))
+
+	rest(rc, campRestTicks, in)
+
+	assert.InDelta(t, 0.04, damageBonus(strong), 1e-6, "the strong rester gets their own")
+	assert.InDelta(t, 0.01, damageBonus(weak), 1e-6, "the weak rester gets their own, not the strong one's")
+	assert.True(t, none.buffs.Empty(), "a rester with no traits gets nothing")
+}
+
+func permanentFireMob() *mob.Mob {
+	def := campMobTestDef()
+	def.Skills = []mobs.MobSkill{{Def: campHealAuraDef(), Level: 1}}
+	return mob.NewMob(def, 0, nil)
+}
+
+func TestAddRestFire_ClocksFromTheFiresHealRing(t *testing.T) {
+	_, _, sk := campTestSetup(1)
+	fireMob := permanentFireMob()
+
+	sk.AddRestFire(fireMob)
+
+	rc := sk.restCamps[fireMob.Basic().ID()]
+	require.NotNil(t, rc, "a permanent fire always runs a rest clock (no owner to skip for)")
+	assert.True(t, rc.own, "its buffs are each rester's own")
+	assert.InDelta(t, 0.75, rc.ring, 1e-6, "the ring is the fire's heal radius")
+	assert.Equal(t, 60, rc.cycle)
+}
+
+// RT4 R25: a trait raised while resting at a permanent fire (one point per
+// spend, the way the spellbook buys) opens a stream per level; the tray shows
+// the strongest, so the last beat's level wins over the first, and an older
+// weak stream never masks it.
+func TestRestClock_ATraitRaisedAtAPermanentFireShowsTheRaisedStrength(t *testing.T) {
+	p := newFakePlayer()
+	rc := newOwnRestFire(0.75, 60)
+	in := colliderSetOf(model.PlayerEntity(p))
+
+	p.campBuffs = damageOnly(0.01)
+	rest(rc, campRestTicks, in)
+	p.campBuffs = damageOnly(0.05)
+	rest(rc, 60, in)
+
+	assert.InDelta(t, 0.05, damageBonus(p), 1e-6, "the raised stream counts")
+	var strength float32
+	for _, e := range p.buffs.OwnEffects() {
+		if e.Skill == restDamageID {
+			strength = max(strength, e.Strength)
+		}
+	}
+	assert.InDelta(t, 0.05, strength, 1e-6, "the tray circle carries the raised strength, so its level reads 5, not 1")
+}

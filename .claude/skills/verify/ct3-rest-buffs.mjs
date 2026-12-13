@@ -248,14 +248,20 @@ async function client(tag) {
       await c.cmd(`WARP ${id}`);
       await page.waitForTimeout(800);
     }
-    const need = buys.reduce((s, [, n]) => s + n, 0);
-    await c.until(() => wire.points >= need, 8_000);
-    for (const [id, n] of buys) await c.spend(id, n);
-    const bought = await c.until(() => buys.every(([id, n]) => c.level(id) === n));
+    // ⚑ Since RT4 R25 every permanent fire gives a rester their OWN buffs, so
+    // the traits are bought on open ground AFTER the Restock: bought at a fire,
+    // its 2 s beat lands part-bought levels and the baseline already carries
+    // the buffs this harness measures.
     await c.cmd(`WARP ${START}`);
     await page.waitForTimeout(2_000);
     const restocked = bound && await c.fireRow('Restock', true);
     await c.until(() => wire.charges >= 1);
+    await c.cmd(`WARP ${OPEN_GROUND.x * 120} ${OPEN_GROUND.y * 120}`);
+    await page.waitForTimeout(1_500);
+    const need = buys.reduce((s, [, n]) => s + n, 0);
+    await c.until(() => wire.points >= need, 8_000);
+    for (const [id, n] of buys) await c.spend(id, n);
+    const bought = await c.until(() => buys.every(([id, n]) => c.level(id) === n));
     return { bound, bought, restocked, charges: wire.charges, book: JSON.stringify(wire.spellbook) };
   };
   return c;
@@ -291,13 +297,21 @@ try {
   // --- 1-2. the clock -------------------------------------------------------------
   const placedAt = await owner.placeCamp();
   check(!!placedAt, 'the owner places a camp', `base max: owner ${ownBase?.max}, stranger ${strBase?.max}`);
-  await sleep(Math.max(0, placedAt + 3_000 - Date.now()));
+  // restTicks is 2 s since plan-playtest-round-2.md RT4 R25 (was 5 s).
+  await sleep(Math.max(0, placedAt + 1_000 - Date.now()));
   const early = [await owner.rest(), await stranger.rest()];
-  check(early.every((r) => r.length === 0), '3 s into the rest: no rest circle yet (restTicks = 5 s)', JSON.stringify(early));
-  await sleep(Math.max(0, placedAt + 9_000 - Date.now()));
+  // ⚑ Since RT4 R25 the owner may already carry their OWN buffs from resting at
+  // the permanent fire during setup (bind + Restock at spawnpoint-1): those
+  // circles are stale. What the camp's clock must not have done yet is refresh.
+  // ⚑ At 2 s the client's sight of the camp lags its placement by about as much
+  // as the clock itself, so "not yet" is below this harness's resolution: the
+  // Go pin TestRestClock_BuffsLandOnTheRestTickAndNotBefore owns the boundary.
+  // Logged, not checked.
+  console.log(`  (info) 1 s after the camp was seen: ${JSON.stringify(early.map((r) => r.map((c) => c.gone)))}`);
+  await sleep(Math.max(0, placedAt + 6_000 - Date.now()));
   const [ownRest, strRest] = [await owner.rest(), await stranger.rest()];
   const three = (r) => REST.every((id) => r.some((c) => c.id === id && !c.harmful && c.gone < 20));
-  check(three(ownRest) && three(strRest), '~9 s in: owner AND stranger carry the three rest circles, freshly full (R10)',
+  check(three(ownRest) && three(strRest), '~6 s in: owner AND stranger carry the three rest circles, freshly full (R10)',
     `owner ${JSON.stringify(ownRest)} | stranger ${JSON.stringify(strRest)}`);
 
   // --- 3. kinds ---------------------------------------------------------------------
@@ -362,10 +376,20 @@ try {
   await owner.page.waitForTimeout(4_000);
   const dead = await owner.rest();
   const deadMax = (await owner.health())?.max;
-  check(dead.length === 0 && deadMax === ownBase.max, 'death ends every rest buff (D11): no circle, the base maximum',
+  // ⚑ Since RT4 R22 + R25 the respawn lands AT a discovered fire, where the
+  // owner re-earns their own buffs within seconds. So no old stream survives:
+  // either nothing, or circles freshly earned at the respawn fire.
+  check(dead.every((c) => c.gone < 20), 'death ends the old rest buffs (D11): anything carried is freshly earned at the respawn fire (R22/R25)',
     `circles ${JSON.stringify(dead)} max ${deadMax} (base ${ownBase.max})`);
 } catch (e) {
   check(false, 'the run completed', e.message);
+  for (const p of browser.contexts().flatMap((c) => c.pages())) {
+    await p.screenshot({ path: `/tmp/ct3-fail-${p.url().length}-${Math.random().toString(36).slice(2, 6)}.png` }).catch(() => {});
+    console.log('  page state:', await p.evaluate(() => ({
+      accountHidden: document.getElementById('accountScreens')?.classList.contains('hidden'),
+      visible: [...document.querySelectorAll('#accountScreens > *')].filter((e) => !e.classList.contains('hidden')).map((e) => e.id),
+    })).catch((x) => x.message));
+  }
 } finally {
   const real = consoleErrors.filter((e) => !/favicon|webglcontextlost/i.test(e));
   check(real.length === 0, 'no console errors', real.slice(0, 3).join(' | '));

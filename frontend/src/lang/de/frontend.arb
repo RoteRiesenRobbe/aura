@@ -280,7 +280,7 @@
   "tooltip.at-campfire": " an deinem Lagerfeuer",
   "tooltip.berserker": "Berserker: bis zu +{pct} Schaden bei wenig Kraft",
   "tooltip.calm": "Besänftigt Gegner in Reichweite für {duration}",
-  "tooltip.camp-trait.buff": "Beim Rasten an deinem Lager: {stat} {amount}",
+  "tooltip.camp-trait.buff": "Beim Rasten an einem Lagerfeuer: {stat} {amount}",
   "tooltip.camp-trait.charges": "Lagerladungen: {amount}",
   "tooltip.camp-trait.duration": "Brenndauer des Lagers: {amount}",
   "tooltip.camp-trait.heal": "Stufe der Lageraura: {amount}",

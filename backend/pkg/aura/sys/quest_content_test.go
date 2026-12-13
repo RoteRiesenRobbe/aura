@@ -169,6 +169,14 @@ var twoRowExempt = map[string]bool{
 	"oil-for-the-lamps":  true,
 }
 
+// twoRowExemptSite exempts one turn-in SITE rather than a whole quest: the
+// fire's bind row of `warm-by-the-fire` is the step itself and must stand on
+// the fire's only node, glowing in its panel (plan-playtest-round-2.md RT4
+// R23, PO 2026-12-13). Flora's turn-in of the same quest keeps the shape.
+var twoRowExemptSite = map[string]bool{
+	"Campfire/warm-by-the-fire": true,
+}
+
 // walkedByOfferHalf names the exempt quests whose giver still walks the offer
 // half of the two-row shape.
 var walkedByOfferHalf = map[string]bool{
@@ -244,6 +252,9 @@ func TestContent_EveryQuestTurnsInBehindAProgressRow(t *testing.T) {
 			continue
 		}
 		name := s.mob.Name + "/" + q.ID
+		if twoRowExemptSite[name] {
+			continue
+		}
 		t.Run(name, func(t *testing.T) {
 			in := s.mob.Interaction
 			require.False(t, entries[s.mob][s.nodeID],

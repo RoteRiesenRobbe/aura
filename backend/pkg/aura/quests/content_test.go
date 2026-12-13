@@ -72,6 +72,7 @@ func contentRegistries(t *testing.T) (mobs.Registry, Registry) {
 // The authored census. A pin, not a rule: a fifth quest means a line here.
 var expectedQuests = map[string]string{
 	"village-welcome":    "Village Welcome",
+	"warm-by-the-fire":   "Warm by the Fire",
 	"turnip-chore":       "Turnip Chore",
 	"wolves-on-the-road": "Wolves on the Road",
 	"the-lost-lamp":      "The Lost Lamp", // retitled 2026-08-02 with the plain-text pass (no stylized quest text yet)
@@ -167,9 +168,9 @@ var expectedQuests = map[string]string{
 // the "startable in play" and "every stage reachable" pins, never from the
 // census.
 var parkedQuests = map[string]string{
-	"the-strays":        "plan-herding.md R7: replaced by back-to-the-pen; kept until the PO deletes or restores it",
-	"he-who-cried-wolf": "PO 2026-11-22 (plan-vertical-slice.md R27): Hans stopped offering it; the turn-in stays for characters on it until none holds it",
-	"the-lost-lamp":     "PO 2026-10-25 (content-zone-2-woodland.md §3.8): retired; the Lamplighter's oil-for-the-lamps took its place",
+	"the-strays":         "plan-herding.md R7: replaced by back-to-the-pen; kept until the PO deletes or restores it",
+	"he-who-cried-wolf":  "PO 2026-11-22 (plan-vertical-slice.md R27): Hans stopped offering it; the turn-in stays for characters on it until none holds it",
+	"the-lost-lamp":      "PO 2026-10-25 (content-zone-2-woodland.md §3.8): retired; the Lamplighter's oil-for-the-lamps took its place",
 	"bears-at-the-walls": "PO 2026-11-22 (plan-vertical-slice.md F26): the City Guard stopped offering it; the turn-in stays for characters on it until none holds it",
 }
 
@@ -419,6 +420,7 @@ func TestContent_QuestXPBudget(t *testing.T) {
 	// questXPCut of each (see the constant).
 	halfLevel := map[string]uint64{
 		"village-welcome":    150,
+		"warm-by-the-fire":   150, // Flora's fire (RT4 R23), the L1 price like her other first quests
 		"turnip-chore":       150,
 		"wolves-on-the-road": 400, // the City Guard's leg alone since F25 (the Shaman's is retired)
 

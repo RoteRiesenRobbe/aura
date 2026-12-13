@@ -6,8 +6,9 @@ through with the PO 2026-12-08: R5-R10 (D1 superseded, D2 struck, D3 sharpened).
 2026-12-08 (§11). RT2 walked through with the PO 2026-12-09: R11-R16 (S7 leaves the plan);
 RT2 DONE 2026-12-10 (§11). RT3 built 2026-12-11 with R19-R21 (§11), PO look owed. RT4
 walked through with the PO 2026-12-13: R22-R30 (D5's auto-equip withdrawn, F20 reversed);
-RT4's build next.** Open PO calls in §7. Nine chunks (§5), ordered by severity (no playtest date, PO
-2026-12-06); RT1-RT3 done, RT4 next.
+RT4 split in two: RT4a (server + content: R22, R23, R25) DONE 2026-12-13 with R31-R32 (§11),
+RT4b (the client half: R26-R30) next.** Open PO calls in §7. Nine chunks (§5), ordered by
+severity (no playtest date, PO 2026-12-06); RT1-RT3 and RT4a done, RT4b next.
 
 **Owns:** every `docs/feedback.md` PT-1206 row whose door is "plan", except the rows another
 plan owns (§1.2). **Builds on:** `plan-vertical-slice.md` R75-R79 (the debrief rulings),
@@ -201,6 +202,16 @@ every entrance uses E · **VS R79** levelling slows, the stone stays at 16 in ab
   nothing" for drawbacks only).
 - **R30 - F27: the red sword goes; red text "In combat" sits bottom right instead** (en+de).
   The native `title` goes with the icon.
+
+**RT4a build (PO, 2026-12-13, choice prompts after the harness):**
+
+- **R31 - Any fire completes "Warm by the Fire"'s first step.** Every fire shares the
+  Campfire definition, so while the stage runs every fire offers the binding row and wears
+  the yellow `?` overhead (not on the map: the map's markers read zone spawns, and no fire
+  is one). Accepted; the journal says "a campfire" (en+de).
+- **R32 - Death no longer costs the rest buffs** (amends campfire-traits D11). With R22 and
+  R25 a respawn lands in a permanent fire's ring, which gives the player's own buffs back
+  after 2 s; a login at the bound fire does the same. Accepted as is.
 
 ## 3. Design
 
@@ -555,3 +566,57 @@ shifted the ids onto one. It now asks any of 8 mobs to diverge. `content-npcs.md
 
 **Schema:** DB none · wire none · conf +1 optional key (`game.mob.respawnGraceSeconds`) ·
 content 36 quest-XP rows + 1 skill · zone none · lang none.
+
+### RT4a - Onboarding + campfires, the server half ✅ DONE 2026-12-13 `[uncommitted]`, not deployed
+
+**Rulings:** R22, R23, R25 from the walkthrough; R31 (any fire completes the bind quest's
+first step) and R32 (death keeps the rest buffs) at the build. RT4b carries R26-R30.
+
+**Built:**
+- **R22 (F50):** `ConnectionStateSystem.respawnFire` picks via the pure
+  `sys.NearestRespawnFire(fires, known, zones, exits, at)`: the nearest discovered fire in
+  the zone holding the death spot; a zone without one hops through its nearest exit's far
+  end (`core.RespawnExits`: talk exits with a resolved anchor, touch areas at their
+  centroid), up to 4 hops. Nothing discovered: the start. `core/game.go` wires the placed
+  zones and exits in. The respawn log line names the fire it chose. Pinned against the
+  shipped zones (`TestShippedZones_EveryInteriorDeathWakesAtAFire`: barn → 3, koboldCave →
+  4, spiderDen → 27, underworld → 13, wolfDen → 52).
+- **R23 (F44):** quest `warm-by-the-fire` (L1, warm → home → done, 90 XP after RT3's
+  cut); Flora's root rows "Can I sit by your fire?" / "About the fire."; the fire's quest
+  row "Warm up and make this my home" advances warm → home AND binds. The loader allows
+  exactly one trailing `bind_restock` after a quest op (`checkStandaloneRowShape`);
+  `applyQuestRow` binds after the quest op succeeds; `presentOptions` drops the plain
+  campfire row whose kind a shown, unlocked quest row carries. The two-row content rule
+  exempts the campfire site (`twoRowExemptSite`), census + XP budget pins updated.
+- **R25 (F20 reversed):** `SkillSystem.AddRestFire` gives every placed permanent fire a
+  rest clock (`restCamp.own`: each rester's `CampRestBuffs()`, not a snapshot), ring and
+  cycle from its heal aura; `aurad.go` registers each fire through `sys.RestFireSink`.
+  `campRestTicks` 150 → 60 (2 s) everywhere. Tooltip and the three trait descriptions say
+  "a campfire" (en+de).
+- **Tray fix (found by the harness):** `BuffTray.applyOwnEffects` never copied `level` onto
+  an existing circle, so a trait raised while resting at a fire kept reading "Lv 1/15".
+  Since CT3; R25 makes it common. One line + a vitest.
+
+**Findings for later:** `window.game.character` is set once (the console's subscriber
+unsubscribes), so after a respawn a harness reads the dead body; read the own nameplate
+from a cached root. `ct3-rest-buffs` is red at HEAD (the stranger's socket closes during
+setup): its stranger half proves nothing until that is fixed; "a Camp shares its owner's
+buffs" rests on the Go tests. A rejoin while dead still lands at the bind (only Respawn
+uses R22, consistent with the bind keeping login). `utility.recall.bind` ("Rest at any
+campfire to bind it.") is inaccurate: RT4b's help pass.
+
+**Verified:**
+- `go test -count=1 ./...` 40 packages ok, no FAIL (`AURA_TEST_DB_URL` unset: DB legs
+  skipped; no persisted state changed); `TestLang` refreshed; vitest 2084/2084, typecheck
+  clean, prod build ok.
+- Harness gate: new `rt4a-checks` 19/19 (the quest end to end with the binding row and its
+  glyph, the wire home campfire, nearest-fire respawn with the bind unchanged, the wolfDen
+  death waking at 52 where a straight line picks 13, the own buff at a permanent fire and
+  its raised level). `ct3-rest-buffs` updated for 2 s and a setup that buys on open ground
+  after the Restock: 5/12, the owner legs as at HEAD, the stranger reds identical to HEAD
+  `f0a32c10` (6/13, worktree on port 2100).
+- In-game (PO): Flora's quest, a death far from the bind, a cave death, rest at a world fire.
+  Not done.
+
+**Schema:** DB none · wire none · conf none · content +1 quest, Flora + campfire rows ·
+zone none · lang en+de.

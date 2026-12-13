@@ -1618,9 +1618,9 @@
       }
     }
   },
-  "tooltip.camp-trait.buff": "Resting at your camp: {stat} {amount}",
+  "tooltip.camp-trait.buff": "Resting at a campfire: {stat} {amount}",
   "@tooltip.camp-trait.buff": {
-    "description": "Skill tooltip of a campfire trait: the buff everyone resting at the player's camp gets.",
+    "description": "Skill tooltip of a campfire trait: the buff the player gets resting at any campfire, and everyone resting at the player's own camp.",
     "placeholders": {
       "stat": {
         "type": "String",

@@ -1594,6 +1594,31 @@ func TestMapMobDefinition_RejectsMisshapenCampfireRows(t *testing.T) {
 	}
 }
 
+// RT4 R23 (plan-playtest-round-2.md): the bind quest's row binds too, so a
+// bind_restock may TRAIL a quest op. It is the one campfire kind allowed into a
+// bundle, and only behind the lead: everything else above still stands.
+func TestMapMobDefinition_ABindMayTrailAQuestOp(t *testing.T) {
+	def, err := mapInteraction(t, `{"nodes": [{"id": "root", "lines": ["hi"], "options": [
+	  {"text": "Warm up", "grants": [
+	    {"kind": "advance_quest", "quest": "warm", "fromStage": "warm", "toStage": "home", "line": "a"},
+	    {"kind": "bind_restock"}]}]}]}`)
+	require.NoError(t, err)
+	grants := def.Interaction.Nodes[0].Options[0].Grants
+	require.Len(t, grants, 2)
+	assert.Equal(t, GrantBindRestock, grants[1].Kind)
+
+	for name, opt := range map[string]string{
+		"restock trails": `{"text": "W", "grants": [{"kind": "advance_quest", "quest": "warm", "fromStage": "warm", "toStage": "home", "line": "a"}, {"kind": "restock"}]}`,
+		"fly trails":     `{"text": "W", "grants": [{"kind": "advance_quest", "quest": "warm", "fromStage": "warm", "toStage": "home", "line": "a"}, {"kind": "fly"}]}`,
+		"bind leads":     `{"text": "W", "grants": [{"kind": "bind_restock", "line": "a"}, {"kind": "advance_quest", "quest": "warm", "fromStage": "warm", "toStage": "home", "line": "b"}]}`,
+		"bind + teach":   `{"text": "W", "grants": [{"kind": "bind_restock", "line": "a"}, {"kind": "teach_skill", "skill": "WispPowder", "line": "b"}]}`,
+		"two binds":      `{"text": "W", "grants": [{"kind": "advance_quest", "quest": "warm", "fromStage": "warm", "toStage": "home", "line": "a"}, {"kind": "bind_restock"}, {"kind": "bind_restock"}]}`,
+	} {
+		_, err := mapInteraction(t, `{"nodes": [{"id": "root", "lines": ["hi"], "options": [`+opt+`]}]}`)
+		assert.Error(t, err, name)
+	}
+}
+
 // --- skill_level (plan-appearance.md C5, D15) ---
 
 // skillNames is the narrow skill lookup ResolveSkillCondition needs.

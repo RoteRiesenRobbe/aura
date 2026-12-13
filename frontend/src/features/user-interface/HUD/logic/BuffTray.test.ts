@@ -89,6 +89,13 @@ describe('BuffTray tenant set', () => {
         expect(keys(s.beneficial)).toEqual(['2:0', '1:0']);
     });
 
+    it('takes a refreshed tenant\'s new level (a trait raised while resting at a fire, RT4 R25)', () => {
+        const s = createTrayState();
+        applyOwnEffects(s, [effect({skillId: 183, kinds: K.StatUp, level: 1})], 1000);
+        applyOwnEffects(s, [effect({skillId: 183, kinds: K.StatUp, level: 2})], 1060);
+        expect(s.beneficial.find((t) => t.key === '183:0')!.level).toBe(2);
+    });
+
     it('keeps positions stable while a tenant refreshes', () => {
         const s = createTrayState();
         applyOwnEffects(s, [effect({skillId: 1}), effect({skillId: 2})], 1000);

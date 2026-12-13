@@ -1334,10 +1334,13 @@ func TestReconnect_CarriesCampCharges(t *testing.T) {
 // builds a fresh player struct and the death scene carries no count), which is
 // exactly why it needs a test — nothing in the code says so. An unbound player
 // wakes at no fire of theirs, so nothing refills them.
-func TestRespawn_UnboundZeroesCampCharges(t *testing.T) {
+// Since RT4 R22 the respawn is the nearest DISCOVERED fire, so the charge-less
+// case is a player who has found none: the start is off the fire, on purpose.
+func TestRespawn_NoDiscoveredFireZeroesCampCharges(t *testing.T) {
 	s, g := newStateFixture(t)
 	fire := CampfireAnchor{ID: "spawnpoint-1", Pos: phy.Vec2f{X: 10, Y: 10}, DwellRadius: 0.75}
 	s.SetCampfireAnchors([]CampfireAnchor{fire})
+	s.SetDefaultSpawn(phy.Vec2f{X: -40, Y: -40})
 	c := newFakeClient()
 	p := joinPlayer(t, s, g, c, "Alice")
 	p.SetCampCharges(1)

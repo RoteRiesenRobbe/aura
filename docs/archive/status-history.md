@@ -10,6 +10,10 @@ since have been closed. The authoritative full ledgers remain the plan-doc
 
 Entries are in the order they appeared (newest first, as of 2026-08-03).
 
+*(2026-12-13, the RT4a wrap: the RT1 entry fell off the cap of three and moved here verbatim.)*
+
+- **Prior: PLAYTEST ROUND 2 RT1, the critical bugs (R5-R10)** ✅ DONE 2026-12-08 `23db335f`, not deployed (ledger: `docs/plan-playtest-round-2.md` §11 RT1): no leave-page confirm (F61); labels hide only in FULL darkness (F24); Remains draw no bar (F30); F29 reproduced: Pixi 8.4's texture GC on POOLED textures leaves a stale framebuffer and a terrain bake samples old text, so pooled textures are exempt (`PooledTextureGc.ts`). Verified: vitest 2080/2080, `f29-pit-mask` 21 corrupt masks → 0. **Schema: none.**
+
 *(2026-12-11, the RT3 wrap: the PT-1206 entry fell off the cap of three and moved here verbatim.)*
 
 - **Prior: PT-1206, the vertical-slice playtest, and its round-2 plan** ✅ 2026-12-06/07 (docs only; `fe6380e5` capture + R75-R79, plan APPROVED 2026-12-07): 9 outside testers on live `20aac683` on version A, 0 bug reports. Feedback filed as `feedback.md` PT-1206 F1-F68 + server pull S1-S8; debrief rulings in `plan-vertical-slice.md` R75-R79; the plan rows became `docs/plan-playtest-round-2.md` RT1-RT9. Findings: testers ascended at 17-20 after about 2 h (stone 16, so levelling is too fast, R79); only 1 of 5 fresh ascenders came back as an heir (the leave-page lockout, RT1). **Schema: none (docs).**

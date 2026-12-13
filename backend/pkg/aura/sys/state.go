@@ -226,11 +226,17 @@ type ConnectionStateSystem struct {
 	// defaultSpawn is the zone's `default-spawn` anchor (world.DefaultSpawnAnchor),
 	// nil when no zone authors one. Set, it wins over the starting fires.
 	defaultSpawn *phy.Vec2f
+	// zones and respawnExits are what a respawn measures in (RT4 R22): the
+	// placed zone rectangles, and every way out of a zone with where it leads.
+	// Empty zones mean one shared space (single-zone boots, bare tests).
+	zones        []cfg.PlacedBounds
+	respawnExits []RespawnExit
 	// campfireByID resolves a spawn-point id back to the placed fire. Rebuilt
 	// with the campfire list, never mutated after.
 	campfireByID map[string]CampfireAnchor
 	// anchors is the SPAWN-POINT ID of the campfire a client last bound to
-	// (the fire's Bind & Restock row); their respawn point. Keyed by client so it survives
+	// (the fire's Bind & Restock row): where login, Recall and HOME lead.
+	// Since RT4 R22 it no longer picks the respawn (respawnFire). Keyed by client so it survives
 	// death; dropped on disconnect (client UUIDs are per-connection).
 	//
 	// ⚑ An id rather than a position, because this is also what gets persisted.
@@ -346,6 +352,19 @@ func (s *ConnectionStateSystem) SetCampfireAnchors(campfires []CampfireAnchor) {
 		s.campfireByID[c.ID] = c
 	}
 }
+
+// RespawnExit is one way out of a zone, as a respawn measures through it
+// (RT4 R22): where the exit stands and where it leads, both world coordinates.
+type RespawnExit struct {
+	Pos  phy.Vec2f
+	Dest phy.Vec2f
+}
+
+// SetZones installs the placed zone rectangles a respawn measures in.
+func (s *ConnectionStateSystem) SetZones(zones []cfg.PlacedBounds) { s.zones = zones }
+
+// SetRespawnExits installs every exit a fire-less zone measures its respawn from.
+func (s *ConnectionStateSystem) SetRespawnExits(exits []RespawnExit) { s.respawnExits = exits }
 
 // SetDefaultSpawn installs the fire-less start every unbound arrival lands at.
 func (s *ConnectionStateSystem) SetDefaultSpawn(pos phy.Vec2f) {
@@ -850,7 +869,8 @@ func (s *ConnectionStateSystem) closeClient(clientUUID uuid.UUID) {
 // tryRespawn upgrades a DEAD client's spectator back to a player (chunk 4):
 // the reserved name is reused verbatim (no mangling — it is still ours),
 // carried progression/skills are restored, the corpse is removed and the
-// spawn point is the bound campfire anchor (random fallback). A Respawn from
+// spawn point is the nearest discovered fire (respawnFire, RT4 R22), else the
+// start. A Respawn from
 // a client that never died is consumed and ignored.
 func (s *ConnectionStateSystem) tryRespawn(sp model.Spectator) bool {
 	if sp.Client().NextRespawn() == nil {
@@ -869,7 +889,6 @@ func (s *ConnectionStateSystem) tryRespawn(sp model.Spectator) bool {
 	s.game.RemoveEntity(sp.Basic())
 	s.game.RemoveEntity(dead.corpse.Basic())
 
-	log.Printf("🏕️ '%s' respawned!", dead.name)
 	sendAcceptMessage(client, s.tokenByClient[client.UUID()])
 
 	p := player.New(s.game, client, dead.name)
@@ -879,7 +898,9 @@ func (s *ConnectionStateSystem) tryRespawn(sp model.Spectator) bool {
 	p.SetLook(dead.corpse.Look())
 	p.SetAppearanceOwned(dead.owned)
 	dead.lineage.applyTo(p)
-	s.spawnAtHome(p, s.anchors[client.UUID()])
+	fire := s.respawnFire(client.UUID(), dead.corpse.Position())
+	s.spawnAtHome(p, fire)
+	log.Printf("🏕️ '%s' respawned at %q (%.1f, %.1f)", dead.name, fire, p.Position().X, p.Position().Y)
 	// Re-stamp full health AFTER progression/skills (triage item 14): the
 	// constructor stamped the base pool before +maxHealth passives were back.
 	p.VitalSigns().Health = p.MaxHealth()
@@ -1236,8 +1257,8 @@ func (s *ConnectionStateSystem) handleDeath(p model.PlayerEntity) {
 	client := p.Client()
 	sendObituaryMessage(client)
 	deathspot := p.Position()
-	// Off by default (PO 2026-12-05): the death penalty is the respawn at
-	// the bound fire, not lost XP.
+	// Off by default (PO 2026-12-05): the death penalty is the walk back from
+	// the nearest discovered fire (RT4 R22), not lost XP.
 	if p.Config().DeathXPLoss {
 		p.LoseCurrentLevelExperience()
 	}
@@ -1313,6 +1334,67 @@ func (s *ConnectionStateSystem) handleDeath(p model.PlayerEntity) {
 	// let the player be a new spectator at the spot of his demise
 	deathView := spectator.NewSpectator(deathspot, client)
 	s.game.AddEntity(deathView)
+}
+
+// respawnHops bounds how many exits a respawn follows out of fire-less zones
+// (RT4 R22): a cave whose exit leads into another fire-less interior is
+// followed on; two zones leading only into each other end at the start.
+const respawnHops = 4
+
+// respawnFire is the id of the fire a death at `at` wakes at (RT4 R22, from VS
+// R76): the client's nearest DISCOVERED permanent fire in the death's own
+// zone. A zone holding none measures again from the far end of its exit
+// nearest the point. "" (nothing found) sends spawnAtHome to the start.
+//
+// ⚑ Placed camps are never in s.campfires (L3), so they cannot be picked.
+// ⚑ The bind is not consulted: it keeps login, Recall and HOME (R23).
+func (s *ConnectionStateSystem) respawnFire(client uuid.UUID, at phy.Vec2f) string {
+	discovered := s.discovered[client]
+	if len(discovered) == 0 {
+		return ""
+	}
+	return NearestRespawnFire(s.campfires, discovered.contains, s.zones, s.respawnExits, at)
+}
+
+// NearestRespawnFire is respawnFire's measurement, pure so the shipped zones
+// can be checked against it (cmd/aurad): the nearest fire `known` accepts in
+// the zone holding `at`, else again from the far end of that zone's exit
+// nearest the point, at most respawnHops times. "" when nothing is found.
+// Empty zones mean one shared space.
+func NearestRespawnFire(fires []CampfireAnchor, known func(id string) bool,
+	zones []cfg.PlacedBounds, exits []RespawnExit, at phy.Vec2f) string {
+	zoneAt := func(p phy.Vec2f) int { return cfg.ZoneIndexAt(zones, p.X, p.Y) }
+	pos := at
+	for hop := 0; hop <= respawnHops; hop++ {
+		zone := zoneAt(pos)
+		best, bestDist := "", float32(math.MaxFloat32)
+		for _, c := range fires {
+			if !known(c.ID) || zoneAt(c.Pos) != zone {
+				continue
+			}
+			if d := c.Pos.Sub(pos).Abs(); d < bestDist {
+				best, bestDist = c.ID, d
+			}
+		}
+		if best != "" {
+			return best
+		}
+		var next phy.Vec2f
+		found, exitDist := false, float32(math.MaxFloat32)
+		for _, e := range exits {
+			if zoneAt(e.Pos) != zone {
+				continue
+			}
+			if d := e.Pos.Sub(pos).Abs(); d < exitDist {
+				next, exitDist, found = e.Dest, d, true
+			}
+		}
+		if !found {
+			return ""
+		}
+		pos = next
+	}
+	return ""
 }
 
 // respawnJitterRadius spreads campfire respawns in a small disc around the

@@ -47,6 +47,14 @@
             ]
           },
           {
+            "id": "can-i-sit-by-your-fire",
+            "next": "fire"
+          },
+          {
+            "id": "about-the-fire",
+            "next": "fire_running"
+          },
+          {
             "stock": "ask-task",
             "next": "harvest"
           },
@@ -127,6 +135,73 @@
         ],
         "lines": [
           {"id": "talk-to-benjamin-first-hes"}
+        ]
+      },
+      {
+        "id": "fire",
+        "conditions": [
+          {
+            "kind": "quest_at_stage",
+            "quest": "warm-by-the-fire",
+            "stage": "not_started"
+          }
+        ],
+        "lines": [
+          {"id": "of-course-you-look-frozen"},
+          {"id": "warm-up-and-make-it-your-home"}
+        ],
+        "options": [
+          {
+            "stock": "quest-accept",
+            "grants": [
+              {
+                "id": "go-on-it-wont-bite",
+                "kind": "offer_quest",
+                "quest": "warm-by-the-fire"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fire_running",
+        "lines": [
+          {"id": "warmed-up-yet"}
+        ],
+        "options": [
+          {
+            "id": "im-warm-again",
+            "grants": [
+              {
+                "id": "good-if-you-ever-fall",
+                "kind": "advance_quest",
+                "quest": "warm-by-the-fire",
+                "fromStage": "home",
+                "toStage": "done"
+              },
+              {
+                "kind": "grant_xp",
+                "xp": 90
+              }
+            ]
+          },
+          {
+            "stock": "ask-assistance",
+            "next": "fire_on_it"
+          }
+        ]
+      },
+      {
+        "id": "fire_on_it",
+        "conditions": [
+          {
+            "kind": "quest_at_stage",
+            "quest": "warm-by-the-fire",
+            "stage": "warm"
+          }
+        ],
+        "lines": [
+          {"id": "the-fire-is-right-here"}
         ]
       },
       {

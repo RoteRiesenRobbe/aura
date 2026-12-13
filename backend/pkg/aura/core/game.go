@@ -48,6 +48,7 @@ type game struct {
 
 	encounters *encounter.System
 	connState  *sys.ConnectionStateSystem
+	skills     *sys.SkillSystem
 
 	// graveyard is the memorial's roster, installed post-construction by
 	// cmd/aurad (plan-ascension.md C3 step 5). nil until then, and nil forever in
@@ -246,6 +247,7 @@ func NewGameWith(seed int64, conf ...Configuration) (model.Game, error) {
 
 	sk := sys.NewSkillSystem(p.Space(), g)
 	g.AddSystem(sk)
+	g.skills = sk
 
 	se := statuseffects.NewStatusEffectsSystem()
 	g.AddSystem(se)
@@ -300,6 +302,10 @@ func NewGameWith(seed int64, conf ...Configuration) (model.Game, error) {
 	// up — one geometry, two readers, so a zone cannot be walled in one place
 	// and depth-ranked in another.
 	interactionSys.SetZonePlacements(gc.Walls)
+	// Where a death wakes (RT4 R22): the same rectangles, and every way out of
+	// a zone with where it leads, so a fire-less cave measures from its mouth.
+	s.SetZones(gc.Walls)
+	s.SetRespawnExits(RespawnExits(gc.Spawns, gc.ExitAreas, zoneAnchors))
 	// The ceremony's completion check reads the SAME catalog object the panel
 	// renders (C2a step 5), so what the stone offered and what the channel will
 	// accept cannot drift apart.
@@ -342,6 +348,12 @@ func (g *game) RegisterEncounter(e encounter.Encounter) {
 // the placed world campfires to the respawn tracker (chunk 4).
 func (g *game) SetCampfireAnchors(campfires []sys.CampfireAnchor) {
 	g.connState.SetCampfireAnchors(campfires)
+}
+
+// AddRestFire satisfies sys.RestFireSink: cmd/aurad hands each placed world
+// fire to the rest clocks (plan-playtest-round-2.md RT4 R25).
+func (g *game) AddRestFire(fire *mob.Mob) {
+	g.skills.AddRestFire(fire)
 }
 
 // PlayerCount is the number of joined characters in the world, for cmd/aurad's

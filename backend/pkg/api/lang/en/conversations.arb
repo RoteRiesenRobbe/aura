@@ -100,6 +100,10 @@
   "@conv.Campfire.the-fire-crackles-warmly": {
     "description": "Campfire speaks this in the conversation, node \"root\", line 1."
   },
+  "conv.Campfire.warm-up-and-make-this-my-home": "Warm up and make this my home",
+  "@conv.Campfire.warm-up-and-make-this-my-home": {
+    "description": "A row the player picks when talking to Campfire (node \"root\"), written as the player's own words."
+  },
   "conv.Campfire.where-to": "Where to?",
   "@conv.Campfire.where-to": {
     "description": "Campfire answers this when the player picks \"Fly\" (node \"root\")."
@@ -111,6 +115,10 @@
   "conv.Campfire.you-restock-at-the-fire": "You restock at the fire.",
   "@conv.Campfire.you-restock-at-the-fire": {
     "description": "Campfire answers this when the player picks \"Restock\" (node \"root\")."
+  },
+  "conv.Campfire.you-warm-your-hands": "You warm your hands. This fire is now your home. Your supplies are restocked.",
+  "@conv.Campfire.you-warm-your-hands": {
+    "description": "Campfire answers this when the player picks \"Warm up and make this my home\" (node \"root\")."
   },
   "conv.CaptainBrack.about-the-crabs": "About the crabs...",
   "@conv.CaptainBrack.about-the-crabs": {
@@ -444,6 +452,10 @@
   "@conv.Flora.about-the-deer": {
     "description": "A row the player picks when talking to Flora (node \"root\"), written as the player's own words."
   },
+  "conv.Flora.about-the-fire": "About the fire.",
+  "@conv.Flora.about-the-fire": {
+    "description": "A row the player picks when talking to Flora (node \"root\"), written as the player's own words."
+  },
   "conv.Flora.ah-youre-back-already-what": "Ah, you're back already. What can I do for you?",
   "@conv.Flora.ah-youre-back-already-what": {
     "description": "Flora speaks this in the conversation, node \"root\", line 2."
@@ -459,6 +471,10 @@
   "conv.Flora.but-you-should-talk": "But you should talk to miller Reinhard, who lives further east.",
   "@conv.Flora.but-you-should-talk": {
     "description": "Flora speaks this in the conversation, node \"mill\", line 2."
+  },
+  "conv.Flora.can-i-sit-by-your-fire": "Can I sit by your fire?",
+  "@conv.Flora.can-i-sit-by-your-fire": {
+    "description": "A row the player picks when talking to Flora (node \"root\"), written as the player's own words."
   },
   "conv.Flora.come-back-here-when-youre": "Come back here when you're done.",
   "@conv.Flora.come-back-here-when-youre": {
@@ -476,6 +492,14 @@
   "@conv.Flora.do-you-have-anything-else-2": {
     "description": "A row the player picks when talking to Flora (node \"root\"), written as the player's own words."
   },
+  "conv.Flora.go-on-it-wont-bite": "Go on, it won't bite.",
+  "@conv.Flora.go-on-it-wont-bite": {
+    "description": "Flora answers this when the player picks \"\" (node \"fire\")."
+  },
+  "conv.Flora.good-if-you-ever-fall": "Good. If you ever fall out there, you'll wake at the nearest fire you've found. Recall always brings you back to your home fire.",
+  "@conv.Flora.good-if-you-ever-fall": {
+    "description": "Flora answers this when the player picks \"I'm warm again.\" (node \"root\")."
+  },
   "conv.Flora.good-luck-stranger": "Good luck, stranger.",
   "@conv.Flora.good-luck-stranger": {
     "description": "Flora answers this when the player picks \"Sure, I'll talk to the miller.\" (node \"mill\")."
@@ -484,6 +508,10 @@
   "@conv.Flora.here-you-go-the-meat": {
     "description": "A row the player picks when talking to Flora (node \"meat_running\"), written as the player's own words."
   },
+  "conv.Flora.im-warm-again": "I'm warm again.",
+  "@conv.Flora.im-warm-again": {
+    "description": "A row the player picks when talking to Flora (node \"root\"), written as the player's own words."
+  },
   "conv.Flora.ive-got-a-beet-field": "I've got a beet field in the east that's ready for harvesting. Make yourself useful and harvest 10 beets.",
   "@conv.Flora.ive-got-a-beet-field": {
     "description": "Flora speaks this in the conversation, node \"harvest\", line 2."
@@ -491,6 +519,10 @@
   "conv.Flora.ive-harvested-the-beets": "I've harvested the beets.",
   "@conv.Flora.ive-harvested-the-beets": {
     "description": "A row the player picks when talking to Flora (node \"harvest_running\"), written as the player's own words."
+  },
+  "conv.Flora.of-course-you-look-frozen": "Of course. You look frozen.",
+  "@conv.Flora.of-course-you-look-frozen": {
+    "description": "Flora speaks this in the conversation, node \"fire\", line 1."
   },
   "conv.Flora.since-you-are-young": "Since you are young and strong, would you mind hunting some deer for me?",
   "@conv.Flora.since-you-are-young": {
@@ -528,9 +560,21 @@
   "@conv.Flora.the-deer": {
     "description": "Flora speaks this in the conversation, node \"meat_running\", line 1."
   },
+  "conv.Flora.the-fire-is-right-here": "The fire is right here beside me. Step up to it and make it your home.",
+  "@conv.Flora.the-fire-is-right-here": {
+    "description": "Flora speaks this in the conversation, node \"fire_on_it\", line 1."
+  },
   "conv.Flora.the-hermit-sent-me": "The Hermit sent me.",
   "@conv.Flora.the-hermit-sent-me": {
     "description": "A row the player picks when talking to Flora (node \"root\"), written as the player's own words."
+  },
+  "conv.Flora.warm-up-and-make-it-your-home": "Warm up, and make the fire your home while you're at it. Then come back and tell me.",
+  "@conv.Flora.warm-up-and-make-it-your-home": {
+    "description": "Flora speaks this in the conversation, node \"fire\", line 2."
+  },
+  "conv.Flora.warmed-up-yet": "Warmed up yet?",
+  "@conv.Flora.warmed-up-yet": {
+    "description": "Flora speaks this in the conversation, node \"fire_running\", line 1."
   },
   "conv.Flora.what-do-you-want-stranger": "Oh, a new face. We see lots of your kind coming through from the West. What do you want, stranger?",
   "@conv.Flora.what-do-you-want-stranger": {

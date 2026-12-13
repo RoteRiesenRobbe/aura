@@ -1797,6 +1797,6 @@ describe('a campfire trait', () => {
 
     it('words a buff with the stat label and a percent', () => {
         expect(lines(trait('buff', 0.0033, 'damageDealt'), 3, 1))
-            .toEqual(['Resting at your camp: All damage +0.99% → +1.32%']);
+            .toEqual(['Resting at a campfire: All damage +0.99% → +1.32%']);
     });
 });

@@ -155,7 +155,7 @@
     "description": "Name of the skill CampCharges: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
   },
-  "skill.CampDamageBuff.description": "Resting at your camp raises damage dealt for a while.",
+  "skill.CampDamageBuff.description": "Resting at a campfire raises damage dealt for a while. Everyone resting at your camp gets it too.",
   "@skill.CampDamageBuff.description": {
     "description": "Tooltip prose block of the skill CampDamageBuff."
   },
@@ -173,7 +173,7 @@
     "description": "Name of the skill CampDuration: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
   },
-  "skill.CampFocusBuff.description": "Resting at your camp raises max Focus for a while.",
+  "skill.CampFocusBuff.description": "Resting at a campfire raises max Focus for a while. Everyone resting at your camp gets it too.",
   "@skill.CampFocusBuff.description": {
     "description": "Tooltip prose block of the skill CampFocusBuff."
   },
@@ -191,7 +191,7 @@
     "description": "Name of the skill CampHeal: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
   },
-  "skill.CampSpeedBuff.description": "Resting at your camp raises movement speed for a while.",
+  "skill.CampSpeedBuff.description": "Resting at a campfire raises movement speed for a while. Everyone resting at your camp gets it too.",
   "@skill.CampSpeedBuff.description": {
     "description": "Tooltip prose block of the skill CampSpeedBuff."
   },

@@ -13,6 +13,7 @@ import (
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/items/mobs"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/model"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/phy"
+	"github.com/RoteRiesenRobbe/aura/pkg/aura/quests"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/skills"
 )
 
@@ -125,4 +126,73 @@ func TestPortalTravel_CampfireRowClosesTheSession(t *testing.T) {
 	assert.False(t, away.Campfire(mobs.GrantRestock))
 	assert.Equal(t, uint64(7), rider.ConversingWith())
 	assert.False(t, portalTravel{rider: rider, from: fire.Pos}.Campfire(mobs.GrantRestock), "no anchor seam")
+}
+
+// --- the bind quest (plan-playtest-round-2.md RT4 R23) -------------------------------
+
+const warmQuest = "warm"
+
+func warmQuestDef() *quests.QuestDefinition {
+	q := &quests.QuestDefinition{ID: warmQuest, Title: "Warm", Level: 1, Stages: []*quests.Stage{
+		{ID: "warm", Journal: "Bind at the fire."},
+		{ID: "home", Journal: "Back to Flora."},
+		{ID: "done", Journal: "Done."},
+	}}
+	q.NoteDialogueEdgeFrom("warm")
+	q.NoteDialogueEdgeFrom("home") // Flora's turn-in
+	return q
+}
+
+// campfireWithBindQuest is campfire.json plus the quest row that binds: the
+// quest op leads, the bind trails it.
+func campfireWithBindQuest() *mobs.Interaction {
+	in := campfireInteraction()
+	in.Nodes[0].Options = append(in.Nodes[0].Options, mobs.InteractionOption{
+		Text: "Warm up and make this fire my home",
+		Grants: []mobs.InteractionGrant{
+			{Kind: mobs.GrantAdvanceQuest, Quest: warmQuest, FromStage: "warm", ToStage: "home", Line: "You warm your hands."},
+			{Kind: mobs.GrantBindRestock},
+		},
+	})
+	return in
+}
+
+func campfireRowTexts(rows []model.ConversationOption) []string {
+	out := make([]string, len(rows))
+	for i, r := range rows {
+		out[i] = r.Text
+	}
+	return out
+}
+
+func TestPresent_TheBindQuestRowReplacesThePlainBindRowWhileItsStageRuns(t *testing.T) {
+	p := newQuestLearner(t, 1, warmQuestDef())
+
+	before := rowsOf(t, present(campfireWithBindQuest(), p, noRows, noTravel), "root")
+	assert.Equal(t, []string{"Bind & Restock", "Restock", "Fly"}, campfireRowTexts(before),
+		"quest not taken: the plain rows, no quest row")
+
+	require.NoError(t, p.ledger.Accept(warmQuest))
+	during := rowsOf(t, present(campfireWithBindQuest(), p, noRows, noTravel), "root")
+	assert.Equal(t, []string{"Restock", "Fly", "Warm up and make this fire my home"}, campfireRowTexts(during),
+		"while the stage runs the quest row stands in for Bind & Restock")
+}
+
+func TestApplyGrant_TheBindQuestRowAdvancesAndBinds(t *testing.T) {
+	p := newQuestLearner(t, 1, warmQuestDef())
+	require.NoError(t, p.ledger.Accept(warmQuest))
+	tr := &fakeTravel{}
+
+	reply, _, ok := applyGrant(campfireWithBindQuest(), p, noRows, tr, "root", 3, 0)
+
+	require.True(t, ok)
+	assert.Equal(t, "You warm your hands.", reply, "the reply is the quest grant's line")
+	assert.Equal(t, []mobs.GrantKind{mobs.GrantBindRestock}, tr.campfire, "taking it binds")
+	path, running, _ := p.ledger.Progress(warmQuest)
+	assert.True(t, running)
+	assert.Equal(t, []string{"warm", "home"}, path, "and moves the quest on")
+
+	_, _, ok = applyGrant(campfireWithBindQuest(), p, noRows, tr, "root", 3, 0)
+	assert.False(t, ok, "a second click finds the stage gone and binds nothing")
+	assert.Len(t, tr.campfire, 1)
 }

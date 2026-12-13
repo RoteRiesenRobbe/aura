@@ -265,6 +265,10 @@ func main() {
 			slog.Error("zone places campfires but no Campfire mob is defined", slog.String("zone", zone.ID), slog.Any("err", err))
 			panic(err)
 		}
+		restSink, ok := g.(sys.RestFireSink)
+		if !ok {
+			panic("game does not accept rest fires")
+		}
 		anchors := make([]sys.CampfireAnchor, 0, len(fires))
 		safeZones := make([]mob.SafeZone, 0, len(fires))
 		for _, c := range fires {
@@ -277,6 +281,8 @@ func main() {
 			// from the wire, keeping the factor server-side only.
 			m.SetDwellRadius(m.AuraRadius() * sys.CampfireDwellRadiusFactor)
 			g.AddEntity(m)
+			// Resting here gives each player their own rest buffs (RT4 R25).
+			restSink.AddRestFire(m)
 			anchors = append(anchors, sys.CampfireAnchor{
 				ID:            c.ID,
 				Pos:           m.Position(),

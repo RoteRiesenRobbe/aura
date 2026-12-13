@@ -2,6 +2,7 @@ package sys
 
 import (
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/model"
+	"github.com/RoteRiesenRobbe/aura/pkg/aura/model/mob"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/phy"
 	"github.com/RoteRiesenRobbe/aura/pkg/aura/skills"
 )
@@ -10,13 +11,17 @@ import (
 // who stays in a placed camp's heal ring for campRestTicks gets the camp
 // owner's buff traits as timed buffs, refreshed every aura cycle while they
 // stay. Every player who rests gets them (R10), never a mob; leaving the ring
-// resets that player's clock, taking damage does not (R19). Permanent world
-// fires give none (R20): only applyCamp registers a rest camp.
+// resets that player's clock, taking damage does not (R19).
+//
+// Permanent world fires rest too since RT4 R25 (plan-playtest-round-2.md,
+// reversing campfire-traits R20): no owner, so each player resting there gets
+// their OWN buff traits (AddRestFire).
 
 const (
-	// campRestTicks is how long a player rests before the buffs land:
-	// 5 s [PLACEHOLDER] (D10, R16).
-	campRestTicks = 150
+	// campRestTicks is how long a player rests before the buffs land, at a
+	// camp and at a permanent fire alike: 2 s [PLACEHOLDER] (RT4 R25; was 5 s,
+	// D10, R16).
+	campRestTicks = 60
 	// campRestBuffTicks is how long a rest buff lasts: 5 min [PLACEHOLDER]
 	// (R12, D9). Death and logout end it sooner by construction: the buff store
 	// lives on the player entity, and every respawn, revive and reconnect builds
@@ -29,6 +34,9 @@ const (
 // they are earned in, and a clock per resting player.
 type restCamp struct {
 	buffs []skills.CampRestBuff
+	// own marks a permanent fire (RT4 R25): buffs is unused and each resting
+	// player gets their own traits, read when they land.
+	own bool
 	// ring is the camp aura's heal radius and cycle its heal interval, read at
 	// placement: "in the ring" means exactly what the heal can reach.
 	ring  float32
@@ -73,7 +81,11 @@ func (rc *restCamp) tick(pos phy.Vec2f, sensed phy.ColliderSet) {
 		clock.ticks++
 		rc.clocks[id] = clock
 		if clock.ticks >= campRestTicks && (clock.ticks-campRestTicks)%rc.cycle == 0 {
-			applyRestBuffs(p, rc.buffs)
+			buffs := rc.buffs
+			if rc.own {
+				buffs = p.CampRestBuffs()
+			}
+			applyRestBuffs(p, buffs)
 		}
 	}
 	for id, clock := range rc.clocks {
@@ -100,19 +112,59 @@ func applyRestBuffs(p model.PlayerEntity, buffs []skills.CampRestBuff) {
 	}
 }
 
+// newOwnRestFire is a permanent fire's rest state (RT4 R25).
+func newOwnRestFire(ring float32, cycle int) *restCamp {
+	rc := newRestCamp(nil, ring, cycle)
+	rc.own = true
+	return rc
+}
+
+// healRing is the heal effect's radius and interval on a fire's aura: what
+// "resting in the ring" means. Not ok when the aura heals nothing.
+func healRing(aura *skills.EquippedSkill) (float32, int, bool) {
+	if aura == nil {
+		return 0, 0, false
+	}
+	for _, e := range aura.Def.Effects {
+		if e.Type == skills.EffectTypeHealAura {
+			return skills.Scaled(e.Radius, e.RadiusPerLevel, aura.Level), skills.EffectiveTickInterval(e, aura.Level, 1), true
+		}
+	}
+	return 0, 0, false
+}
+
 // restCampFor builds the rest state for a camp just placed by owner, or nil
 // when the owner holds no buff trait (D10: such a camp skips the clock) or the
 // camp aura has no heal effect to rest in.
 func restCampFor(owner model.PlayerEntity, aura *skills.EquippedSkill) *restCamp {
 	buffs := owner.CampRestBuffs()
-	if len(buffs) == 0 || aura == nil {
+	if len(buffs) == 0 {
 		return nil
 	}
-	for _, e := range aura.Def.Effects {
-		if e.Type == skills.EffectTypeHealAura {
-			ring := skills.Scaled(e.Radius, e.RadiusPerLevel, aura.Level)
-			return newRestCamp(buffs, ring, skills.EffectiveTickInterval(e, aura.Level, 1))
-		}
+	ring, cycle, ok := healRing(aura)
+	if !ok {
+		return nil
 	}
-	return nil
+	return newRestCamp(buffs, ring, cycle)
+}
+
+// RestFireSink is implemented by the game so cmd/aurad can give each placed
+// world fire its rest clock (RT4 R25), the CampfireAnchorSink precedent.
+type RestFireSink interface {
+	AddRestFire(fire *mob.Mob)
+}
+
+// AddRestFire gives a placed permanent fire its rest clock (RT4 R25): cmd/aurad
+// calls it for every world fire it places. Always registered (unlike a camp,
+// there is no owner whose empty traits could skip it); a rester with no traits
+// simply gets nothing. A fire whose aura heals nothing has no ring and no clock.
+func (s *SkillSystem) AddRestFire(fire *mob.Mob) {
+	ring, cycle, ok := healRing(fire.SkillComponent().AuraSlots[0])
+	if !ok {
+		return
+	}
+	if s.restCamps == nil {
+		s.restCamps = map[uint64]*restCamp{}
+	}
+	s.restCamps[fire.Basic().ID()] = newOwnRestFire(ring, cycle)
 }

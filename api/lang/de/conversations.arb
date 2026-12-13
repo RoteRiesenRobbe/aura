@@ -495,5 +495,16 @@
   "stock.thanks-knew-it": "Ich wusste, dass ich auf dich zählen kann.",
   "stock.thanks-weight-off": "Danke. Da fällt mir ein Stein vom Herzen.",
   "stock.thanks-well-done": "Gut gemacht.",
-  "stock.which-root": "Welche Wurzel war es noch mal?"
+  "stock.which-root": "Welche Wurzel war es noch mal?",
+  "conv.Campfire.warm-up-and-make-this-my-home": "Aufwärmen und das Feuer zu meinem Zuhause machen",
+  "conv.Campfire.you-warm-your-hands": "Du wärmst dir die Hände. Dieses Feuer ist jetzt dein Zuhause. Deine Vorräte sind aufgefüllt.",
+  "conv.Flora.can-i-sit-by-your-fire": "Darf ich mich an dein Feuer setzen?",
+  "conv.Flora.go-on-it-wont-bite": "Nur zu, es beißt nicht.",
+  "conv.Flora.good-if-you-ever-fall": "Gut. Wenn du da draußen mal fällst, wachst du am nächsten Feuer auf, das du gefunden hast. Rückkehr bringt dich immer zu deinem Zuhause zurück.",
+  "conv.Flora.im-warm-again": "Mir ist wieder warm.",
+  "conv.Flora.of-course-you-look-frozen": "Natürlich. Du siehst ganz durchgefroren aus.",
+  "conv.Flora.warm-up-and-make-it-your-home": "Wärm dich auf und mach das Feuer gleich zu deinem Zuhause. Dann komm zurück und erzähl es mir.",
+  "conv.Flora.about-the-fire": "Wegen des Feuers.",
+  "conv.Flora.warmed-up-yet": "Schon aufgewärmt?",
+  "conv.Flora.the-fire-is-right-here": "Das Feuer ist gleich hier neben mir. Geh hin und mach es zu deinem Zuhause."
 }

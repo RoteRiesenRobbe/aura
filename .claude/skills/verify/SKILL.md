@@ -289,7 +289,7 @@ Run the harnesses whose "Re-run when" column matches what you changed BEFORE wri
 | `r4-camp.mjs` | mini-campfire: Camp button, charge store, placed fire |  | the camp charge store, cast completion, camp TTL or replacement, the fire's Restock row, ... |
 | `ct1-camp-traits.mjs` | campfire traits over the raw wire: pool, spend, resets, charges, heal, lifetime |  | `camp_points`, camp-category spend/respec, `applyCamp`'s trait reads, `camp-aura.json`, the client `CATEGORY_MAP` |
 | `ct2-camp-tab.mjs` | the spellbook's Campfire tab: pane swap, catalog rows, badges, spend, cap, tooltip, camp Reset, German fit |  | `#campTraitPane`, `Spellbook.ts`'s tabs, `HUD.updateCampPoints`, `.campPointsBadge`, `#spellbookTabs` styles, the Camp button's cap |
-| `ct3-rest-buffs.mjs` | campfire rest buffs, two clients: the 5 s clock, three tray circles on owner and stranger, the owner's strength via max Focus, a weaker camp, death |  | the rest clock (`sys/camp_rest.go`), `applyCamp`'s snapshot, `poolFactor`/`WithBuffs` maxHealth, the camp buff traits, `camp-aura.json` |
+| `ct3-rest-buffs.mjs` | campfire rest buffs, two clients: the 2 s clock (RT4 R25), three tray circles on owner and stranger, the owner's strength via max Focus, a weaker camp, death |  | the rest clock (`sys/camp_rest.go`), `applyCamp`'s snapshot, `poolFactor`/`WithBuffs` maxHealth, the camp buff traits, `camp-aura.json` |
 | `qi1-quest-icons.mjs` | dialogue quest icons: the `!` / grey `?` / yellow `?` glyph per row on Reinhard, untinted labels, one text column |  | `stampQuestMarkers`, `ConversationOption.quest_marker`, `Conversation.ts`'s rows, the `.conversationRows` gutter |
 | `filler-batch.mjs` | DAMAGE cheat, darkness damage numbers, minimap-on-death, Ctrl zoom |  | darkness suppression, minimap lifecycle, dev cheats |
 | `c1-world-map.mjs` | world map's two states and entry points |  | `MiniMap` state/toggle, `#worldMap` markup or z-index, `MapScale`, `MapTerrain`, ... |
@@ -334,6 +334,7 @@ Run the harnesses whose "Re-run when" column matches what you changed BEFORE wri
 | `rt1-checks.mjs` | RT1: no leave-page prompt (live-like page), Illias without a bar, the E badge in Gloom |  | `onbeforeunload`, `hasHealthBar`, `LabelDarkness`/`isHidden` |
 | `rt2-rightclick.mjs` | RT2: right click on every HUD icon surface, selection/focus/background before and after (Chromium, or `BROWSER=firefox`) |  | HUD icon `pointerdown` handlers, focus and selection styles, the context-menu suppression |
 | `f29-pit-mask.mjs` | F29: terrain blend masks read back after a compressed texture GC (needs a temporary hook) |  | `PooledTextureGc.ts`, Pixi upgrades, the mask bake |
+| `rt4a-checks.mjs` | RT4a: Flora's fire quest (the binding quest row), respawn at the nearest discovered fire, own rest buff at a permanent fire |  | `respawnFire`, `core/respawn_exits.go`, the campfire + Flora trees, `warm-by-the-fire.json`, `applyQuestRow`, `AddRestFire` |
 
 
 ### ⚑ The FIRST browser run after a server restart usually dies at join
