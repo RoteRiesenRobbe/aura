@@ -7,7 +7,7 @@ through with the PO 2026-12-08: R5-R10 (D1 superseded, D2 struck, D3 sharpened).
 RT2 DONE 2026-12-10 (§11). RT3 built 2026-12-11 with R19-R21 (§11), PO look owed. RT4
 walked through with the PO 2026-12-13: R22-R30 (D5's auto-equip withdrawn, F20 reversed);
 RT4 split in two: RT4a (server + content: R22, R23, R25) DONE 2026-12-13 with R31-R32 (§11),
-RT4b (the client half: R26-R30) next.** §7 answered 2026-12-13 (R33-R35). Nine chunks (§5), ordered by
+RT4b (the client half: R26-R30) next, planned 2026-12-13 with R36-R39.** §7 answered 2026-12-13 (R33-R35). Nine chunks (§5), ordered by
 severity (no playtest date, PO 2026-12-06); RT1-RT3 and RT4a done, RT4b next.
 
 **Owns:** every `docs/feedback.md` PT-1206 row whose door is "plan", except the rows another
@@ -224,6 +224,21 @@ every entrance uses E · **VS R79** levelling slows, the stone stays at 16 in ab
   removed. A zone edit only, so the passages plan is unchanged.
 - **R35 - Q1 (F15) gets its own session** after this one; it stays out of round 2.
 
+**RT4b planning (PO, 2026-12-13, choice prompts):**
+
+- **R36 - R28's unslot is an explicit wire field** (amends RT4's "wire none"). The server
+  picks the slot array from the skill, so "skill 0" cannot name one. `Equip` gains a
+  trailing `unequip: bool` (default false, so old clients stay valid); with it set, the
+  server empties the slot when it holds that skill, combat lock unchanged. The client sends
+  it on a click on a filled passive slot with nothing picked.
+- **R37 - R27's empty-slot click covers all three kinds**: an empty aura, passive or
+  cooldown slot clicked with nothing picked opens the spellbook on that kind's tab and
+  remembers the slot; a row click there equips into it. Hotkeys on an empty slot stay inert.
+- **R38 - R27 on phone: the ☰ button glows** (the existing breadcrumb), then inside the
+  sheet the first passive slot glows and carries the bubble.
+- **R39 - R30 on phone: "In combat" stays top right** under the buff tray; "bottom right"
+  is the desktop placement.
+
 ## 3. Design
 
 ### D1 - The leave-page confirm never fires on a reload the game starts
@@ -286,7 +301,7 @@ part (deploy Call the Flock) can go any time with a content deploy.
 | **RT1** | Critical bugs | F61, F24, F29/F59, F30 | R5 remove the leave-page confirm; D3/R7 names and badges as visible as the token; R9 text burned into fog/darkness textures (repro first, root fix); R8 no Focus bar on Remains. (F41 out, R6) | M | DB none · wire none · conf none · content none |
 | **RT2** | Small bugs + credit | F22, F26, F40, F52/F55, F49 | R11 white icon background after right click (repro first); R12 walk-over props below characters (~116 placements to underfoot, 6 canopy strays to default); R13 the Mausoleum stairs flush; R15 prop aspect audit; R14 helper quest credit (VS R75, cause first). S7 out (R16) | M | DB none · wire none · conf none · zone layer moves + 1 exit move |
 | **RT3** | Balance | F46/S2, F28, F42, F58 | D6 XP cut (simharness, guardrails updated); D7 respawn grace + low-level aggro radius; the Warlord's dot removed | M | DB none · wire none · conf +1 optional (grace) · content XP + aggro + 1 skill |
-| **RT4** | Onboarding + campfires | F50, F35, F53, F27, F51, F19/F44, F20 | R22 nearest-fire respawn (interiors via their exit); R23 bind quest "Warm by the Fire"; R25 rest buffs at permanent fires, rest 2 s; R26 help section; R27 first-passive tutorial + empty-slot click; R28 unslot by click; R29 drawback circle; R30 "In combat" text | M-L | DB none · wire none · conf none · content +1 quest, Flora + campfire rows · lang en+de |
+| **RT4** | Onboarding + campfires | F50, F35, F53, F27, F51, F19/F44, F20 | R22 nearest-fire respawn (interiors via their exit); R23 bind quest "Warm by the Fire"; R25 rest buffs at permanent fires, rest 2 s; R26 help section; R27 first-passive tutorial + empty-slot click; R28 unslot by click; R29 drawback circle; R30 "In combat" text | M-L | DB none · wire +1 field (RT4b, R36) · conf none · content +1 quest, Flora + campfire rows · lang en+de |
 | **RT5** | Words + quests | F8, F34, F57, F62, F5, F16, F36, F37, F32, F65, F14 | Fokus; "All Focus cost:"; "Restock at a campfire"; flavour names (First Aid → Healing Tea, ids unchanged); Henrik split + fewer options; breadcrumbs to the city and the Sorrowfen; one-liners for every friendly NPC; a heal teacher in the church; deploy Call the Flock | M-L | DB none · wire none · conf none · content +1 NPC +1 quest · zone +1 spawn · lang en+de |
 | **RT6** | UI | F23, F43, F7, F25, F38, F6, F56, F37 (map half) | Spellbook: close button, equipped marks, skills with points to spend findable, drag and drop; quest rewards in the journal; summon time left; map: outline, zoom, place names on hover, player hover | L | DB none · wire maybe (summon expiry) · conf none · lang |
 | **RT7** | Looks | F3, F4, F39, F47 | Human NPC tokens at player size; Harvest, Summon Companion (the dog) and Sunk Chest icons (PONETI) | S-M | DB none · wire none · conf none · content sizes + icon keys |
@@ -372,8 +387,8 @@ part (deploy Call the Flock) can go any time with a content deploy.
 ## 9. Schema impact
 
 - **DB:** none in any chunk (loadout, campfires and quest ledger tables already exist).
-- **Wire:** none in RT1-RT8 (RT6 may add a summon expiry, decided at build); RT9 adds cast
-  progress + skill id on other actors.
+- **Wire:** none in RT1-RT8 except RT4b's `Equip.unequip` (R36); RT6 may add a summon
+  expiry, decided at build; RT9 adds cast progress + skill id on other actors.
 - **Conf:** up to 2 optional keys (respawn grace, maybe the cast-time default; the chat limit left with R16),
   all [PLACEHOLDER].
 - **Content:** skills (Warlord, spider cast time), mobs (aggro radii, token sizes, a heal
