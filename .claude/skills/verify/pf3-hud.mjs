@@ -246,7 +246,7 @@ async function desktopAt(viewport) {
   // Inline, not the class: HUD.updateCombatIndicator re-applies .hidden every tick.
   await page.evaluate(() => document.getElementById('combatIndicator').style.setProperty('display', 'block', 'important'));
   const combat = await rectOf(page, '#combatIndicator');
-  check(combat && !overlap(combat, row) && combat.right <= row.x, 'the combat sword sits left of the row, clear of it', `sword ${fmt(combat)}`);
+  check(combat && !overlap(combat, row) && combat.right <= row.x, '"In combat" sits left of the row, clear of it', `sword ${fmt(combat)}`);
 
   // F12: the tracker takes the freed height, clear of everything.
   const tracker = await rectOf(page, '#questTrackerList');

@@ -52,11 +52,14 @@ func TestUnmarshalInput_ActiveAuraSlot_DeactivateSentinel(t *testing.T) {
 	assert.Equal(t, -2, result.ActiveAuraSlot)
 }
 
-func buildEquipClientMessage(skillID uint16, slot int8) []byte {
+func buildEquipClientMessage(skillID uint16, slot int8, unequip ...bool) []byte {
 	b := flatbuffers.NewBuilder(64)
 	AuraApi.EquipStart(b)
 	AuraApi.EquipAddSkillId(b, skillID)
 	AuraApi.EquipAddSlot(b, slot)
+	if len(unequip) > 0 {
+		AuraApi.EquipAddUnequip(b, unequip[0])
+	}
 	body := AuraApi.EquipEnd(b)
 
 	AuraApi.ClientMessageStart(b)
@@ -74,6 +77,18 @@ func TestEquipMessageFlatbufferUnmarshal_RoundTrip(t *testing.T) {
 	require.NotNil(t, result)
 	assert.Equal(t, skills.SkillID(2), result.SkillID)
 	assert.Equal(t, 1, result.Slot)
+	assert.False(t, result.Unequip, "an old client's equip never unslots")
+}
+
+// plan-playtest-round-2 R36: the unslot flag survives the wire.
+func TestEquipMessageFlatbufferUnmarshal_Unequip(t *testing.T) {
+	buf := buildEquipClientMessage(46, 2, true)
+	msg := ClientMessageFlatbufferUnmarshal(buf)
+	result := EquipMessageFlatbufferUnmarshal(msg)
+	require.NotNil(t, result)
+	assert.Equal(t, skills.SkillID(46), result.SkillID)
+	assert.Equal(t, 2, result.Slot)
+	assert.True(t, result.Unequip)
 }
 
 func TestEquipMessageFlatbufferUnmarshal_SlotZero(t *testing.T) {

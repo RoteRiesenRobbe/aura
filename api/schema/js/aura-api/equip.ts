@@ -32,8 +32,13 @@ slot():number {
   return offset ? this.bb!.readInt8(this.bb_pos + offset) : 0;
 }
 
+unequip():boolean {
+  const offset = this.bb!.__offset(this.bb_pos, 8);
+  return offset ? !!this.bb!.readInt8(this.bb_pos + offset) : false;
+}
+
 static startEquip(builder:flatbuffers.Builder) {
-  builder.startObject(2);
+  builder.startObject(3);
 }
 
 static addSkillId(builder:flatbuffers.Builder, skillId:number) {
@@ -44,15 +49,20 @@ static addSlot(builder:flatbuffers.Builder, slot:number) {
   builder.addFieldInt8(1, slot, 0);
 }
 
+static addUnequip(builder:flatbuffers.Builder, unequip:boolean) {
+  builder.addFieldInt8(2, +unequip, +false);
+}
+
 static endEquip(builder:flatbuffers.Builder):flatbuffers.Offset {
   const offset = builder.endObject();
   return offset;
 }
 
-static createEquip(builder:flatbuffers.Builder, skillId:number, slot:number):flatbuffers.Offset {
+static createEquip(builder:flatbuffers.Builder, skillId:number, slot:number, unequip:boolean):flatbuffers.Offset {
   Equip.startEquip(builder);
   Equip.addSkillId(builder, skillId);
   Equip.addSlot(builder, slot);
+  Equip.addUnequip(builder, unequip);
   return Equip.endEquip(builder);
 }
 }

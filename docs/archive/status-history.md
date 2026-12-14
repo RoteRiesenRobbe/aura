@@ -10,6 +10,10 @@ since have been closed. The authoritative full ledgers remain the plan-doc
 
 Entries are in the order they appeared (newest first, as of 2026-08-03).
 
+*(2026-12-14, the RT4b wrap: the RT2 entry fell off the cap of three and moved here verbatim.)*
+
+- **Prior: PLAYTEST ROUND 2 RT2, small bugs + credit (R11-R18)** ✅ DONE 2026-12-10 `95e16eed`, not deployed (ledger: `docs/plan-playtest-round-2.md` §11 RT2): walk-over props underfoot (F26), the Mausoleum stairs flush (F40); the prop aspect audit found no mismatch (pinned; F52/F55 unexplained); F22 not reproduced, a watch item. Finding: a kill on its fight's first tick credits no presence helper (F49), measured by E1 first (R17). Verified: go 40 ok, vitest 2083/2083, `p1-prop-order` 10/10. **Schema: zone layer moves + 1 exit only.**
+
 *(2026-12-13, the RT4a wrap: the RT1 entry fell off the cap of three and moved here verbatim.)*
 
 - **Prior: PLAYTEST ROUND 2 RT1, the critical bugs (R5-R10)** ✅ DONE 2026-12-08 `23db335f`, not deployed (ledger: `docs/plan-playtest-round-2.md` §11 RT1): no leave-page confirm (F61); labels hide only in FULL darkness (F24); Remains draw no bar (F30); F29 reproduced: Pixi 8.4's texture GC on POOLED textures leaves a stale framebuffer and a terrain bake samples old text, so pooled textures are exempt (`PooledTextureGc.ts`). Verified: vitest 2080/2080, `f29-pit-mask` 21 corrupt masks → 0. **Schema: none.**

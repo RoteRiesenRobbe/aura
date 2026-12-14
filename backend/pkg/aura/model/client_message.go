@@ -24,9 +24,12 @@ type Cheat struct {
 type ChatMessage string
 
 // EquipSkill is a one-shot request to move a discovered skill into a loadout slot.
+// With Unequip set it empties Slot instead, when that slot holds SkillID
+// (passives only, plan-playtest-round-2 R36).
 type EquipSkill struct {
 	SkillID skills.SkillID
 	Slot    int
+	Unequip bool
 }
 
 // Respawn is a dead client's request to come back, sent from the death

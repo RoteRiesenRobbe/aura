@@ -192,11 +192,12 @@ export function applyOwnEffects(state: TrayState, effects: OwnEffectData[] | und
 
 /**
  * The always-on circles (D9, plan §3.7), derived from the loadout rather than
- * the wire: one harmful circle for the active aura when any of its while-active modifiers is
- * negative at its level (a drawback). An aura with four drawbacks is still one
- * circle (D11); the tooltip names all four. A positive while-active modifier
- * draws nothing: no content has one (YAGNI). Equipped passives draw nothing
- * either (PO 2026-10-22): the passive slots already show them.
+ * the wire: one harmful circle for the active aura when any of its while-active
+ * modifiers is negative at its level (a drawback), and one for each slotted
+ * passive with a drawback (plan-playtest-round-2 R29: the Torch's slow went
+ * unnoticed). A skill with four drawbacks is still one circle (D11); the
+ * tooltip names all four. A positive modifier draws nothing: the passive slots
+ * already show a plain passive (PO 2026-10-22), and no aura has one (YAGNI).
  *
  * Kept apart from the timed set: applyOwnEffects drops whatever the server
  * does not list, and these are never listed. The tray draws them after the
@@ -204,19 +205,19 @@ export function applyOwnEffects(state: TrayState, effects: OwnEffectData[] | und
  * it never collides with a timed circle of the same skill.
  */
 export function alwaysOnTenants(activeAuraSkill: number,
+                                passiveSlots: readonly number[],
                                 defOf: (skillId: number) => SkillDefinition | undefined,
                                 levelOf: (skillId: number) => number): TrayState {
-    const permanent = (skillId: number, harmful: boolean): Tenant => ({
+    const permanent = (skillId: number): Tenant => ({
         key: `always:${skillId}`, skillId, kinds: 0, totalTicks: 0, caster: 0, expiresTick: 0, level: 0,
-        harmful, sustained: false, permanent: true,
+        harmful: true, sustained: false, permanent: true,
     });
-    return {
-        beneficial: [],
-        harmful: hasDrawback(defOf(activeAuraSkill), levelOf(activeAuraSkill)) ? [permanent(activeAuraSkill, true)] : [],
-    };
+    const priced = [activeAuraSkill, ...passiveSlots]
+        .filter((id) => id !== 0 && hasDrawback(defOf(id), levelOf(id)));
+    return {beneficial: [], harmful: priced.map(permanent)};
 }
 
 function hasDrawback(def: SkillDefinition | undefined, level: number): boolean {
-    return def?.category === 'aura' && def.effects.some((e) =>
+    return (def?.category === 'aura' || def?.category === 'passive') && def.effects.some((e) =>
         e.type === 'stat_multiplier' && e.stat.bonus + e.stat.bonusPerLevel * (level - 1) < 0);
 }

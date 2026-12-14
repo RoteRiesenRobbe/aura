@@ -55,9 +55,12 @@ table ChatMessage {
     message:string;
 }
 
+// unequip=true empties `slot` when it holds `skill_id` (passives only,
+// plan-playtest-round-2 R36). Appended last: older clients leave it false.
 table Equip {
     skill_id: ushort;
     slot:     byte;
+    unequip:  bool;
 }
 
 // Spend (or, with unspend=true, refund) one skill point on a discovered

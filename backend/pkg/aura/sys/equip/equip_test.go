@@ -232,6 +232,72 @@ func TestEquipSystem_PassiveEquipsIntoPassiveSlot(t *testing.T) {
 	assert.InDelta(t, 0.10, player.sc.Derived.MovementSpeedBonus, 1e-6, "stat bonus applied on equip")
 }
 
+// plan-playtest-round-2 R28/R36: an equip with Unequip set empties the passive
+// slot holding that skill, and its stat bonus goes with it.
+func TestEquipSystem_UnequipEmptiesThePassiveSlot(t *testing.T) {
+	es, player := newSystem(defSwift)
+	player.sc.Discover(defSwift.ID)
+	player.sc.EquipPassive(1, defSwift, 1)
+	require.InDelta(t, 0.05, player.sc.Derived.MovementSpeedBonus, 1e-6)
+	player.client.msg = &model.EquipSkill{SkillID: defSwift.ID, Slot: 1, Unequip: true}
+
+	es.Update(0)
+
+	assert.Nil(t, player.sc.PassiveSlots[1])
+	assert.InDelta(t, 0, player.sc.Derived.MovementSpeedBonus, 1e-6, "stat bonus removed on unequip")
+}
+
+// The unslot names the skill it removes: a stale click (the slot changed in
+// between) must not empty whatever sits there now.
+func TestEquipSystem_UnequipIgnoresASlotHoldingAnotherSkill(t *testing.T) {
+	other := &skills.SkillDefinition{ID: 11, Name: "Tough", Category: skills.SkillCategoryPassive, MaxLevel: 3}
+	es, player := newSystem(defSwift, other)
+	player.sc.Discover(defSwift.ID)
+	player.sc.Discover(other.ID)
+	player.sc.EquipPassive(0, other, 1)
+	player.client.msg = &model.EquipSkill{SkillID: defSwift.ID, Slot: 0, Unequip: true}
+
+	es.Update(0)
+
+	require.NotNil(t, player.sc.PassiveSlots[0])
+	assert.Equal(t, other.ID, player.sc.PassiveSlots[0].Def.ID)
+}
+
+func TestEquipSystem_UnequipIsRefusedInCombat(t *testing.T) {
+	es, player := newSystem(defSwift)
+	player.sc.Discover(defSwift.ID)
+	player.sc.EquipPassive(0, defSwift, 1)
+	player.inCombat = true
+	player.client.msg = &model.EquipSkill{SkillID: defSwift.ID, Slot: 0, Unequip: true}
+
+	es.Update(0)
+
+	assert.NotNil(t, player.sc.PassiveSlots[0], "unequip must be dropped while in combat")
+}
+
+// R36 covers passives only: an aura or cooldown slot is never emptied by it,
+// and the request does not fall through into an ordinary equip either.
+func TestEquipSystem_UnequipLeavesAuraAndCooldownSlotsAlone(t *testing.T) {
+	es, player := newSystem(defHeal, defNova)
+	player.sc.Discover(defHeal.ID)
+	player.sc.Discover(defNova.ID)
+	player.sc.EquipAura(1, defHeal, 1)
+	player.sc.EquipCooldown(0, defNova, 1)
+
+	player.client.msg = &model.EquipSkill{SkillID: defHeal.ID, Slot: 1, Unequip: true}
+	es.Update(0)
+	player.client.msg = &model.EquipSkill{SkillID: defNova.ID, Slot: 0, Unequip: true}
+	es.Update(0)
+
+	assert.NotNil(t, player.sc.AuraSlots[1])
+	assert.NotNil(t, player.sc.CooldownSlots[0])
+
+	// Aimed at an empty slot, a fall-through equip would fill it.
+	player.client.msg = &model.EquipSkill{SkillID: defNova.ID, Slot: 1, Unequip: true}
+	es.Update(0)
+	assert.Nil(t, player.sc.CooldownSlots[1], "an unequip never equips")
+}
+
 func TestEquipSystem_PassiveSlotOutOfRange(t *testing.T) {
 	es, player := newSystem(defSwift)
 	player.sc.Discover(defSwift.ID)

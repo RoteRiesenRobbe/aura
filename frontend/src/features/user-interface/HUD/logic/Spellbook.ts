@@ -43,7 +43,7 @@ import * as PanelExclusivity from '../../logic/PanelExclusivity';
  * takes part in the breadcrumb trail (a bought trait is not a discovery).
  */
 const TABS = ['aura', 'passive', 'cooldown', 'camp', 'character'] as const;
-type SpellbookTab = typeof TABS[number];
+export type SpellbookTab = typeof TABS[number];
 
 /**
  * Entries per page. ⚑ PLACEHOLDER (D2) - like every number in this project it
@@ -84,6 +84,11 @@ let campListElement: HTMLElement | null = null;
 
 let open = false;
 let tab: SpellbookTab = 'aura';
+// The slot the book was opened for (plan-playtest-round-2 R27/R37): an empty
+// loadout slot clicked with nothing picked opens the book on its kind's tab,
+// and a row clicked then equips straight into that slot. It belongs to this
+// opening only: every close drops it, so a later B never equips by surprise.
+let target: { category: SpellbookTab, slot: number } | null = null;
 let page = 0;
 // ⚑ The listeners below are closures, so the DOM cannot de-duplicate them the
 // way it does Journal's named `toggle`: a second setup() would bind them twice
@@ -144,6 +149,7 @@ export function toggle() {
         return;
     }
     open = !open;
+    target = null;
     if (open) {
         PanelExclusivity.notifyOpened('spellbook');
     } else {
@@ -152,12 +158,44 @@ export function toggle() {
     render();
 }
 
+/**
+ * Open on `category`'s tab for `slot` (R27/R37). Already open, it switches
+ * the tab and takes the new slot. A category without rows falls back to the
+ * first tab that has some, like every other tab change.
+ */
+export function openOn(category: SpellbookTab, slot: number) {
+    if (!panelElement) {
+        return;
+    }
+    if (!open) {
+        open = true;
+        PanelExclusivity.notifyOpened('spellbook');
+    }
+    if (tab !== category) {
+        tab = category;
+        page = 0;
+    }
+    target = {category, slot};
+    render();
+}
+
+/** The slot this opening equips into, and its kind, or null (R27/R37). */
+export function openedFor(): { category: SpellbookTab, slot: number } | null {
+    return open ? target : null;
+}
+
+/** An equip into the target slot went out: the next row click selects again. */
+export function clearTargetSlot() {
+    target = null;
+}
+
 /** Escape, the registry, and a second B. A no-op when already shut. */
 export function close() {
     if (!open) {
         return;
     }
     open = false;
+    target = null;
     PanelExclusivity.notifyClosed('spellbook');
     render();
 }

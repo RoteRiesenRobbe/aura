@@ -27,6 +27,8 @@ import {
 import {createIconToken, hasGlyph} from './IconToken';
 import {createSweepMemory, sweepFraction} from './CooldownSweep';
 import {attachSkillTooltips, attachTooltips, hideTooltip, setAvailableCampPoints, setAvailableSkillPoints, showEffectTooltip, showTooltip, tooltipAnchor} from './SkillTooltip';
+import {showsPassiveHint, slotClickAction} from './PassiveHint';
+import {setMenuBreadcrumb} from './MenuBreadcrumb';
 import {alwaysOnTenants, applyOwnEffects, createTrayState, fractionLeft, OwnEffectData, secondsLeft, Tenant, tooltipLevel, TrayState} from './BuffTray';
 import {clearNode, isUndefined, playCssAnimation} from '../../../common/logic/Utils';
 import * as AlertBanner from '../../alert-banner/logic/AlertBanner';
@@ -115,6 +117,10 @@ let knownCampTraitKey = '';
 // Latest positional aura-slot contents from the server (skill id per slot, 0 = empty).
 // Source of truth for the activate-vs-empty check in the slot pointerdown handler.
 let currentAuraSlots: number[] = [];
+// The same for the passive slots (change-only on the wire, so kept here): the
+// unslot click, the first-passive hint and the drawback circles read it.
+let currentPassiveSlots: number[] = [];
+let passiveHintElement: HTMLElement | null = null;
 // The server's active aura slot (-1 = none), kept for the buff tray's
 // drawback circle. Unlike activeSlotIndex it never carries the optimistic click.
 let serverActiveAuraSlot = -1;
@@ -251,7 +257,7 @@ export function updateCampCharges(charges: number, level: number) {
     Utilities.updateCampCharges(charges, level, campTraitTotal('charges', skillLevelOf));
 }
 
-// updateCombatIndicator shows/hides the red sword next to the zoom control
+// updateCombatIndicator shows/hides the red "In combat" text next to the zoom control
 // while the own player is in combat (Character.in_combat) — the same window
 // during which the server locks loadout editing.
 export function updateCombatIndicator(inCombat: boolean) {
@@ -541,6 +547,14 @@ function setupSpellbook() {
         // A character entry has no slot to go into (plan-character-entries D1).
         if (skillCategory(id) === 'character') return;
 
+        // Opened from an empty slot (R27/R37): a row of that slot's kind goes
+        // straight in. A row from another tab selects as usual.
+        const bookTarget = Spellbook.openedFor();
+        if (bookTarget && bookTarget.category === skillCategory(id)) {
+            equipIntoTarget(id, bookTarget.category as SkillCategory, bookTarget.slot);
+            return;
+        }
+
         if (selectedSkillId === id) {
             clearEquipSelection();
         } else {
@@ -605,6 +619,33 @@ function tryEquipPending(category: SkillCategory, slot: number): boolean {
     return true;
 }
 
+// equipIntoTarget sends the equip for a book opened from an empty slot
+// (R27/R37), through the same locks as every other equip. The book stays the
+// player's: on desktop it stays open beside the slots, on the phone it hands
+// the screen back to where the slot lives, as a selection does.
+function equipIntoTarget(skillId: number, category: SkillCategory, slot: number) {
+    Spellbook.clearTargetSlot();
+    selectedSkillId = skillId;
+    tryEquipPending(category, slot);
+    // A refused equip (combat, flight) leaves the pick behind: drop it, the
+    // banner already said why.
+    if (selectedSkillId !== null) {
+        clearEquipSelection();
+    }
+    if (Mobile.isMobile()) {
+        if (category === 'passive') {
+            MobileMenu.openSheet();
+        } else {
+            Spellbook.close();
+        }
+    }
+}
+
+// openBookForSlot is an empty slot's click with nothing picked (R27/R37).
+function openBookForSlot(category: SkillCategory, slot: number) {
+    Spellbook.openOn(category as Spellbook.SpellbookTab, slot);
+}
+
 // cancelEquipSelection drops a pending selection from outside the panel
 // (Controls binds it to Escape). Without an escape hatch a pending skill the
 // player changed their mind about keeps swallowing every slot hotkey press.
@@ -626,6 +667,10 @@ function setupAuraLoadout() {
 
         if (tryEquipPending('aura', slot)) return;
 
+        if (e.button === 0 && slotClickAction('aura', currentAuraSlots[slot] ?? 0) === 'open-book') {
+            openBookForSlot('aura', slot);
+            return;
+        }
         toggleAuraSlot(slot);
     });
 }
@@ -688,17 +733,29 @@ export function hotkeyCooldownSlot(slot: number) {
 function setupPassiveLoadout() {
     passiveLoadoutElement = document.getElementById('passiveLoadout');
     passiveSlotListElement = document.getElementById('passiveSlotList');
+    passiveHintElement = document.getElementById('passiveHint');
     attachSkillTooltips(passiveSlotListElement, skillLevelOf);
     passiveSlotListElement.addEventListener('pointerdown', (e) => {
         const li = (e.target as HTMLElement).closest('li') as HTMLElement;
         if (!li || li.dataset.slot === undefined) return;
         const slot = Number(li.dataset.slot);
 
-        // Passives have no activate branch — all equipped passives are always
-        // on. The only interaction is equipping a pending passive skill, and
-        // no slot hotkey exists for them (no key is assigned), so passives
-        // stay click-only.
-        tryEquipPending('passive', slot);
+        // Passives have no activate branch: all equipped passives are always
+        // on. A pending pick equips; with nothing picked an empty slot opens
+        // the book (R27) and a filled one empties (R28). No slot hotkey exists
+        // for them, so passives stay click-only.
+        if (tryEquipPending('passive', slot)) return;
+
+        // The two new actions answer the primary button only: a right or
+        // middle click on a slot must not empty it or open the book.
+        if (e.button !== 0) return;
+        const occupant = currentPassiveSlots[slot] ?? 0;
+        if (slotClickAction('passive', occupant) === 'open-book') {
+            openBookForSlot('passive', slot);
+            return;
+        }
+        if (rejectEquipInCombat() || rejectWhileFlying()) return;
+        new EquipMessage(occupant, slot, true).send();
     });
 }
 
@@ -713,6 +770,12 @@ function setupCooldownLoadout() {
 
         // Equip branch: a pending cooldown skill installs into this slot.
         if (tryEquipPending('cooldown', slot)) return;
+
+        // An empty slot with nothing picked opens the book on its tab (R37).
+        if (e.button === 0 && slotClickAction('cooldown', currentCooldownSlots[slot] ?? 0) === 'open-book') {
+            openBookForSlot('cooldown', slot);
+            return;
+        }
 
         // Activate branch: clicking an occupied, ready slot fires it — the
         // same wire signal as the hotkeys. The server re-validates anyway.
@@ -1247,7 +1310,8 @@ export function updateBuffTray(effects: OwnEffectData[] | undefined, tick: numbe
     buffTrayTick = tick;
     applyOwnEffects(buffTray, effects, tick, isAuraSkill);
     const activeAura = serverActiveAuraSlot >= 0 ? (currentAuraSlots[serverActiveAuraSlot] ?? 0) : 0;
-    buffAlwaysOn = alwaysOnTenants(activeAura, skillDefinition, skillLevelOf);
+    buffAlwaysOn = alwaysOnTenants(activeAura, currentPassiveSlots, skillDefinition, skillLevelOf);
+    updatePassiveHint();
     // Timed first, so the always-on circles sit at the OUTER end of each box (P5).
     renderBuffBox(buffBeneficialBox, [...buffTray.beneficial, ...buffAlwaysOn.beneficial], tick);
     renderBuffBox(buffHarmfulBox, [...buffTray.harmful, ...buffAlwaysOn.harmful], tick);
@@ -1339,6 +1403,7 @@ export function updateAuraLoadout(slots: number[]) {
 // normalised the passive slots onto the family's contract). Writing textContent
 // on the li would ALSO wipe the icon token out of it once per snapshot.
 export function updatePassiveLoadout(slots: number[]) {
+    currentPassiveSlots = slots;
     if (!passiveSlotListElement) return;
     for (let i = 0; i < slots.length; i++) {
         const li = passiveSlotListElement.querySelector(`.passiveSlot[data-slot="${i}"]`) as HTMLElement;
@@ -1347,6 +1412,21 @@ export function updatePassiveLoadout(slots: number[]) {
         label.textContent = slots[i] !== 0 ? skillDisplayName(slots[i]) : t('hud.slot.empty');
         renderSlotToken(li, slots[i]);
     }
+}
+
+// updatePassiveHint shows the first-passive hint (R27) while the player owns a
+// passive and has none slotted: the first passive slot pulses (.hintPulse,
+// the breadcrumb trail's look under its own name: `.breadcrumb` means "an
+// unseen spell this way") and the bubble shows. On the phone the slots sit in the ☰ sheet, so
+// the ☰ pulses while the sheet is shut (R38). Runs on every snapshot from
+// updateBuffTray, so the sheet opening or shutting is picked up a tick later.
+function updatePassiveHint() {
+    if (!passiveSlotListElement) return;
+    const on = showsPassiveHint(knownSpellbookIds ?? [], currentPassiveSlots,
+        (id) => skillCategory(id) === 'passive');
+    passiveSlotListElement.querySelector('.passiveSlot[data-slot="0"]')?.classList.toggle('hintPulse', on);
+    passiveHintElement?.classList.toggle('hidden', !on);
+    setMenuBreadcrumb('passive-hint', on && Mobile.isMobile() && !MobileMenu.isOpen());
 }
 
 // updateCooldownLoadout renders the server-authoritative cooldown slots and

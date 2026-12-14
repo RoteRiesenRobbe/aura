@@ -65,14 +65,29 @@ func (rcv *Equip) MutateSlot(n int8) bool {
 	return rcv._tab.MutateInt8Slot(6, n)
 }
 
+func (rcv *Equip) Unequip() bool {
+	o := flatbuffers.UOffsetT(rcv._tab.Offset(8))
+	if o != 0 {
+		return rcv._tab.GetBool(o + rcv._tab.Pos)
+	}
+	return false
+}
+
+func (rcv *Equip) MutateUnequip(n bool) bool {
+	return rcv._tab.MutateBoolSlot(8, n)
+}
+
 func EquipStart(builder *flatbuffers.Builder) {
-	builder.StartObject(2)
+	builder.StartObject(3)
 }
 func EquipAddSkillId(builder *flatbuffers.Builder, skillId uint16) {
 	builder.PrependUint16Slot(0, skillId, 0)
 }
 func EquipAddSlot(builder *flatbuffers.Builder, slot int8) {
 	builder.PrependInt8Slot(1, slot, 0)
+}
+func EquipAddUnequip(builder *flatbuffers.Builder, unequip bool) {
+	builder.PrependBoolSlot(2, unequip, false)
 }
 func EquipEnd(builder *flatbuffers.Builder) flatbuffers.UOffsetT {
 	return builder.EndObject()

@@ -7,8 +7,9 @@ through with the PO 2026-12-08: R5-R10 (D1 superseded, D2 struck, D3 sharpened).
 RT2 DONE 2026-12-10 (§11). RT3 built 2026-12-11 with R19-R21 (§11), PO look owed. RT4
 walked through with the PO 2026-12-13: R22-R30 (D5's auto-equip withdrawn, F20 reversed);
 RT4 split in two: RT4a (server + content: R22, R23, R25) DONE 2026-12-13 with R31-R32 (§11),
-RT4b (the client half: R26-R30) next, planned 2026-12-13 with R36-R39.** §7 answered 2026-12-13 (R33-R35). Nine chunks (§5), ordered by
-severity (no playtest date, PO 2026-12-06); RT1-RT3 and RT4a done, RT4b next.
+RT4b (the client half: R26-R30) planned 2026-12-13 with R36-R39, DONE 2026-12-14 with
+R40-R41 (§11).** §7 answered 2026-12-13 (R33-R35). Nine chunks (§5), ordered by
+severity (no playtest date, PO 2026-12-06); RT1-RT4 done, RT5 next.
 
 **Owns:** every `docs/feedback.md` PT-1206 row whose door is "plan", except the rows another
 plan owns (§1.2). **Builds on:** `plan-vertical-slice.md` R75-R79 (the debrief rulings),
@@ -238,6 +239,13 @@ every entrance uses E · **VS R79** levelling slows, the stone stays at 16 in ab
   sheet the first passive slot glows and carries the bubble.
 - **R39 - R30 on phone: "In combat" stays top right** under the buff tray; "bottom right"
   is the desktop placement.
+
+**RT4b build (PO, 2026-12-14, after a look at the running build):**
+
+- **R40 - the hint reads "Passive available"** (no "new"), German "Passive Fähigkeit
+  verfügbar".
+- **R41 - the hint wears the hover tooltip's look:** its panel and its title type, no
+  speech-bubble tail.
 
 ## 3. Design
 
@@ -649,3 +657,68 @@ campfire to bind it.") is inaccurate: RT4b's help pass.
 
 **Schema:** DB none · wire none · conf none · content +1 quest, Flora + campfire rows ·
 zone none · lang en+de.
+
+### RT4b - Onboarding + campfires, the client half ✅ DONE 2026-12-14 [uncommitted], not deployed
+
+**Rulings:** R26-R30 from the walkthrough; R36-R39 at planning (the unslot is a wire field,
+the empty-slot click covers all three kinds, phone glow on ☰ then the slot, "In combat" top
+right on the phone); R40-R41 after the PO's look ("Passive available", the tooltip's look).
+
+**Built:**
+- **R28/R36 (F53), unslot:** `Equip` gains a trailing `unequip: bool` (old clients send
+  false). `EquipSystem.handleEquip` with it set empties the passive slot only when it holds
+  the named skill (a stale click empties nothing), passives only, never falling through into
+  an equip; the combat lock above it is unchanged. Client: a primary click on a filled
+  passive slot with nothing picked sends it (`EquipMessage(id, slot, true)`), behind the
+  combat banner and the flight lock.
+- **R27/R37/R38, slot-first equip + hint:** the pure `PassiveHint.ts` (`showsPassiveHint`,
+  `slotClickAction`). An empty aura, passive or cooldown slot clicked with nothing picked
+  calls `Spellbook.openOn(tab, slot)`; the target lives with that opening (every close drops
+  it), and a row of that kind equips straight into the slot through `tryEquipPending`
+  (`equipIntoTarget`; on the phone the book hands the screen back, the sheet for a passive).
+  `HUD.updatePassiveHint` runs on every snapshot from `updateBuffTray`: slot 0 wears
+  `.hintPulse`, `#passiveHint` shows, the ☰ takes a `passive-hint` menu breadcrumb while the
+  sheet is shut. The HUD now keeps `currentPassiveSlots` (the vector is change-only).
+  Non-primary buttons do neither new action.
+- **R29 (F51):** `alwaysOnTenants(activeAura, passiveSlots, …)` draws one red always-on
+  circle per slotted passive with a drawback (only the Torch, shown as "Lamp": movement
+  −20 %); the PO 2026-10-22 rule stands for plain passives.
+- **R30/R39 (F27):** `#combatIndicator` is red text `hud.combat-indicator.label`, the svg,
+  `title` and its key gone; desktop bottom right left of the zoom row, phone top right.
+- **R26 (F19):** help section "Campfires"; `help.dying.body`, `help.fighting.body`,
+  `help.equipping.body` and `utility.recall.bind` ("Press E at a campfire to make it your
+  home.") rewritten (en+de).
+- **R40/R41:** the hint reads "Passive available"; `.tooltip-panel-chrome()` now carries
+  the tooltip's panel for both `#skillTooltip` and `#passiveHint`, the note in the
+  tooltip title's gold type. German "passive Fähigkeit" follows the glossary.
+
+**Findings for later:** `.breadcrumb` means the unseen-spell trail and `c4b-breadcrumb`
+counts it page-wide, so a new pulse takes its own class sharing the rule (`.hintPulse`).
+On the phone a sheet row "in view" can sit under the fixed footer: harnesses centre it
+(`scrollIntoView({block: 'center'})`); the sheet itself scrolls far enough.
+`elementFromPoint` looks through `pointer-events: none`. The combat window (100 ticks) can
+close between a sample and a click: read the client's state in a capture `pointerdown`
+listener. `c1-aura-drawback` reds 4 legs on its Focus regex (no thousands separator), the
+behaviour itself correct: unowned, in the verify skill's list. ⚑ An `AURAD_CONF` naming a MISSING file makes aurad write its
+embedded default over `backend/conf.json` (`setupDefaultConfig` always writes `./conf.json`)
+and then panic on the missing `bugReportsPath`: a cleared scratchpad did it 2026-12-14,
+restored from `conf.default.json` + `frontendDir`. Check the scratch conf exists first.
+
+**Verified:**
+- `go test -count=1 ./...` 40 packages ok, no FAIL (`AURA_TEST_DB_URL` unset: DB legs
+  skipped; no persisted state changed), new equip + codec tests red first; vitest 2093/2093,
+  typecheck clean, prod build ok.
+- Harness gate (own server on port 2100): new `rt4b-checks` 21/21 (the hint, all three
+  empty-slot opens, the row equip, the Lamp circle and its tooltip, the unslot and its
+  combat refusal, "In combat", the help section; the phone: ☰ glow, the note and slot on
+  screen, tap-open, tap-equip, tap-unslot, "In combat" top right). `buff-tray` 24/24 (leg 7
+  rewritten: the Lamp's harmful circle, Tough draws none, the R28 click empties both).
+  `c4b-breadcrumb` 24/24, `pf3-hud` desktop + phone pass (0 phone differences),
+  `r7-strong` pass, `c3-spellbook` 24 + 2 INCONCLUSIVE (its conversation venue),
+  `ct2-camp-tab` 18/19 (the known join hang), `mobile-layout` the 3 journal reds documented
+  at HEAD, `rt2-rightclick` and `hygiene-wire-prune` clean.
+- In-game (PO 2026-12-14): "works", then R40-R41; the new look checked by screenshot.
+
+**Schema:** DB none · wire +1 field (`Equip.unequip`) · conf none · content none · zone
+none · lang en+de (`help.campfires.*`, `hud.passive-hint.label` new;
+`hud.combat-indicator.title` → `.label`; four lines rewritten).

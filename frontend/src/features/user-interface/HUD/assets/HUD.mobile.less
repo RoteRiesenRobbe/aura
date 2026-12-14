@@ -962,6 +962,21 @@ html.mobile {
 			display: block;
 		}
 
+		// The first-passive note (R27, R38): in the flow between the title
+		// and the first slot, because the sheet scrolls and would clip a note
+		// placed above the island.
+		> #passiveHint {
+			position: relative;
+			bottom: auto;
+			left: auto;
+			display: inline-block;
+			margin: 0.3rem 0 0.6rem;
+
+			&.hidden {
+				display: none;
+			}
+		}
+
 		> ul {
 			flex-direction: column;
 			align-items: stretch;

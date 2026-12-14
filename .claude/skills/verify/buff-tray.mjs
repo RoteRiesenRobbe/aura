@@ -18,8 +18,11 @@
 //      reaches a spider biting from 1.6 u) carries a `dot` state indicator on its
 //      token (read off the mob shapes' stateIndicators children).
 //   C3 (plan-buff-tray.md §7 C3, the phone + always-on half):
-//   7  an equipped passive (Tough) is a PERMANENT beneficial circle: full, at
-//      the outer end, its tooltip ending in "permanent",
+//   7  a slotted passive WITH a drawback (Torch, shown as "Lamp") is a PERMANENT
+//      harmful circle: full, at the outer end, its tooltip ending in
+//      "permanent" (plan-playtest-round-2 R29); a plain passive (Tough) draws
+//      none (PO 2026-10-22); a click on the Lamp's slot empties it and the
+//      circle goes (R28),
 //   8  the active OverchargeAura (the one aura with drawbacks, a cheat-only
 //      rig) is a permanent HARMFUL circle, gone when the aura is switched off,
 //   9  ?mobile at 844x390: the tray sits under the Focus/XP bars, harmful row
@@ -296,18 +299,36 @@ const equipPassive = async (skillRe, slotIndex) => {
     { re: skillRe.source, i: slotIndex }, { timeout: 15_000, polling: 500 }).catch(() => null));
 };
 
+await cmd('SKILL Torch');
 await cmd('SKILL Tough');
-const toughEquipped = await equipPassive(/Tough/, 0);
-const toughUp = toughEquipped ? await waitFor(async () => find(await tray(), 'beneficial', 'Tough'), 4000) : null;
-const toughTip = toughUp ? await hoverCircle('#buffTray .buffBox.beneficial .buffCircle.permanent[data-skill-name="Tough"]') : '';
-const benOrder = (await tray()).beneficial;
-check('A passive (Tough): a permanent beneficial circle, full, at the OUTER end (P5)',
-  toughEquipped ? !!toughUp && toughUp.permanent && !toughUp.harmfulClass && toughUp.gone === 0
-    && benOrder[benOrder.length - 1]?.name === 'Tough' : null,
-  toughEquipped ? `circle ${JSON.stringify(toughUp)}; beneficial order ${JSON.stringify(benOrder.map((c) => c.name))}` : 'INCONCLUSIVE: Tough never reached passive slot 0');
-check('A passive: the tooltip is Tough\'s plus the line "permanent"',
-  toughUp ? /Tough/.test(toughTip) && /permanent$/.test(toughTip.trim()) : null,
-  `tooltip: ${JSON.stringify(toughTip.slice(-120))}`);
+// The Torch's display name is "Lamp" (skillDisplayName); the row and slot read that.
+const lampEquipped = await equipPassive(/Lamp/, 0);
+const lampUp = lampEquipped ? await waitFor(async () => find(await tray(), 'harmful', 'Lamp'), 4000) : null;
+const lampTip = lampUp ? await hoverCircle('#buffTray .buffBox.harmful .buffCircle.permanent[data-skill-name="Lamp"]') : '';
+const harmOrder = (await tray()).harmful;
+check('A passive with a drawback (the Lamp): a permanent HARMFUL circle, full, at the OUTER end (R29, P5)',
+  lampEquipped ? !!lampUp && lampUp.permanent && lampUp.harmfulClass && lampUp.gone === 0
+    && harmOrder[harmOrder.length - 1]?.name === 'Lamp' : null,
+  lampEquipped ? `circle ${JSON.stringify(lampUp)}; harmful order ${JSON.stringify(harmOrder.map((c) => c.name))}` : 'INCONCLUSIVE: the Lamp never reached passive slot 0');
+check('That circle\'s tooltip is the Lamp\'s, names the slow, ends "permanent"',
+  lampUp ? /Lamp/.test(lampTip) && /Movement speed/.test(lampTip) && /permanent$/.test(lampTip.trim()) : null,
+  `tooltip: ${JSON.stringify(lampTip.slice(-120))}`);
+const toughEquipped = await equipPassive(/Tough/, 1);
+await page.waitForTimeout(1500);
+const toughAny = toughEquipped ? [...(await tray()).beneficial, ...(await tray()).harmful].find((c) => c.name === 'Tough') : undefined;
+check('A plain passive (Tough) draws no circle: the slot already shows it (PO 2026-10-22)',
+  toughEquipped ? !toughAny : null, toughEquipped ? `Tough circle: ${JSON.stringify(toughAny ?? null)}` : 'INCONCLUSIVE: Tough never reached passive slot 1');
+// Leave no always-on circle behind for leg 8: empty both slots with the R28 click.
+for (const i of [0, 1]) {
+  const box = await (await page.$(`#passiveSlotList .passiveSlot[data-slot="${i}"]`)).boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.waitForTimeout(800);
+}
+// A click on an empty slot now opens the book (R27): shut it again.
+await page.keyboard.press('Escape');
+const lampGone = lampUp ? await waitFor(async () => (find(await tray(), 'harmful', 'Lamp') ? null : true), 4000) : null;
+check('Clicking the Lamp\'s slot empties it and the circle goes (R28)', lampUp ? lampGone === true : null,
+  lampGone ? 'gone' : 'still on the tray after the unslot click');
 
 // --- leg 8: an aura's drawbacks are a permanent harmful circle (D9) ----------------
 await cmd('SKILL OverchargeAura');
@@ -414,13 +435,13 @@ await phone.evaluate((t) => {
     input.value = c;
     document.getElementById('console').dispatchEvent(new Event('submit', { cancelable: true }));
   }
-}, ['GOD on', 'SKILL Tough']);
+}, ['GOD on', 'SKILL Torch']);
 await phone.waitForTimeout(1500);
 // The spellbook lives in the ☰ sheet on the phone: equip through the same
 // pointerdown handlers the taps reach, dispatched on the (hidden) rows.
 const phoneEquipped = await phone.evaluate(async () => {
-  const row = [...document.querySelectorAll('#spellbookList li')].find((li) => /Tough/i.test(li.textContent));
-  if (!row) return 'no Tough row';
+  const row = [...document.querySelectorAll('#spellbookList li')].find((li) => /Lamp/i.test(li.textContent));
+  if (!row) return 'no Lamp row';
   row.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
   await new Promise((r) => setTimeout(r, 500));
   document.querySelector('#passiveSlotList .passiveSlot[data-slot="0"]')
@@ -453,7 +474,7 @@ check('Phone: the tray sits under the Focus/XP bars, harmful row above beneficia
   `parent ${geo.parent}, xp bottom ${f1(geo.xp?.bottom)}, tray ${f1(geo.tray?.top)}-${f1(geo.tray?.bottom)}, harmful top ${f1(geo.harmful?.top)}, beneficial top ${f1(geo.beneficial?.top)}, combat indicator top ${f1(geo.combatTop)}`);
 check('Phone: a 36 px circle anchored at the right edge of the free strip, left of the tile column',
   phoneCircle ? Math.round(geo.circle.w) === 36 && geo.circle.right <= geo.column.left && geo.column.left - geo.circle.right < 20 : null,
-  phoneCircle ? `circle ${f1(geo.circle.w)} px, right edge ${f1(geo.circle.right)}, tile column left ${f1(geo.column.left)}` : `INCONCLUSIVE: no Tough circle on the phone (equip: ${phoneEquipped})`);
+  phoneCircle ? `circle ${f1(geo.circle.w)} px, right edge ${f1(geo.circle.right)}, tile column left ${f1(geo.column.left)}` : `INCONCLUSIVE: no Lamp circle on the phone (equip: ${phoneEquipped})`);
 let tapTip = null; let holdTip = null; let liftTip = null; let onTop = null;
 if (phoneCircle) {
   const bb = await phoneCircle.boundingBox();
@@ -481,7 +502,7 @@ check('Phone: nothing covers the circle (a press reaches it)', phoneCircle ? onT
 check('Phone: hovering and a 200 ms tap open no tooltip (D12)', phoneCircle ? tapTip === false : null,
   phoneCircle ? `tooltip open after the tap: ${tapTip}` : 'INCONCLUSIVE: no circle');
 check('Phone: a 700 ms hold opens the tooltip, lifting closes it (D12)',
-  phoneCircle ? /Tough/.test(holdTip) && /permanent/.test(holdTip) && liftTip === false : null,
+  phoneCircle ? /Lamp/.test(holdTip) && /permanent/.test(holdTip) && liftTip === false : null,
   phoneCircle ? `held: ${JSON.stringify(holdTip.slice(-80))}; open after lifting: ${liftTip}` : 'INCONCLUSIVE: no circle');
 
 console.log('\nlabel :', label);

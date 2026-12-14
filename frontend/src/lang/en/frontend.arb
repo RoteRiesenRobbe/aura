@@ -574,6 +574,14 @@
   "@help.auras.body": {
     "description": "HUD: text of the <p> element in #help in #gameUI."
   },
+  "help.campfires.body": "Campfires stand around the world. Press E at one to make it your home or to refill your Camp charges. When you die, you wake at the nearest campfire you have found. Your Camp is a small fire you put down yourself, and it burns out after a while. Rest by any fire for a moment to get the bonuses you picked in the spellbook's Campfire tab; at someone else's Camp you get theirs.",
+  "@help.campfires.body": {
+    "description": "Help panel: the Campfires section (plan-playtest-round-2 R26): permanent fires vs your own Camp, waking at the nearest found fire, rest bonuses at both."
+  },
+  "help.campfires.heading": "Campfires",
+  "@help.campfires.heading": {
+    "description": "Help panel: heading of the Campfires section."
+  },
   "help.close.title": "Close (Esc)",
   "@help.close.title": {
     "description": "HUD: the title attribute of the <span> element in #help in #gameUI."
@@ -594,7 +602,7 @@
   "@help.darkness.heading": {
     "description": "HUD: text of the <h3> element in #help in #gameUI."
   },
-  "help.dying.body": "At zero Focus you die and respawn at the campfire you are bound to.",
+  "help.dying.body": "At zero Focus you die and wake at the nearest campfire you have found.",
   "@help.dying.body": {
     "description": "HUD: text of the <p> element in #help in #gameUI."
   },
@@ -602,7 +610,7 @@
   "@help.dying.heading": {
     "description": "HUD: text of the <h3> element in #help in #gameUI."
   },
-  "help.equipping.body": "Open the spellbook (B), click a skill, then a slot or its hotkey. Not while in combat.",
+  "help.equipping.body": "Open the spellbook (B), click a skill, then a slot or its hotkey. Or click an empty slot and pick a skill for it. Click a filled passive slot to empty it. Not while in combat.",
   "@help.equipping.body": {
     "description": "HUD: text of the <p> element in #help in #gameUI."
   },
@@ -610,7 +618,7 @@
   "@help.equipping.heading": {
     "description": "HUD: text of the <h3> element in #help in #gameUI."
   },
-  "help.fighting.body": "Everyone who takes part in a fight gets XP: being close with an aura on counts. The red sword means you are in combat. Mobs stop regenerating for a moment after being hit.",
+  "help.fighting.body": "Everyone who takes part in a fight gets XP: being close with an aura on counts. While the red \"In combat\" shows, you can't change your loadout. Mobs stop regenerating for a moment after being hit.",
   "@help.fighting.body": {
     "description": "HUD: text of the <p> element in #help in #gameUI."
   },
@@ -735,9 +743,9 @@
       }
     }
   },
-  "hud.combat-indicator.title": "In combat: loadout editing locked",
-  "@hud.combat-indicator.title": {
-    "description": "HUD: the title attribute of the <div id=combatIndicator> element in #gameUI."
+  "hud.combat-indicator.label": "In combat",
+  "@hud.combat-indicator.label": {
+    "description": "HUD: red text shown while the player is in combat (loadout changes are locked then). Replaces the old sword icon (plan-playtest-round-2 R30). Keep it short."
   },
   "hud.flying-bar": "Flying: {secs, number, ::.0}s",
   "@hud.flying-bar": {
@@ -839,6 +847,10 @@
         "example": "4"
       }
     }
+  },
+  "hud.passive-hint.label": "Passive available",
+  "@hud.passive-hint.label": {
+    "description": "HUD: bubble beside the first passive slot while the player owns a passive and has none slotted (plan-playtest-round-2 R27). Keep it short."
   },
   "hud.slot.empty": "Empty",
   "@hud.slot.empty": {
@@ -2828,7 +2840,7 @@
       }
     }
   },
-  "utility.recall.bind": "Rest at any campfire to bind it.",
+  "utility.recall.bind": "Press E at a campfire to make it your home.",
   "@utility.recall.bind": {
     "description": "Recall tooltip."
   },

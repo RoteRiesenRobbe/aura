@@ -156,6 +156,22 @@ func (es *EquipSystem) handleEquip(player equipEntity) {
 		return
 	}
 
+	// The unslot (plan-playtest-round-2 R28/R36): passives only, and only the
+	// skill the client named, so a click on a slot that changed meanwhile
+	// empties nothing. It never falls through into an equip.
+	if msg.Unequip {
+		if def.Category == skills.SkillCategoryPassive {
+			if held := sc.PassiveSlots[msg.Slot]; held != nil && held.Def.ID == msg.SkillID {
+				sc.UnequipPassive(msg.Slot)
+				slog.Info("unequip",
+					slog.String("player", player.Name()),
+					slog.String("skill", def.Name),
+					slog.Int("slot", msg.Slot))
+			}
+		}
+		return
+	}
+
 	// Equip at the spellbook level — overwrite slot if occupied.
 	level := sc.SkillLevel(msg.SkillID)
 	switch def.Category {

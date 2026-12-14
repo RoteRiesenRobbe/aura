@@ -104,6 +104,7 @@ func unmarshalEquip(e *AuraApi.Equip) *model.EquipSkill {
 	return &model.EquipSkill{
 		SkillID: skills.SkillID(e.SkillId()),
 		Slot:    int(e.Slot()),
+		Unequip: e.Unequip(),
 	}
 }
 

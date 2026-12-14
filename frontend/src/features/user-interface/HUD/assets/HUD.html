@@ -108,18 +108,11 @@
         </div>
     </div>
 
-    <!-- Combat indicator: red sword, visible only while the player is in
-         combat (Character.in_combat) — the window during which loadout
-         editing is locked server-side. Shown/hidden by HUD.updateCombatIndicator. -->
-    <div data-i18n-attr="title:hud.combat-indicator.title" id="combatIndicator" class="hidden" title="In combat: loadout editing locked">
-        <svg viewBox="0 0 24 24">
-            <path d="M14.5 3 L21 3 L21 9.5 L11 19.5 L4.5 19.5 L4.5 13 Z M14.5 3 L21 9.5"
-                  fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="4.5" y1="19.5" x2="8.5" y2="15.5" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round"/>
-        </svg>
-    </div>
+    <!-- Combat indicator: red "In combat" text, visible only while the player
+         is in combat (Character.in_combat), the window during which loadout
+         editing is locked server-side (plan-playtest-round-2 R30 replaced the
+         sword). Shown/hidden by HUD.updateCombatIndicator. -->
+    <div data-i18n="hud.combat-indicator.label" id="combatIndicator" class="hidden">In combat</div>
 
     <!-- Interact button (2026-08-02, mobile only): the tappable twin of E. A
          phone has no E, so on mobile this REPLACES the badge over the actor's
@@ -255,8 +248,8 @@
             <section>
                 <h3 data-i18n="help.fighting.heading">Fighting and XP</h3>
                 <p data-i18n="help.fighting.body">Everyone who takes part in a fight gets XP: being close with
-                    an aura on counts. The red sword means you are in combat.
-                    Mobs stop regenerating for a moment after being hit.</p>
+                    an aura on counts. While the red "In combat" shows, you
+                    can't change your loadout. Mobs stop regenerating for a moment after being hit.</p>
             </section>
             <section>
                 <h3 data-i18n="help.levels.heading">Levels and skill points</h3>
@@ -287,7 +280,9 @@
             <section>
                 <h3 data-i18n="help.equipping.heading">Equipping</h3>
                 <p data-i18n="help.equipping.body">Open the spellbook (B), click a skill, then a slot or its
-                    hotkey. Not while in combat.</p>
+                    hotkey. Or click an empty slot and pick a skill for it.
+                    Click a filled passive slot to empty it. Not while in
+                    combat.</p>
             </section>
             <section>
                 <h3 data-i18n="help.costs.heading">Costs</h3>
@@ -302,8 +297,18 @@
             </section>
             <section>
                 <h3 data-i18n="help.dying.heading">Dying</h3>
-                <p data-i18n="help.dying.body">At zero Focus you die and respawn at the campfire you
-                    are bound to.</p>
+                <p data-i18n="help.dying.body">At zero Focus you die and wake at the nearest campfire
+                    you have found.</p>
+            </section>
+            <section>
+                <h3 data-i18n="help.campfires.heading">Campfires</h3>
+                <p data-i18n="help.campfires.body">Campfires stand around the world. Press E at one to
+                    make it your home or to refill your Camp charges. When you
+                    die, you wake at the nearest campfire you have found. Your
+                    Camp is a small fire you put down yourself, and it burns out
+                    after a while. Rest by any fire for a moment to get the
+                    bonuses you picked in the spellbook's Campfire tab; at
+                    someone else's Camp you get theirs.</p>
             </section>
             <section>
                 <h3 data-i18n="help.darkness.heading">Dark places and other players</h3>
@@ -387,6 +392,10 @@
              span stays RENDERED (visually hidden) and keeps holding the name. -->
         <div id="passiveLoadout">
             <div data-i18n="skill-kind.passives" class="auraLoadoutTitle">Passives</div>
+            <!-- The first-passive hint's bubble (plan-playtest-round-2 R27):
+                 shown by HUD.updatePassiveHint while a passive is owned and
+                 none is slotted; sits above the first slot. -->
+            <div data-i18n="hud.passive-hint.label" id="passiveHint" class="hidden">Passive available</div>
             <ul id="passiveSlotList">
                 <li class="auraSlot passiveSlot" data-slot="0" data-skill-id="0"><span data-i18n="hud.slot.empty" class="slotLabel">Empty</span></li>
                 <li class="auraSlot passiveSlot" data-slot="1" data-skill-id="0"><span data-i18n="hud.slot.empty" class="slotLabel">Empty</span></li>

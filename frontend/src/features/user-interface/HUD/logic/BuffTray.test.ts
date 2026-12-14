@@ -250,43 +250,55 @@ describe('BuffTray always-on circles (D9, P5)', () => {
         [21, def(21, 'aura')], // no modifier at all
         [22, def(22, 'aura', [[0.1, 0]])], // a positive while-active modifier: no circle (YAGNI)
         [23, def(23, 'aura', [[-0.1, 0.05]])], // a drawback that turns positive from level 3
+        [46, def(46, 'passive', [[-0.2, 0]])], // the Torch: a passive with a drawback
+        [47, def(47, 'passive', [[0.05, 0.05]])], // a plain passive bonus
     ]);
     const defOf = (id: number) => catalog.get(id);
     const level1 = () => 1;
 
-    it('draws no circle for passives: the passive slots already show them (PO 2026-10-22)', () => {
-        expect(alwaysOnTenants(0, defOf, level1)).toEqual({beneficial: [], harmful: []});
-        expect(alwaysOnTenants(20, defOf, level1).beneficial).toEqual([]);
+    it('draws no circle for a passive without a drawback: the passive slots already show it (PO 2026-10-22)', () => {
+        expect(alwaysOnTenants(0, [47, 0, 0], defOf, level1)).toEqual({beneficial: [], harmful: []});
+        expect(alwaysOnTenants(20, [47], defOf, level1).beneficial).toEqual([]);
+    });
+
+    it('draws one harmful circle per slotted passive with a drawback (plan-playtest-round-2 R29)', () => {
+        const s = alwaysOnTenants(0, [0, 46, 47], defOf, level1);
+        expect(s.harmful.map((t) => t.skillId)).toEqual([46]);
+        expect(s.harmful[0].permanent).toBe(true);
+    });
+
+    it('draws the active aura\'s circle and a passive\'s side by side', () => {
+        expect(alwaysOnTenants(20, [46], defOf, level1).harmful.map((t) => t.skillId)).toEqual([20, 46]);
     });
 
     it('draws one harmful circle for an active aura with drawbacks, however many', () => {
-        const s = alwaysOnTenants(20, defOf, level1);
+        const s = alwaysOnTenants(20, [], defOf, level1);
         expect(s.harmful.map((t) => t.skillId)).toEqual([20]);
         expect(s.harmful[0].harmful).toBe(true);
     });
 
     it('draws nothing for an aura without a negative modifier, or no active aura', () => {
-        expect(alwaysOnTenants(21, defOf, level1).harmful).toEqual([]);
-        expect(alwaysOnTenants(22, defOf, level1).harmful).toEqual([]);
-        expect(alwaysOnTenants(0, defOf, level1).harmful).toEqual([]);
+        expect(alwaysOnTenants(21, [], defOf, level1).harmful).toEqual([]);
+        expect(alwaysOnTenants(22, [], defOf, level1).harmful).toEqual([]);
+        expect(alwaysOnTenants(0, [], defOf, level1).harmful).toEqual([]);
     });
 
     it('reads the drawback sign at the aura\'s own level', () => {
-        expect(alwaysOnTenants(23, defOf, () => 2).harmful).toHaveLength(1);
-        expect(alwaysOnTenants(23, defOf, () => 3).harmful).toEqual([]);
+        expect(alwaysOnTenants(23, [], defOf, () => 2).harmful).toHaveLength(1);
+        expect(alwaysOnTenants(23, [], defOf, () => 3).harmful).toEqual([]);
     });
 
     it('draws nothing for a skill the catalog does not know yet', () => {
-        expect(alwaysOnTenants(98, defOf, level1).harmful).toEqual([]); // a drawback needs the definition
+        expect(alwaysOnTenants(98, [], defOf, level1).harmful).toEqual([]); // a drawback needs the definition
     });
 
     it('keys always-on circles apart from timed ones of the same skill', () => {
-        const [t] = alwaysOnTenants(20, defOf, level1).harmful;
+        const [t] = alwaysOnTenants(20, [], defOf, level1).harmful;
         expect(t.key).not.toBe(tenantKey(effect({skillId: 20})));
     });
 
     it('draws a permanent circle full: no wedge', () => {
-        const [t] = alwaysOnTenants(20, defOf, level1).harmful;
+        const [t] = alwaysOnTenants(20, [], defOf, level1).harmful;
         expect(fractionLeft(t, 5000)).toBe(1);
     });
 });
