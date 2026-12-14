@@ -9,7 +9,8 @@ walked through with the PO 2026-12-13: R22-R30 (D5's auto-equip withdrawn, F20 r
 RT4 split in two: RT4a (server + content: R22, R23, R25) DONE 2026-12-13 with R31-R32 (§11),
 RT4b (the client half: R26-R30) planned 2026-12-13 with R36-R39, DONE 2026-12-14 with
 R40-R41 (§11).** §7 answered 2026-12-13 (R33-R35). Nine chunks (§5), ordered by
-severity (no playtest date, PO 2026-12-06); RT1-RT4 done, RT5 next.
+severity (no playtest date, PO 2026-12-06); RT1-RT4 done, RT5 next (walked through
+2026-12-14: R42-R53).
 
 **Owns:** every `docs/feedback.md` PT-1206 row whose door is "plan", except the rows another
 plan owns (§1.2). **Builds on:** `plan-vertical-slice.md` R75-R79 (the debrief rulings),
@@ -247,6 +248,42 @@ every entrance uses E · **VS R79** levelling slows, the stone stays at 16 in ab
 - **R41 - the hint wears the hover tooltip's look:** its panel and its title type, no
   speech-bubble tail.
 
+**RT5 walked through with the PO, point by point (2026-12-14):**
+
+- **R42 - F8: "Fokus" wherever German means the bar**: the HUD bar, help, tooltips, the
+  refusal, `Kraftbonus` → `Fokusbonus`; the glossary row in `manual-localization-de.md`
+  changes with it. The two everyday "neue Kraft" dialogue lines (Lionett, the Village
+  Healer) stay.
+- **R43 - F34: `tooltip.stat.costs` reads "All Focus costs"**, no colon, like its
+  neighbours ("All damage", "Max Focus"); German "Alle Fokuskosten".
+- **R44 - F57: both "Rest at a real campfire" lines become "Restock at a campfire"**: the
+  Camp button's tooltip and the help panel's skill-kinds text; German follows the
+  campfire panel's existing Restock word.
+- **R45 - F62: a proposed list, approved name by name.** The build drafts flavour names for
+  the slice's quest and NPC unlocks whose name does not fit their source (First Aid →
+  Healing Tea is the model); the PO rules each before it is built. Ids never change (L2).
+- **R46 - F16: two quests.** Flora offers a new talk quest ("Find Henrik"), handed in at
+  Henrik, so he wears the yellow `?` on the map and overhead (a talk_to objective draws no
+  marker today). Henrik then offers `meat-for-dinner` (`!`): kill 5 stags, hand in at
+  Flora. `meat-for-dinner` keeps its id (L3); a character already running it keeps hunting.
+- **R47 - F16's XP: the two quests split `meat-for-dinner`'s current reward**, so RT3's
+  levelling pace stays unchanged.
+- **R48 - F5: Henrik offers a quest row and teach.** While a quest runs at him, one row
+  ("Flora sends me") carries the knife joke and the stag tip; otherwise "teach me" only.
+  "How do I hunt a stag?" goes.
+- **R49 - F36: every city-bound line names Dionsburg and the way** (direction plus road or
+  landmark); the build drafts all of them, the PO reads en + de before the commit.
+- **R50 - F37: the Sorrowfen lines say where it lies from Dionsburg, plus one new short
+  breadcrumb quest** from a Dionsburg giver into the fen, its quest level checked against
+  the fen's (14-15). Map hover names stay RT6's half.
+- **R51 - F32: the soldiers and the sheep get lines.** `ArmySoldier` (19 placed) gets a
+  small pool of one-liners; `Sheep` (11) one line. A content test pins that every friendly
+  placed mob is talkable.
+- **R52 - F65: a teacher in St. Dion's Cathedral, no quest.** A new NPC teaches Heal plus
+  one or two heals at fitting levels; the Hermit keeps teaching Heal.
+- **R53 - F14: Call the Flock goes live with RT5**: one deploy for RT1-RT5 after the PO's
+  look at RT5.
+
 ## 3. Design
 
 ### D1 - The leave-page confirm never fires on a reload the game starts
@@ -310,7 +347,7 @@ part (deploy Call the Flock) can go any time with a content deploy.
 | **RT2** | Small bugs + credit | F22, F26, F40, F52/F55, F49 | R11 white icon background after right click (repro first); R12 walk-over props below characters (~116 placements to underfoot, 6 canopy strays to default); R13 the Mausoleum stairs flush; R15 prop aspect audit; R14 helper quest credit (VS R75, cause first). S7 out (R16) | M | DB none · wire none · conf none · zone layer moves + 1 exit move |
 | **RT3** | Balance | F46/S2, F28, F42, F58 | D6 XP cut (simharness, guardrails updated); D7 respawn grace + low-level aggro radius; the Warlord's dot removed | M | DB none · wire none · conf +1 optional (grace) · content XP + aggro + 1 skill |
 | **RT4** | Onboarding + campfires | F50, F35, F53, F27, F51, F19/F44, F20 | R22 nearest-fire respawn (interiors via their exit); R23 bind quest "Warm by the Fire"; R25 rest buffs at permanent fires, rest 2 s; R26 help section; R27 first-passive tutorial + empty-slot click; R28 unslot by click; R29 drawback circle; R30 "In combat" text | M-L | DB none · wire +1 field (RT4b, R36) · conf none · content +1 quest, Flora + campfire rows · lang en+de |
-| **RT5** | Words + quests | F8, F34, F57, F62, F5, F16, F36, F37, F32, F65, F14 | Fokus; "All Focus cost:"; "Restock at a campfire"; flavour names (First Aid → Healing Tea, ids unchanged); Henrik split + fewer options; breadcrumbs to the city and the Sorrowfen; one-liners for every friendly NPC; a heal teacher in the church; deploy Call the Flock | M-L | DB none · wire none · conf none · content +1 NPC +1 quest · zone +1 spawn · lang en+de |
+| **RT5** | Words + quests | F8, F34, F57, F62, F5, F16, F36, F37, F32, F65, F14 | Fokus; "All Focus cost:"; "Restock at a campfire"; flavour names (First Aid → Healing Tea, ids unchanged); Henrik split + fewer options; breadcrumbs to the city and the Sorrowfen; one-liners for every friendly NPC; a heal teacher in the church; deploy Call the Flock | M-L | DB none · wire none · conf none · content +1 NPC +2 quests + soldier/sheep lines · zone +1 spawn · lang en+de (rulings R42-R53) |
 | **RT6** | UI | F23, F43, F7, F25, F38, F6, F56, F37 (map half) | Spellbook: close button, equipped marks, skills with points to spend findable, drag and drop; quest rewards in the journal; summon time left; map: outline, zoom, place names on hover, player hover | L | DB none · wire maybe (summon expiry) · conf none · lang |
 | **RT7** | Looks | F3, F4, F39, F47 | Human NPC tokens at player size; Harvest, Summon Companion (the dog) and Sunk Chest icons (PONETI) | S-M | DB none · wire none · conf none · content sizes + icon keys |
 | **RT8** | World | VS R77, VS R78, F63, F48 | Remove the underworld exit into the city; D8 E everywhere; the Spider Queen lair smaller or filled; stuck mobs parked (R33) | M | DB none · wire none · conf none · zone edits |
