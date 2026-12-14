@@ -658,7 +658,7 @@ campfire to bind it.") is inaccurate: RT4b's help pass.
 **Schema:** DB none · wire none · conf none · content +1 quest, Flora + campfire rows ·
 zone none · lang en+de.
 
-### RT4b - Onboarding + campfires, the client half ✅ DONE 2026-12-14 [uncommitted], not deployed
+### RT4b - Onboarding + campfires, the client half ✅ DONE 2026-12-14 `53a3d8d3`, not deployed
 
 **Rulings:** R26-R30 from the walkthrough; R36-R39 at planning (the unslot is a wire field,
 the empty-slot click covers all three kinds, phone glow on ☰ then the slot, "In combat" top
