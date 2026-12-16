@@ -118,6 +118,8 @@ var expectedQuests = map[string]string{
 	// ends at Tobias.
 	"ready-for-harvest": "Ready for Harvest",
 	"meat-for-dinner":   "Meat for Dinner",
+	"find-henrik":       "Find Henrik",       // RT5 R46: Flora's errand to Henrik, split off the stag hunt
+	"word-from-the-fen": "Word from the Fen", // RT5 R50: the City Guard's breadcrumb into the Sorrowfen
 	"he-who-cried-wolf": "He Who Cried Wolf",
 	"a-healthy-brew":    "A Healthy Brew",
 	"a-lost-shipment":   "A Lost Shipment",
@@ -461,7 +463,10 @@ func TestContent_QuestXPBudget(t *testing.T) {
 		// turnip-chore pay — ½ × 300 × 1.2^0, with no level to inflate it. The
 		// real reward is the three skills, which this pin cannot see.
 		"ready-for-harvest": 150, // L1, ½ × 300
-		"meat-for-dinner":   150, // L1, ½ × 300
+		// RT5 R46/R47: ONE L1 price split across the errand and the hunt, the
+		// Grandfather Knot precedent: splitting a quest does not make it worth more.
+		"find-henrik":     50,
+		"meat-for-dinner": 100,
 
 		// The quest sheet's newcomers (2026-10-13), the same rule.
 		"he-who-cried-wolf": 216, // L3 pasture wolves, ½ × 300 × 1.2²
@@ -494,6 +499,7 @@ func TestContent_QuestXPBudget(t *testing.T) {
 		"mushrooms-for-the-gnome": 1605, // L14 where the mushrooms grow, ½ × 300 × 1.2¹³ ≈ 1605
 		"the-spider-queen":        1925, // L15, ½ × 300 × 1.2¹⁴ ≈ 1926, plus FenTonic
 		"treasure-in-the-bog":     1925, // L15 at the chest, ½ × 300 × 1.2¹⁴ ≈ 1926
+		"word-from-the-fen":       1114, // L12, the City Guard's breadcrumb to Hedda (RT5 R50), ½ × 300 × 1.2¹¹ ≈ 1114
 		"crabs-in-the-hammocks":   1765, // L14/L15 crabs, split the pair like the bandits: (1605 + 1926) / 2 ≈ 1765
 	}
 
@@ -649,20 +655,7 @@ func TestContent_GrandfatherKnotsQuestsWalkEndToEnd(t *testing.T) {
 func TestContent_ElizaSendsMeWalksEndToEnd(t *testing.T) {
 	mr, qr := contentRegistries(t)
 	rowFor := func(mob, quest string, kind mobs.GrantKind) *mobs.InteractionOption {
-		def, err := mr.GetByName(mob)
-		require.NoError(t, err)
-		for ni := range def.Interaction.Nodes {
-			for oi := range def.Interaction.Nodes[ni].Options {
-				opt := &def.Interaction.Nodes[ni].Options[oi]
-				for _, g := range opt.Grants {
-					if g.Kind == kind && g.Quest == quest {
-						return opt
-					}
-				}
-			}
-		}
-		t.Fatalf("%s has no %s row for %s", mob, kind, quest)
-		return nil
+		return contentRow(t, mr, mob, quest, kind)
 	}
 
 	rowFor("Flora", "eliza-sends-me", mobs.GrantOfferQuest) // Flora hands it over
@@ -683,6 +676,70 @@ func TestContent_ElizaSendsMeWalksEndToEnd(t *testing.T) {
 	_, running, completed := l.Progress("eliza-sends-me")
 	assert.False(t, running)
 	assert.True(t, completed)
+}
+
+// contentRow is the authored row on mob whose grants carry kind for quest.
+func contentRow(t *testing.T, mr mobs.Registry, mob, quest string, kind mobs.GrantKind) *mobs.InteractionOption {
+	t.Helper()
+	def, err := mr.GetByName(mob)
+	require.NoError(t, err)
+	for ni := range def.Interaction.Nodes {
+		for oi := range def.Interaction.Nodes[ni].Options {
+			opt := &def.Interaction.Nodes[ni].Options[oi]
+			for _, g := range opt.Grants {
+				if g.Kind == kind && g.Quest == quest {
+					return opt
+				}
+			}
+		}
+	}
+	t.Fatalf("%s has no %s row for %s", mob, kind, quest)
+	return nil
+}
+
+// RT5 R46 (PT-1206 F16): Flora sends the player to Henrik with find-henrik,
+// turned in at Henrik (his yellow ? on the map); Henrik offers the stag hunt,
+// turned in at Flora. The hunt counts stags alone: talking to Henrik is the
+// errand's job now, never an objective of the hunt.
+func TestContent_HenrikChainWalksEndToEnd(t *testing.T) {
+	mr, qr := contentRegistries(t)
+
+	contentRow(t, mr, "Flora", "find-henrik", mobs.GrantOfferQuest)
+	// Her offer node closes once the errand is taken, or she offers it again
+	// while it runs and after Henrik's hand-in.
+	flora, err := mr.GetByName("Flora")
+	require.NoError(t, err)
+	gated := false
+	for _, n := range flora.Interaction.Nodes {
+		for _, o := range n.Options {
+			for _, g := range o.Grants {
+				if g.Kind != mobs.GrantOfferQuest || g.Quest != "find-henrik" {
+					continue
+				}
+				for _, c := range n.Gate.Conditions {
+					gated = gated || (c.Kind == mobs.ConditionQuestAtStage && c.Quest == "find-henrik" && c.Stage == "not_started")
+				}
+			}
+		}
+	}
+	assert.True(t, gated, "Flora's find-henrik offer node gates on find-henrik not_started")
+	l := NewLedger(qr)
+	require.NoError(t, l.Accept("find-henrik"))
+	edge := contentRow(t, mr, "Henrik", "find-henrik", mobs.GrantAdvanceQuest).Grants[0]
+	path, _, _ := l.Progress("find-henrik")
+	assert.Equal(t, edge.FromStage, path[len(path)-1], "Henrik's row picks up where the errand starts")
+	require.NoError(t, l.AdvanceDialogue("find-henrik", edge.FromStage, edge.ToStage))
+	_, running, completed := l.Progress("find-henrik")
+	assert.False(t, running)
+	assert.True(t, completed)
+
+	contentRow(t, mr, "Henrik", "meat-for-dinner", mobs.GrantOfferQuest)
+	contentRow(t, mr, "Flora", "meat-for-dinner", mobs.GrantAdvanceQuest)
+	q, err := qr.Get("meat-for-dinner")
+	require.NoError(t, err)
+	for _, o := range q.First().Objectives {
+		assert.NotEqual(t, ObjectiveTalkTo, o.Kind, "the hunt no longer asks for Henrik")
+	}
 }
 
 // A whole quest walked off the REAL registry, using the REAL authored edge —

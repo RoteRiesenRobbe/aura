@@ -188,6 +188,14 @@
   "@conv.CaptainBrack.you-look-like-someone-who": {
     "description": "Captain Brack speaks this in the conversation, node \"root\", line 1."
   },
+  "conv.Caspian.healing-is-a-duty-learn": "Healing is a duty. Learn it, and share it with whoever needs it.",
+  "@conv.Caspian.healing-is-a-duty-learn": {
+    "description": "Caspian speaks this in the conversation, node \"teachings\", line 1."
+  },
+  "conv.Caspian.welcome-to-st-dions-cathedral": "Welcome to St. Dion's Cathedral. The Light mends what the world breaks.",
+  "@conv.Caspian.welcome-to-st-dions-cathedral": {
+    "description": "Caspian speaks this in the conversation, node \"root\", line 1."
+  },
   "conv.CaveMouth.a-dark-opening": "A dark opening in the rock.",
   "@conv.CaveMouth.a-dark-opening": {
     "description": "Cave Mouth speaks this in the conversation, node \"root\", line 1."
@@ -208,6 +216,10 @@
   "@conv.CityGuard.about-the-bears": {
     "description": "A row the player picks when talking to City Guard (node \"root\"), written as the player's own words."
   },
+  "conv.CityGuard.anything-i-should-know-about": "Anything I should know about the bog?",
+  "@conv.CityGuard.anything-i-should-know-about": {
+    "description": "A row the player picks when talking to City Guard (node \"root\"), written as the player's own words."
+  },
   "conv.CityGuard.i-killed-the-5-bears": "I killed the 5 bears.",
   "@conv.CityGuard.i-killed-the-5-bears": {
     "description": "A row the player picks when talking to City Guard (node \"bears_running\"), written as the player's own words."
@@ -215,6 +227,10 @@
   "conv.CityGuard.kill-5-bears-near-2": "Kill 5 bears near the city walls, then come back to me.",
   "@conv.CityGuard.kill-5-bears-near-2": {
     "description": "City Guard speaks this in the conversation, node \"bears_on_it\", line 1."
+  },
+  "conv.CityGuard.mind-your-step-out-there": "Mind your step out there. The bog swallows the careless.",
+  "@conv.CityGuard.mind-your-step-out-there": {
+    "description": "City Guard answers this when the player picks \"\" (node \"fen\")."
   },
   "conv.CityGuard.the-8-wolves": "The 8 wolves in the forest are dead.",
   "@conv.CityGuard.the-8-wolves": {
@@ -224,6 +240,10 @@
   "@conv.CityGuard.the-bears": {
     "description": "City Guard speaks this in the conversation, node \"bears_running\", line 1."
   },
+  "conv.CityGuard.the-fen-is-the-bog": "The fen is the bog south-west of this gate. Go and see that she's alive.",
+  "@conv.CityGuard.the-fen-is-the-bog": {
+    "description": "City Guard speaks this in the conversation, node \"fen\", line 2."
+  },
   "conv.CityGuard.the-gate-is-open": "The gate is open. Stay sharp, the orcs are not far.",
   "@conv.CityGuard.the-gate-is-open": {
     "description": "City Guard speaks this in the conversation, node \"root\", line 1."
@@ -232,6 +252,10 @@
   "@conv.CityGuard.there-are-always-people": {
     "description": "City Guard speaks this in the conversation, node \"front\", line 1."
   },
+  "conv.CityGuard.we-havent-heard-from-hedda": "We haven't heard from Hedda in weeks. She picks mushrooms on the north edge of the Sorrowfen.",
+  "@conv.CityGuard.we-havent-heard-from-hedda": {
+    "description": "City Guard speaks this in the conversation, node \"fen\", line 1."
+  },
   "conv.CityGuard.where-can-i-make-myself": "Where can I make myself useful?",
   "@conv.CityGuard.where-can-i-make-myself": {
     "description": "A row the player picks when talking to City Guard (node \"root\"), written as the player's own words."
@@ -239,6 +263,10 @@
   "conv.CityGuard.you-again-the-walls-are": "You again. The walls are a little safer thanks to you.",
   "@conv.CityGuard.you-again-the-walls-are": {
     "description": "City Guard speaks this in the conversation, node \"root\", line 1."
+  },
+  "conv.CitySoldier.hail-adventurer": "Hail, adventurer.",
+  "@conv.CitySoldier.hail-adventurer": {
+    "description": "City Soldier speaks this in the conversation, node \"root\", line 1."
   },
   "conv.DeadCarter.a-dead-carter-lies-face": "A dead carter lies face down beside his burnt cart.",
   "@conv.DeadCarter.a-dead-carter-lies-face": {
@@ -278,7 +306,7 @@
   },
   "conv.Dog.woof-3": "Woof!",
   "@conv.Dog.woof-3": {
-    "description": "Dog answers this when the player picks \"Summon Companion\" (node \"teachings\")."
+    "description": "Dog answers this when the player picks \"Shepherd's Dog\" (node \"teachings\")."
   },
   "conv.Dog.woof-woof": "Woof! Woof!",
   "@conv.Dog.woof-woof": {
@@ -580,11 +608,11 @@
   "@conv.Flora.what-do-you-want-stranger": {
     "description": "Flora speaks this in the conversation, node \"root\", line 1."
   },
-  "conv.Flora.youll-find-them": "You'll find them in the south. My husband Henrik should be able to teach you how to hunt properly.",
+  "conv.Flora.youll-find-them": "Go to my husband Henrik first. He can teach you how to hunt properly.",
   "@conv.Flora.youll-find-them": {
     "description": "Flora speaks this in the conversation, node \"meat\", line 3."
   },
-  "conv.Flora.youll-find-them-further-south": "You'll find them further south, right after the fenced field.",
+  "conv.Flora.youll-find-them-further-south": "He's just south of the house.",
   "@conv.Flora.youll-find-them-further-south": {
     "description": "Flora answers this when the player picks \"I'll do it.\" (node \"meat\")."
   },
@@ -1124,6 +1152,14 @@
   "@conv.Hedda.about-the-mushrooms": {
     "description": "A row the player picks when talking to Hedda (node \"root\"), written as the player's own words."
   },
+  "conv.Hedda.good-and-since-youre-here": "Good. And since you're here, I could use a hand.",
+  "@conv.Hedda.good-and-since-youre-here": {
+    "description": "Hedda answers this when the player picks \"He'll be glad to hear it.\" (node \"guard_running\")."
+  },
+  "conv.Hedda.hell-be-glad-to-hear": "He'll be glad to hear it.",
+  "@conv.Hedda.hell-be-glad-to-hear": {
+    "description": "A row the player picks when talking to Hedda (node \"guard_running\"), written as the player's own words."
+  },
   "conv.Hedda.i-pick-bog-mushrooms": "I pick bog mushrooms for a gnome who camps at the south end of the swamp. He brews something from them.",
   "@conv.Hedda.i-pick-bog-mushrooms": {
     "description": "Hedda speaks this in the conversation, node \"mushrooms\", line 1."
@@ -1140,6 +1176,14 @@
   "@conv.Hedda.the-blue-ones-grow-beside": {
     "description": "Hedda speaks this in the conversation, node \"mushrooms_on_it\", line 1."
   },
+  "conv.Hedda.the-city-guard-sent-me": "The City Guard sent me.",
+  "@conv.Hedda.the-city-guard-sent-me": {
+    "description": "A row the player picks when talking to Hedda (node \"root\"), written as the player's own words."
+  },
+  "conv.Hedda.the-guard-sent-you-ha": "The guard sent you? Ha! Tell him I'm alive. Only the cough is getting worse.",
+  "@conv.Hedda.the-guard-sent-you-ha": {
+    "description": "Hedda speaks this in the conversation, node \"guard_running\", line 1."
+  },
   "conv.Hedda.what-are-you-doing-out": "What are you doing out here?",
   "@conv.Hedda.what-are-you-doing-out": {
     "description": "A row the player picks when talking to Hedda (node \"root\"), written as the player's own words."
@@ -1152,17 +1196,29 @@
   "@conv.Henrik.flora-sends-me-to-hunt": {
     "description": "A row the player picks when talking to Henrik (node \"root\"), written as the player's own words."
   },
+  "conv.Henrik.flora-wants-five-stags-then": "Flora wants five stags? Then listen.",
+  "@conv.Henrik.flora-wants-five-stags-then": {
+    "description": "Henrik speaks this in the conversation, node \"stags\", line 1."
+  },
+  "conv.Henrik.ha-first-a-proper-weapon": "Ha! First a proper weapon, then the stags.",
+  "@conv.Henrik.ha-first-a-proper-weapon": {
+    "description": "Henrik answers this when the player picks \"then-teach-me\" (node \"flora\")."
+  },
   "conv.Henrik.hm-speak-up-stranger": "Hm? Speak up, stranger.",
   "@conv.Henrik.hm-speak-up-stranger": {
     "description": "Henrik speaks this in the conversation, node \"root\", line 1."
   },
-  "conv.Henrik.how-do-i-hunt": "How do I hunt a stag?",
-  "@conv.Henrik.how-do-i-hunt": {
-    "description": "A row the player picks when talking to Henrik (node \"root\"), written as the player's own words."
-  },
   "conv.Henrik.ill-teach-you-one-thing": "I can teach you a few things about hunting with a spear.",
   "@conv.Henrik.ill-teach-you-one-thing": {
     "description": "Henrik speaks this in the conversation, node \"teachings\", line 1."
+  },
+  "conv.Henrik.take-the-meat-to-flora": "Take the meat to Flora when you're done.",
+  "@conv.Henrik.take-the-meat-to-flora": {
+    "description": "Henrik answers this when the player picks \"\" (node \"stags\")."
+  },
+  "conv.Henrik.then-teach-me": "Then teach me.",
+  "@conv.Henrik.then-teach-me": {
+    "description": "A row the player picks when talking to Henrik (node \"flora\"), written as the player's own words."
   },
   "conv.Henrik.with-a-short-spear-youll": "With a short spear you'll reach farther than with that knife. Choose Short Spear as your active aura and give it your best shot!",
   "@conv.Henrik.with-a-short-spear-youll": {
@@ -1268,7 +1324,7 @@
   "@conv.Lamplighter.the-gnomes-in-dionsburg-make": {
     "description": "Lamplighter speaks this in the conversation, node \"oil\", line 1."
   },
-  "conv.Lamplighter.the-gnomes-in-the-craftsmens": "Find the gnomes in the craftsmen's quarter of Dionsburg. Bring me a flask of their oil.",
+  "conv.Lamplighter.the-gnomes-in-the-craftsmens": "Follow the road east to Dionsburg and find the gnomes in the craftsmen's quarter, on the city's north-west side. Bring me a flask of their oil.",
   "@conv.Lamplighter.the-gnomes-in-the-craftsmens": {
     "description": "Lamplighter speaks this in the conversation, node \"oil_on_it\", line 1."
   },
@@ -1668,6 +1724,10 @@
   "@conv.Shaman.you-return-friend": {
     "description": "Shaman speaks this in the conversation, node \"root\", line 1."
   },
+  "conv.Sheep.baa": "Baa.",
+  "@conv.Sheep.baa": {
+    "description": "Sheep speaks this in the conversation, node \"root\", line 1."
+  },
   "conv.StoneRoot.a-root-clenched-around": "A root clenched around the stones like a fist. It loosens under your hand.",
   "@conv.StoneRoot.a-root-clenched-around": {
     "description": "Stone Root speaks this in the conversation, node \"root\", line 1."
@@ -1764,7 +1824,7 @@
   "@conv.TownCrier.hans-sends-me-there-are": {
     "description": "A row the player picks when talking to Town Crier (node \"root\"), written as the player's own words."
   },
-  "conv.TownCrier.he-resides-in-the-cathedral": "He resides in the Cathedral, in the centre of Dionsburg.",
+  "conv.TownCrier.he-resides-in-the-cathedral": "He resides in the Town Hall, in the centre of Dionsburg.",
   "@conv.TownCrier.he-resides-in-the-cathedral": {
     "description": "Town Crier speaks this in the conversation, node \"papath\", line 3."
   },
@@ -1836,7 +1896,7 @@
   "@conv.TownCrier.the-wolves": {
     "description": "Town Crier speaks this in the conversation, node \"wolves_running\", line 1."
   },
-  "conv.TownCrier.then-report-to-the-city": "Then report to the City Guard at the city gate far to the east.",
+  "conv.TownCrier.then-report-to-the-city": "Then follow the road east through the forest to Dionsburg and report to the City Guard at the gate.",
   "@conv.TownCrier.then-report-to-the-city": {
     "description": "Town Crier speaks this in the conversation, node \"wolves\", line 2."
   },

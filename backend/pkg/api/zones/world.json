@@ -18507,100 +18507,70 @@
           "angle": 0
         },
         {
-          "mob": "ArmySoldier",
+          "mob": "CitySoldier",
           "x": -53.13,
           "y": -31.6,
-          "angle": 4.71,
-          "respawnTicks": 1800,
-          "respawnVariancePct": 0.2,
-          "wanderRadius": 0.5,
-          "idleSpeedFactor": 0.3
+          "angle": 4.71
         },
         {
-          "mob": "ArmySoldier",
+          "mob": "CitySoldier",
           "x": -49.1,
           "y": -31.43,
-          "angle": 4.71,
-          "respawnTicks": 1800,
-          "respawnVariancePct": 0.2,
-          "wanderRadius": 0.5,
-          "idleSpeedFactor": 0.3
+          "angle": 4.71
         },
         {
-          "mob": "ArmySoldier",
+          "mob": "CitySoldier",
           "x": -53.37,
           "y": 31.32,
-          "angle": 1.57,
-          "respawnTicks": 1800,
-          "respawnVariancePct": 0.2,
-          "wanderRadius": 0.5,
-          "idleSpeedFactor": 0.3
+          "angle": 1.57
         },
         {
-          "mob": "ArmySoldier",
+          "mob": "CitySoldier",
           "x": -49.68,
           "y": 31.43,
-          "angle": 1.57,
-          "respawnTicks": 1800,
-          "respawnVariancePct": 0.2,
-          "wanderRadius": 0.5,
-          "idleSpeedFactor": 0.3
+          "angle": 1.57
         },
         {
-          "mob": "ArmySoldier",
+          "mob": "CitySoldier",
           "x": -86.5,
           "y": 0.3,
-          "angle": 3.14,
-          "respawnTicks": 1800,
-          "respawnVariancePct": 0.2,
-          "wanderRadius": 0.5,
-          "idleSpeedFactor": 0.3
+          "angle": 3.14
         },
         {
-          "mob": "ArmySoldier",
+          "mob": "CitySoldier",
           "x": -21.98,
           "y": -23.55,
-          "angle": 1.57,
-          "respawnTicks": 1800,
-          "respawnVariancePct": 0.2,
-          "wanderRadius": 0.5,
-          "idleSpeedFactor": 0.3
+          "angle": 1.57
         },
         {
-          "mob": "ArmySoldier",
+          "mob": "CitySoldier",
           "x": -25.52,
           "y": -27.47,
-          "angle": 1.57,
-          "respawnTicks": 1800,
-          "respawnVariancePct": 0.2,
-          "wanderRadius": 0.5,
-          "idleSpeedFactor": 0.3
+          "angle": 1.57
         },
         {
-          "mob": "ArmySoldier",
+          "mob": "CitySoldier",
           "x": -34.77,
           "y": -24.78,
-          "angle": 1.57,
-          "respawnTicks": 1800,
-          "respawnVariancePct": 0.2,
-          "wanderRadius": 0.5,
-          "idleSpeedFactor": 0.3
+          "angle": 1.57
         },
         {
-          "mob": "ArmySoldier",
+          "mob": "CitySoldier",
           "x": -18.03,
           "y": -30.2,
-          "angle": 1.57,
-          "respawnTicks": 1800,
-          "respawnVariancePct": 0.2,
-          "wanderRadius": 0.5,
-          "idleSpeedFactor": 0.3
+          "angle": 1.57
         },
         {
           "mob": "Governor",
           "x": -42.86,
           "y": -12.6,
           "angle": 0
+        },
+        {
+          "mob": "Caspian",
+          "x": -30.5,
+          "y": 8.5,
+          "angle": 4.71
         },
         {
           "mob": "Gnome1",

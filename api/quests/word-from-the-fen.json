@@ -1,0 +1,13 @@
+{
+  "_comment": "A Sorrowfen breadcrumb from Dionsburg: the City Guard sends the player to Hedda at the fen's north edge, whose own quest leads deeper. Turned in at Hedda. Priced at L12 by the quest-XP rule. Text and reward [PLACEHOLDER].",
+  "id": "word-from-the-fen",
+  "level": 12,
+  "stages": [
+    {
+      "id": "travel"
+    },
+    {
+      "id": "done"
+    }
+  ]
+}

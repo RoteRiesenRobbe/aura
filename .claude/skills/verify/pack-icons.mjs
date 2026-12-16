@@ -40,7 +40,7 @@ await page.waitForTimeout(1500);
 const bookOpen = await openSpellbook(page);
 await page.waitForTimeout(500);
 // The grants land over a few snapshots; wait for the two-word cooldown row.
-await page.waitForFunction(() => [...document.querySelectorAll('#spellbookList li .skillName')].some((n) => /Summon Companion/i.test(n.textContent || '')), null, { timeout: 30_000 }).catch(() => {});
+await page.waitForFunction(() => [...document.querySelectorAll('#spellbookList li .skillName')].some((n) => /Shepherd's Dog/i.test(n.textContent || '')), null, { timeout: 30_000 }).catch(() => {});
 const onCooldowns = await showSkillRow(page, /Nova Burst/i);
 await page.waitForTimeout(300);
 

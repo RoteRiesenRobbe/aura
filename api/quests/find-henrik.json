@@ -1,0 +1,13 @@
+{
+  "_comment": "Flora's errand before the stag hunt: go to her husband Henrik, who offers meat-for-dinner. Turned in at Henrik, which gives him the yellow ? marker. Reward is a third of the L1 price, split from meat-for-dinner. Text and reward [PLACEHOLDER].",
+  "id": "find-henrik",
+  "level": 1,
+  "stages": [
+    {
+      "id": "travel"
+    },
+    {
+      "id": "done"
+    }
+  ]
+}

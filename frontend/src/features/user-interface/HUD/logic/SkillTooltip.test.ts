@@ -301,7 +301,7 @@ describe('passive stat labels (round-7 item 10)', () => {
         // The two REDUCTION stats phrase as what the player pays/takes, with
         // the −X% shape the resist lines already use (PO 2026-08-02, item 10:
         // one reduction vocabulary). The four bonus stats keep their +.
-        expect(statLine('costReduction', 0.06)).toBe('All costs: −6% → 9%');
+        expect(statLine('costReduction', 0.06)).toBe('All Focus costs: −6% → 9%');
         expect(statLine('damageReduction', 0.1)).toBe('Damage taken: −10% → 13%');
         expect(statLine('maxHealth', 0.08)).toBe('Max Focus: +8% → 11%');
         expect(statLine('critChance', 0.02)).toBe('Crit chance: +2% → 5%');
@@ -328,7 +328,7 @@ describe('stat_multiplier drawbacks and while-active modifiers', () => {
         expect(statLine('passive', 'damageDealt', -0.3)).toBe('All damage: −30%');
         expect(statLine('passive', 'critChance', -0.3)).toBe('Crit chance: −30%');
         expect(statLine('passive', 'damageReduction', -0.25)).toBe('Damage taken: +25%');
-        expect(statLine('passive', 'costReduction', -0.5)).toBe('All costs: +50%');
+        expect(statLine('passive', 'costReduction', -0.5)).toBe('All Focus costs: +50%');
     });
 
     it('says an aura modifier holds while active, for both signs', () => {
@@ -337,14 +337,14 @@ describe('stat_multiplier drawbacks and while-active modifiers', () => {
         expect(statLine('aura', 'damageDealt', -0.3)).toBe('All damage: −30% while active');
         expect(statLine('aura', 'critChance', -0.3)).toBe('Crit chance: −30% while active');
         expect(statLine('aura', 'damageReduction', -0.25)).toBe('Damage taken: +25% while active');
-        expect(statLine('aura', 'costReduction', -0.5)).toBe('All costs: +50% while active');
+        expect(statLine('aura', 'costReduction', -0.5)).toBe('All Focus costs: +50% while active');
 
         expect(statLine('aura', 'movementSpeed', 0.3)).toBe('Movement speed: +30% while active');
         expect(statLine('aura', 'maxHealth', 0.3)).toBe('Max Focus: +30% while active');
         expect(statLine('aura', 'damageDealt', 0.3)).toBe('All damage: +30% while active');
         expect(statLine('aura', 'critChance', 0.3)).toBe('Crit chance: +30% while active');
         expect(statLine('aura', 'damageReduction', 0.25)).toBe('Damage taken: −25% while active');
-        expect(statLine('aura', 'costReduction', 0.5)).toBe('All costs: −50% while active');
+        expect(statLine('aura', 'costReduction', 0.5)).toBe('All Focus costs: −50% while active');
     });
 
     it('scales a drawback through the level preview with the sign on the first value', () => {
@@ -356,7 +356,7 @@ describe('stat_multiplier drawbacks and while-active modifiers', () => {
         // Loadable (the bound is per level, not one side of zero), authored by
         // nothing today.
         expect(statLine('aura', 'movementSpeed', -0.05, 0.1)).toBe('Movement speed: −5% → +5% while active');
-        expect(statLine('aura', 'costReduction', 0.05, -0.1)).toBe('All costs: −5% → +5% while active');
+        expect(statLine('aura', 'costReduction', 0.05, -0.1)).toBe('All Focus costs: −5% → +5% while active');
         expect(statLine('aura', 'movementSpeed', -0.1, 0.1)).toBe('Movement speed: −10% → +0% while active');
     });
 
@@ -378,7 +378,7 @@ describe('stat_multiplier drawbacks and while-active modifiers', () => {
             'Movement speed: −30% while active',
             'Max Focus: −20% while active',
             'Damage taken: +25% while active',
-            'All costs: +50% while active',
+            'All Focus costs: +50% while active',
             'Costs you: 1 Focus every 1s',
         ]);
         const stance = content.lines.find(l => l.text.startsWith('All damage'));

@@ -1,5 +1,5 @@
 {
-  "_comment": "Henrik, Flora's husband, teaches Short Spear and Spear Throw (the first taught combat skills); talking to him is an objective of `meat-for-dinner`. Standing talkable-NPC shape (miller.json): townsfolk, collisionLayer 96 without Action(2) so no aura targets it, role creature + speed 0, xpFactor 0. Dialogue from the PO's quest sheet. entityType Wanderer is placeholder art. All values [PLACEHOLDER].",
+  "_comment": "Henrik, Flora's husband, teaches Short Spear and Spear Throw (the first taught combat skills); he turns in `find-henrik` and offers `meat-for-dinner`. Standing talkable-NPC shape (miller.json): townsfolk, collisionLayer 96 without Action(2) so no aura targets it, role creature + speed 0, xpFactor 0. Dialogue from the PO's quest sheet. entityType Wanderer is placeholder art. All values [PLACEHOLDER].",
   "id": 84,
   "name": "Henrik",
   "type": "MOB",
@@ -34,12 +34,12 @@
             "next": "flora"
           },
           {
-            "stock": "ask-teach",
-            "next": "teachings"
+            "stock": "ask-task",
+            "next": "stags"
           },
           {
-            "id": "how-do-i-hunt",
-            "next": "stags"
+            "stock": "ask-teach",
+            "next": "teachings"
           }
         ]
       },
@@ -48,12 +48,30 @@
         "conditions": [
           {
             "kind": "quest_at_stage",
-            "quest": "meat-for-dinner",
-            "stage": "running"
+            "quest": "find-henrik",
+            "stage": "travel"
           }
         ],
         "lines": [
           {"id": "with-that-tiny-knife-you"}
+        ],
+        "options": [
+          {
+            "id": "then-teach-me",
+            "grants": [
+              {
+                "id": "ha-first-a-proper-weapon",
+                "kind": "advance_quest",
+                "quest": "find-henrik",
+                "fromStage": "travel",
+                "toStage": "done"
+              },
+              {
+                "kind": "grant_xp",
+                "xp": 30
+              }
+            ]
+          }
         ]
       },
       {
@@ -96,9 +114,34 @@
       },
       {
         "id": "stags",
+        "conditions": [
+          {
+            "kind": "quest_at_stage",
+            "quest": "find-henrik",
+            "stage": "completed"
+          },
+          {
+            "kind": "quest_at_stage",
+            "quest": "meat-for-dinner",
+            "stage": "not_started"
+          }
+        ],
         "lines": [
+          {"id": "flora-wants-five-stags-then"},
           {"id": "a-stag-will-start"},
           {"id": "you-wont-win-by-hitting"}
+        ],
+        "options": [
+          {
+            "stock": "quest-accept",
+            "grants": [
+              {
+                "id": "take-the-meat-to-flora",
+                "kind": "offer_quest",
+                "quest": "meat-for-dinner"
+              }
+            ]
+          }
         ]
       }
     ]

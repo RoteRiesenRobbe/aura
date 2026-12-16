@@ -1,0 +1,48 @@
+{
+  "_comment": "High Priest Caspian of the Order of Divine Light, in St. Dion's Cathedral: Dionsburg's heal teacher (Heal, Revive, Sanctuary), beside the Hermit, Lionett and the Village Healer who teach some of the same. Standing talkable-NPC shape (city-guard.json); entityType Hermit is placeholder art, his bust is a speciesPortraits pick. Levels [PLACEHOLDER].",
+  "id": 145,
+  "name": "Caspian",
+  "type": "MOB",
+  "entityType": "Hermit",
+  "faction": "townsfolk",
+  "role": "creature",
+  "tier": "normal",
+  "curveLevel": 1,
+  "factors": {
+    "baseMaxHealth": 200,
+    "xpFactor": 0,
+    "speed": 0
+  },
+  "body": {
+    "radius": 0.35,
+    "collisionLayer": 96,
+    "collisionMask": 16,
+    "aggroRadius": 1.0
+  },
+  "skills": [],
+  "interaction": {
+    "range": 2.0,
+    "nodes": [
+      {
+        "id": "root",
+        "lines": [
+          {"id": "welcome-to-st-dions-cathedral"}
+        ],
+        "options": [
+          { "stock": "ask-teach", "next": "teachings" }
+        ]
+      },
+      {
+        "id": "teachings",
+        "lines": [
+          {"id": "healing-is-a-duty-learn"}
+        ],
+        "options": [
+          { "grants": [ { "stock": "teach-skill", "kind": "teach_skill", "skill": "Heal", "requiredLevel": 3 } ] },
+          { "grants": [ { "stock": "teach-skill", "kind": "teach_skill", "skill": "Revive", "requiredLevel": 8 } ] },
+          { "grants": [ { "stock": "teach-skill", "kind": "teach_skill", "skill": "Sanctuary", "requiredLevel": 12 } ] }
+        ]
+      }
+    ]
+  }
+}

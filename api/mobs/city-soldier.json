@@ -1,0 +1,34 @@
+{
+  "_comment": "A soldier posted in Dionsburg: the CityGuard's NPC art class (drawn above walkers, like every talker) wearing the ArmySoldier's footman bust, on the standing talkable-NPC shape, so it greets the player and cannot be attacked or fight. The fighting ArmySoldier at the front stays mute: a conversant must be unattackable. All values [PLACEHOLDER].",
+  "id": 144,
+  "name": "CitySoldier",
+  "type": "MOB",
+  "entityType": "CityGuard",
+  "faction": "townsfolk",
+  "role": "creature",
+  "tier": "normal",
+  "curveLevel": 1,
+  "factors": {
+    "baseMaxHealth": 200,
+    "xpFactor": 0,
+    "speed": 0
+  },
+  "body": {
+    "radius": 0.3,
+    "collisionLayer": 96,
+    "collisionMask": 16,
+    "aggroRadius": 1.0
+  },
+  "skills": [],
+  "interaction": {
+    "range": 2.0,
+    "nodes": [
+      {
+        "id": "root",
+        "lines": [
+          {"id": "hail-adventurer"}
+        ]
+      }
+    ]
+  }
+}

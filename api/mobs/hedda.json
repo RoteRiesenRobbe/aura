@@ -30,7 +30,8 @@
         ],
         "options": [
           { "id": "what-are-you-doing-out", "next": "mushrooms" },
-          { "id": "about-the-mushrooms", "next": "mushrooms_on_it" }
+          { "id": "about-the-mushrooms", "next": "mushrooms_on_it" },
+          { "id": "the-city-guard-sent-me", "next": "guard_running" }
         ]
       },
       {
@@ -43,6 +44,30 @@
           {
             "stock": "quest-accept",
             "grants": [ { "stock": "accept-thank-you", "kind": "offer_quest", "quest": "mushrooms-for-the-gnome" } ]
+          }
+        ]
+      },
+      {
+        "id": "guard_running",
+        "conditions": [
+          { "kind": "quest_at_stage", "quest": "word-from-the-fen", "stage": "travel" }
+        ],
+        "lines": [
+          {"id": "the-guard-sent-you-ha"}
+        ],
+        "options": [
+          {
+            "id": "hell-be-glad-to-hear",
+            "grants": [
+              {
+                "id": "good-and-since-youre-here",
+                "kind": "advance_quest",
+                "quest": "word-from-the-fen",
+                "fromStage": "travel",
+                "toStage": "done"
+              },
+              { "kind": "grant_xp", "xp": 668 }
+            ]
           }
         ]
       },

@@ -43,7 +43,7 @@ does not drift. The PO reviews all German text; this file is the yardstick.
 | level | Stufe | "Stufe 5", "Stufenaufstieg!" |
 | level up! | Stufe aufgestiegen! | |
 | XP / experience | EP / Erfahrung | |
-| resource (the one bar) | Kraft | HP and mana at once |
+| resource (the one bar) | Fokus | HP and mana at once; "der Fokus" (masculine), was "Kraft" until PT-1206 F8 |
 | elite / boss | Elite / Boss | |
 | quest | Auftrag (pl. Aufträge) | |
 | journal | Tagebuch | |

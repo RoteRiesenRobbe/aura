@@ -211,6 +211,16 @@
             "kind": "quest_at_stage",
             "quest": "ready-for-harvest",
             "stage": "completed"
+          },
+          {
+            "kind": "quest_at_stage",
+            "quest": "meat-for-dinner",
+            "stage": "not_started"
+          },
+          {
+            "kind": "quest_at_stage",
+            "quest": "find-henrik",
+            "stage": "not_started"
           }
         ],
         "lines": [
@@ -225,7 +235,7 @@
               {
                 "id": "youll-find-them-further-south",
                 "kind": "offer_quest",
-                "quest": "meat-for-dinner"
+                "quest": "find-henrik"
               }
             ]
           }
@@ -249,7 +259,7 @@
               },
               {
                 "kind": "grant_xp",
-                "xp": 90
+                "xp": 60
               }
             ]
           },

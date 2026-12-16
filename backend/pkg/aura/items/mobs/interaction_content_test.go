@@ -179,6 +179,14 @@ var expectedConversants = []string{
 	// The vertical slice's VS2 (plan-vertical-slice.md): the playtest border
 	// sign, a talking object that calls out on approach (ambient).
 	"PlaytestBorder",
+	// RT5 R51 (PT-1206 F32): every friendly placed actor talks. The farm's
+	// plain Sheep says one line; CitySoldier is the talkable twin of the
+	// fighting ArmySoldier, which stays mute because a conversant is unattackable.
+	"Sheep",
+	"CitySoldier",
+	// RT5 R52 (PT-1206 F65): High Priest Caspian teaches heals in St. Dion's
+	// Cathedral.
+	"Caspian",
 }
 
 func conversants(t *testing.T) map[string]*MobDefinition {

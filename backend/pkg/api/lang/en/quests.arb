@@ -33,11 +33,11 @@
   "@quest.a-lost-shipment.found.journal": {
     "description": "Journal (diary) entry of quest \"a-lost-shipment\", stage \"found\": written in the player's voice, first person."
   },
-  "quest.a-lost-shipment.search.journal": "Reinhard sent his farmhand Tobias to deliver a shipment to Dionsburg. He hasn't returned. Look for Tobias in the forest to the east.",
+  "quest.a-lost-shipment.search.journal": "Reinhard sent his farmhand Tobias to deliver a shipment to Dionsburg. He hasn't returned. Look for Tobias along the road east into the woods.",
   "@quest.a-lost-shipment.search.journal": {
     "description": "Journal (diary) entry of quest \"a-lost-shipment\", stage \"search\": written in the player's voice, first person."
   },
-  "quest.a-lost-shipment.search.tracker": "Find Tobias in the forest to the east",
+  "quest.a-lost-shipment.search.tracker": "Find Tobias on the road east",
   "@quest.a-lost-shipment.search.tracker": {
     "description": "Tracker line of quest \"a-lost-shipment\", stage \"search\": the one objective line shown under the quest title."
   },
@@ -348,6 +348,23 @@
     "description": "Quest title of \"eliza-sends-me\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
+  "quest.find-henrik.done.journal": "Henrik laughed at my knife, then agreed to teach me.",
+  "@quest.find-henrik.done.journal": {
+    "description": "Journal (diary) entry of quest \"find-henrik\", stage \"done\": written in the player's voice, first person."
+  },
+  "quest.find-henrik.title": "Find Henrik",
+  "@quest.find-henrik.title": {
+    "description": "Quest title of \"find-henrik\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
+    "x-maxLength": 30
+  },
+  "quest.find-henrik.travel.journal": "Flora wants deer for her pantry. Her husband Henrik hunts just south of the house and can show me how.",
+  "@quest.find-henrik.travel.journal": {
+    "description": "Journal (diary) entry of quest \"find-henrik\", stage \"travel\": written in the player's voice, first person."
+  },
+  "quest.find-henrik.travel.tracker": "Find Henrik south of Flora's house",
+  "@quest.find-henrik.travel.tracker": {
+    "description": "Tracker line of quest \"find-henrik\", stage \"travel\": the one objective line shown under the quest title."
+  },
   "quest.giant-rats-in-the-barn.clear.journal": "Miller Reinhard tasked you to kill 8 of the rats that have infested the barn.",
   "@quest.giant-rats-in-the-barn.clear.journal": {
     "description": "Journal (diary) entry of quest \"giant-rats-in-the-barn\", stage \"clear\": written in the player's voice, first person."
@@ -389,7 +406,7 @@
   "@quest.he-who-cried-wolf.done.journal": {
     "description": "Journal (diary) entry of quest \"he-who-cried-wolf\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.he-who-cried-wolf.governor.journal": "The Town Crier advised you to tell the Governor of Dionsburg about the rising numbers of wolves in the farmlands. Maybe they know what causes it there.",
+  "quest.he-who-cried-wolf.governor.journal": "The Town Crier advised you to tell the Governor of Dionsburg about the rising numbers of wolves in the farmlands. Follow the road east through the woods to Dionsburg; the Governor is in the Town Hall at the heart of the city.",
   "@quest.he-who-cried-wolf.governor.journal": {
     "description": "Journal (diary) entry of quest \"he-who-cried-wolf\", stage \"governor\": written in the player's voice, first person."
   },
@@ -460,11 +477,11 @@
     "description": "Quest title of \"light-feet\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.light-feet.travel.journal": "Pim the tinker thinks the wisps of the bog drift from campfire to campfire, and that their glow could carry a body the same way. He sent you to Fennick, a gnome at the south end of the Sorrowfen, who knows the wisps.",
+  "quest.light-feet.travel.journal": "Pim the tinker thinks the wisps of the bog drift from campfire to campfire, and that their glow could carry a body the same way. He sent you to Fennick, a gnome who knows the wisps. He lives at the far south end of the Sorrowfen, the bog south-west of Dionsburg, below the Deep Woods.",
   "@quest.light-feet.travel.journal": {
     "description": "Journal (diary) entry of quest \"light-feet\", stage \"travel\": written in the player's voice, first person."
   },
-  "quest.light-feet.travel.tracker": "Ask Fennick at the south end of the Sorrowfen",
+  "quest.light-feet.travel.tracker": "Ask Fennick in the far south of the Sorrowfen",
   "@quest.light-feet.travel.tracker": {
     "description": "Tracker line of quest \"light-feet\", stage \"travel\": the one objective line shown under the quest title."
   },
@@ -483,10 +500,6 @@
   "quest.meat-for-dinner.hunt.journal": "Kill 5 deer for Flora's pantry. You'll find them south of the farm.",
   "@quest.meat-for-dinner.hunt.journal": {
     "description": "Journal (diary) entry of quest \"meat-for-dinner\", stage \"hunt\": written in the player's voice, first person."
-  },
-  "quest.meat-for-dinner.hunt.talk_to.Henrik.tracker": "Talk to Henrik",
-  "@quest.meat-for-dinner.hunt.talk_to.Henrik.tracker": {
-    "description": "Tracker line of one talk_to objective (Henrik) in quest \"meat-for-dinner\", stage \"hunt\". Write the whole line: articles, case and prepositions belong here (L8)."
   },
   "quest.meat-for-dinner.title": "Meat for Dinner",
   "@quest.meat-for-dinner.title": {
@@ -534,7 +547,7 @@
   "@quest.oil-for-the-lamps.done.journal": {
     "description": "Journal (diary) entry of quest \"oil-for-the-lamps\", stage \"done\": written in the player's voice, first person."
   },
-  "quest.oil-for-the-lamps.fetch.journal": "The Wanderer's lamps are dry, and nobody gets through the dark forest without a light. The gnomes in Dionsburg make the oil he needs.",
+  "quest.oil-for-the-lamps.fetch.journal": "The Wanderer's lamps are dry, and nobody gets through the dark forest without a light. The gnomes in Dionsburg make the oil he needs: follow the road east to the city, where their workshop is in the craftsmen's quarter on the north-west side.",
   "@quest.oil-for-the-lamps.fetch.journal": {
     "description": "Journal (diary) entry of quest \"oil-for-the-lamps\", stage \"fetch\": written in the player's voice, first person."
   },
@@ -556,11 +569,11 @@
     "description": "Quest title of \"powder-for-pim\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.powder-for-pim.travel.journal": "Fennick sealed the ground wisp dust in a jar. Pim in Dionsburg will know how to finish it.",
+  "quest.powder-for-pim.travel.journal": "Fennick sealed the ground wisp dust in a jar. Pim in Dionsburg, north-east of the fen, will know how to finish it. His workshop is in the craftsmen's quarter.",
   "@quest.powder-for-pim.travel.journal": {
     "description": "Journal (diary) entry of quest \"powder-for-pim\", stage \"travel\": written in the player's voice, first person."
   },
-  "quest.powder-for-pim.travel.tracker": "Bring the jar to Pim in Dionsburg",
+  "quest.powder-for-pim.travel.tracker": "Bring the jar north-east to Pim in Dionsburg",
   "@quest.powder-for-pim.travel.tracker": {
     "description": "Tracker line of quest \"powder-for-pim\", stage \"travel\": the one objective line shown under the quest title."
   },
@@ -858,7 +871,7 @@
     "description": "Quest title of \"the-spider-queen\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.the-stolen-shipment.deliver.journal": "You have the shipment. It should go to the gnomes in Dionsburg.",
+  "quest.the-stolen-shipment.deliver.journal": "You have the shipment. It goes to the gnomes in Dionsburg, at the end of the road east through the woods. Their workshop is in the craftsmen's quarter, on the city's north-west side.",
   "@quest.the-stolen-shipment.deliver.journal": {
     "description": "Journal (diary) entry of quest \"the-stolen-shipment\", stage \"deliver\": written in the player's voice, first person."
   },
@@ -1107,11 +1120,11 @@
     "description": "Quest title of \"wisp-dust\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
     "x-maxLength": 30
   },
-  "quest.wolves-on-the-road.carry-word.journal": "The wolves are thinned out. Take word to the City Guard at the city gate far to the east.",
+  "quest.wolves-on-the-road.carry-word.journal": "The wolves are thinned out. Follow the road east through the woods to Dionsburg and tell the City Guard at the gate.",
   "@quest.wolves-on-the-road.carry-word.journal": {
     "description": "Journal (diary) entry of quest \"wolves-on-the-road\", stage \"carry-word\": written in the player's voice, first person."
   },
-  "quest.wolves-on-the-road.carry-word.tracker": "Report to the City Guard",
+  "quest.wolves-on-the-road.carry-word.tracker": "Report to the City Guard at Dionsburg's gate",
   "@quest.wolves-on-the-road.carry-word.tracker": {
     "description": "Tracker line of quest \"wolves-on-the-road\", stage \"carry-word\": the one objective line shown under the quest title."
   },
@@ -1139,5 +1152,22 @@
   "quest.wolves-on-the-road.told-shaman.journal": "The Shaman taught you Slow.",
   "@quest.wolves-on-the-road.told-shaman.journal": {
     "description": "Journal (diary) entry of quest \"wolves-on-the-road\", stage \"told-shaman\": written in the player's voice, first person."
+  },
+  "quest.word-from-the-fen.done.journal": "Hedda is alive, coughing, and still picking mushrooms.",
+  "@quest.word-from-the-fen.done.journal": {
+    "description": "Journal (diary) entry of quest \"word-from-the-fen\", stage \"done\": written in the player's voice, first person."
+  },
+  "quest.word-from-the-fen.title": "Word from the Fen",
+  "@quest.word-from-the-fen.title": {
+    "description": "Quest title of \"word-from-the-fen\", shown in the journal list and the tracker. At most 30 characters: it heads the quest tracker.",
+    "x-maxLength": 30
+  },
+  "quest.word-from-the-fen.travel.journal": "The City Guard hasn't heard from Hedda, who picks mushrooms on the north edge of the Sorrowfen, the bog south-west of Dionsburg's gate. I'm to see that she's alive.",
+  "@quest.word-from-the-fen.travel.journal": {
+    "description": "Journal (diary) entry of quest \"word-from-the-fen\", stage \"travel\": written in the player's voice, first person."
+  },
+  "quest.word-from-the-fen.travel.tracker": "Find Hedda at the Sorrowfen's north edge",
+  "@quest.word-from-the-fen.travel.tracker": {
+    "description": "Tracker line of quest \"word-from-the-fen\", stage \"travel\": the one objective line shown under the quest title."
   }
 }

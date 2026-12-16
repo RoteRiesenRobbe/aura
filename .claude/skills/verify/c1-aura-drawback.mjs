@@ -126,7 +126,7 @@ const wanted = [
   ['slower walk', /^Movement speed: −\d+(\.\d+)?%.* while active$/],
   ['smaller pool', /^Max Focus: −\d+(\.\d+)?%.* while active$/],
   ['more damage taken', /^Damage taken: \+\d+(\.\d+)?%.* while active$/],
-  ['dearer costs', /^All costs: \+\d+(\.\d+)?%.* while active$/],
+  ['dearer costs', /^All Focus costs: \+\d+(\.\d+)?%.* while active$/],
 ];
 for (const [what, re] of wanted) {
   const line = offLines.find((l) => re.test(l));

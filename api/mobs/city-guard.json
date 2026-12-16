@@ -47,7 +47,8 @@
             ]
           },
           { "id": "about-the-bears", "next": "bears_running" },
-          { "id": "where-can-i-make-myself", "next": "front" }
+          { "id": "where-can-i-make-myself", "next": "front" },
+          { "id": "anything-i-should-know-about", "next": "fen" }
         ]
       },
       {
@@ -95,6 +96,23 @@
         "id": "front",
         "lines": [
           {"id": "there-are-always-people"}
+        ]
+      },
+      {
+        "id": "fen",
+        "conditions": [
+          { "kind": "quest_at_stage", "quest": "word-from-the-fen", "stage": "not_started" },
+          { "kind": "minLevel", "value": 12 }
+        ],
+        "lines": [
+          {"id": "we-havent-heard-from-hedda"},
+          {"id": "the-fen-is-the-bog"}
+        ],
+        "options": [
+          {
+            "stock": "quest-accept",
+            "grants": [ { "id": "mind-your-step-out-there", "kind": "offer_quest", "quest": "word-from-the-fen" } ]
+          }
         ]
       }
     ]

@@ -180,7 +180,9 @@ func TestContent_XPFactorZeroSpeciesAreNotPrey(t *testing.T) {
 	// + the Druid of the Circle (plan-vertical-slice.md SH, R38): 66 -> 67.
 	// + the playtest border sign (plan-vertical-slice.md VS2): 67 -> 68.
 	// + SheepCompanion (CallTheFlock's summon, like the other companions): 68 -> 69.
-	assert.Len(t, free, 69, "every xpFactor-0 species: %v", free)
+	// + CitySoldier (RT5 R51, a talkable soldier in Dionsburg): 69 -> 70.
+	// + Caspian (RT5 R52, the cathedral's heal teacher): 70 -> 71.
+	assert.Len(t, free, 71, "every xpFactor-0 species: %v", free)
 
 	// ⚑ Exactly TWO structures pay anything, and both are harvest targets: the
 	// Turnip at 0.05 (PO 2026-08-05, the one §3.4 curation pulled into C1 —

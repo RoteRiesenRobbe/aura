@@ -356,7 +356,7 @@
     "description": "Name of the skill FirelordAura: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
   },
-  "skill.FirstAid.name": "First Aid",
+  "skill.FirstAid.name": "Healing Ointment",
   "@skill.FirstAid.name": {
     "description": "Name of the skill FirstAid: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
@@ -682,7 +682,7 @@
     "description": "Name of the skill Strong: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30
   },
-  "skill.SummonCompanion.name": "Summon Companion",
+  "skill.SummonCompanion.name": "Shepherd's Dog",
   "@skill.SummonCompanion.name": {
     "description": "Name of the skill SummonCompanion: spellbook, ability bar, tooltip title, unlock banner. At most 30 characters: it sits on the ability bar and in the spellbook.",
     "x-maxLength": 30

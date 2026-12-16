@@ -9,8 +9,8 @@ walked through with the PO 2026-12-13: R22-R30 (D5's auto-equip withdrawn, F20 r
 RT4 split in two: RT4a (server + content: R22, R23, R25) DONE 2026-12-13 with R31-R32 (§11),
 RT4b (the client half: R26-R30) planned 2026-12-13 with R36-R39, DONE 2026-12-14 with
 R40-R41 (§11).** §7 answered 2026-12-13 (R33-R35). Nine chunks (§5), ordered by
-severity (no playtest date, PO 2026-12-06); RT1-RT4 done, RT5 next (walked through
-2026-12-14: R42-R53).
+severity (no playtest date, PO 2026-12-06); RT1-RT5 done (RT5 walked through
+2026-12-14: R42-R53; built R54-R59; DONE 2026-12-16, §11); RT8 next.
 
 **Owns:** every `docs/feedback.md` PT-1206 row whose door is "plan", except the rows another
 plan owns (§1.2). **Builds on:** `plan-vertical-slice.md` R75-R79 (the debrief rulings),
@@ -284,6 +284,36 @@ every entrance uses E · **VS R79** levelling slows, the stone stays at 16 in ab
 - **R53 - F14: Call the Flock goes live with RT5**: one deploy for RT1-RT5 after the PO's
   look at RT5.
 
+**Settled during the RT5 build (2026-12-14).** The PO ruled the names (R54), one shared
+soldier line and city soldiers only (R55), Caspian's name and bust (R56), the City Guard as
+the fen giver (R57) and "small XP, taken from the hunt" (R58). The rest are the build's
+choices, placeholders for the PO's read: Caspian's spot and levels, the fen quest's level 12
+and 668 XP, the 30/60 split, the CitySoldier's class and footman bust, and R59.
+
+- **R54 - R45's list as ruled**: First Aid → "Healing Ointment" / "Heilsalbe", Summon
+  Companion → "Shepherd's Dog" / "Hirtenhund"; Recover and Strong keep their names. Owed to
+  the PO's read: Lionett still brews "a special tea" and teaches the Ointment.
+- **R55 - R51 as built: one shared line, city soldiers only.** "Hail, adventurer." / "Sei
+  gegrüßt!" A conversant must be unattackable (entity-model D5), and the front's
+  `ArmySoldier`s fight orcs, so a new `CitySoldier` (townsfolk, speed 0) takes the 9
+  Dionsburg posts and the 10 at Umberwood and Southgate stay mute. It draws with the
+  `CityGuard` class (the npcs layer, under walkers) and the ArmySoldier's footman bust, so
+  both soldiers share one face. The friendly-actor
+  test skips actors on the Action layer (attackable ones). The sheep's "Baa." / "Mäh." talks
+  at 2.0, inside its 2.5 run radius, so herding is unchanged (`herd-h1` 4/4); it supersedes
+  the 2026-09-20 "the sheep authors no interaction" note.
+- **R56 - R52 as built: High Priest Caspian**, standing in the cathedral's south transept,
+  bust PONETI Human_58 (`portrait-mitred-bishop`), teaches Heal at 3, Revive at 8, Sanctuary
+  at 12.
+- **R57 - R50's quest: `word-from-the-fen`**, offered by the City Guard from level 12
+  (a `minLevel` gate; the mobs at Hedda's edge of the fen are 11-12), handed in at Hedda,
+  668 XP.
+- **R58 - R47's split**: Henrik pays 30 for `find-henrik`, Flora's `meat-for-dinner`
+  turn-in drops 90 → 60. Flora's offer node also gates on `find-henrik not_started`, so
+  she stops offering the errand once it is taken (pinned in the walk test).
+- **R59 - the Governor stands in the Town Hall**, not the cathedral: the Town Crier's line
+  and the `he-who-cried-wolf` journal said "cathedral" and are fixed with R49's pass.
+
 ## 3. Design
 
 ### D1 - The leave-page confirm never fires on a reload the game starts
@@ -347,7 +377,7 @@ part (deploy Call the Flock) can go any time with a content deploy.
 | **RT2** | Small bugs + credit | F22, F26, F40, F52/F55, F49 | R11 white icon background after right click (repro first); R12 walk-over props below characters (~116 placements to underfoot, 6 canopy strays to default); R13 the Mausoleum stairs flush; R15 prop aspect audit; R14 helper quest credit (VS R75, cause first). S7 out (R16) | M | DB none · wire none · conf none · zone layer moves + 1 exit move |
 | **RT3** | Balance | F46/S2, F28, F42, F58 | D6 XP cut (simharness, guardrails updated); D7 respawn grace + low-level aggro radius; the Warlord's dot removed | M | DB none · wire none · conf +1 optional (grace) · content XP + aggro + 1 skill |
 | **RT4** | Onboarding + campfires | F50, F35, F53, F27, F51, F19/F44, F20 | R22 nearest-fire respawn (interiors via their exit); R23 bind quest "Warm by the Fire"; R25 rest buffs at permanent fires, rest 2 s; R26 help section; R27 first-passive tutorial + empty-slot click; R28 unslot by click; R29 drawback circle; R30 "In combat" text | M-L | DB none · wire +1 field (RT4b, R36) · conf none · content +1 quest, Flora + campfire rows · lang en+de |
-| **RT5** | Words + quests | F8, F34, F57, F62, F5, F16, F36, F37, F32, F65, F14 | Fokus; "All Focus cost:"; "Restock at a campfire"; flavour names (First Aid → Healing Tea, ids unchanged); Henrik split + fewer options; breadcrumbs to the city and the Sorrowfen; one-liners for every friendly NPC; a heal teacher in the church; deploy Call the Flock | M-L | DB none · wire none · conf none · content +1 NPC +2 quests + soldier/sheep lines · zone +1 spawn · lang en+de (rulings R42-R53) |
+| **RT5** | Words + quests | F8, F34, F57, F62, F5, F16, F36, F37, F32, F65, F14 | Fokus; "All Focus cost:"; "Restock at a campfire"; flavour names (First Aid → Healing Ointment, ids unchanged); Henrik split + fewer options; breadcrumbs to the city and the Sorrowfen; one-liners for every friendly NPC; a heal teacher in the church; deploy Call the Flock | M-L | DB none · wire none · conf none · content +2 mobs (CitySoldier 144, Caspian 145) +2 quests + sheep line +1 pack icon · zone 9 soldier swaps +1 spawn · lang en+de (rulings R42-R59) |
 | **RT6** | UI | F23, F43, F7, F25, F38, F6, F56, F37 (map half) | Spellbook: close button, equipped marks, skills with points to spend findable, drag and drop; quest rewards in the journal; summon time left; map: outline, zoom, place names on hover, player hover | L | DB none · wire maybe (summon expiry) · conf none · lang |
 | **RT7** | Looks | F3, F4, F39, F47 | Human NPC tokens at player size; Harvest, Summon Companion (the dog) and Sunk Chest icons (PONETI) | S-M | DB none · wire none · conf none · content sizes + icon keys |
 | **RT8** | World | VS R77, VS R78, F63, F48 | Remove the underworld exit into the city; D8 E everywhere; the Spider Queen lair smaller or filled; stuck mobs parked (R33) | M | DB none · wire none · conf none · zone edits |
@@ -759,3 +789,57 @@ restored from `conf.default.json` + `frontendDir`. Check the scratch conf exists
 **Schema:** DB none · wire +1 field (`Equip.unequip`) · conf none · content none · zone
 none · lang en+de (`help.campfires.*`, `hud.passive-hint.label` new;
 `hud.combat-indicator.title` → `.label`; four lines rewritten).
+
+### RT5 - Words + quests ✅ DONE 2026-12-16 `[uncommitted]`, not deployed
+
+**Rulings:** R42-R53 from the walkthrough (2026-12-14); R54-R59 during the build (§2). The
+PO read every changed en/de line side by side on 2026-12-16 (69 strings: frontend 21,
+conversations 22, quests 20, mobs 2, skills 4) and passed it: "works for now". The build's
+placeholders stand as built: Caspian's spot and levels (Heal 3, Revive 8, Sanctuary 12),
+`word-from-the-fen` at level 12 for 668 XP, the 30/60 split, the CitySoldier's class and
+footman bust, Lionett's "special tea" line.
+
+**Built:**
+- **R42-R44 (F8, F34, F57):** German says "Fokus" for the bar everywhere (HUD, help,
+  tooltips, the refusal, `Fokusbonus`; the glossary row in `manual-localization-de.md`);
+  `tooltip.stat.costs` reads "All Focus costs" / "Alle Fokuskosten"; both "Rest at a real
+  campfire" lines read "Restock at a campfire" (`HUD.html` + its key).
+- **R45/R54 (F62):** First Aid → "Healing Ointment" / "Heilsalbe", Summon Companion →
+  "Shepherd's Dog" / "Hirtenhund"; ids unchanged.
+- **R46-R48/R58 (F16, F5):** new talk quest `find-henrik` (Flora → Henrik, 30 XP), so
+  Henrik wears the `?`; he then offers `meat-for-dinner` (`!`, id kept, Flora's turn-in
+  90 → 60). Henrik's tree: a "Flora sends me" quest row with the knife joke, the stag tip in
+  the hunt offer, otherwise "Teach me something."; "How do I hunt a stag?" is gone. Flora's
+  offer gates on `find-henrik not_started`.
+- **R49/R50/R57/R59 (F36, F37):** every city-bound line names Dionsburg and the way; the
+  Sorrowfen lines say where it lies; the City Guard offers `word-from-the-fen` from level 12
+  (`minLevel`), handed in at Hedda; the Governor is in the Town Hall (Town Crier line and
+  `he-who-cried-wolf` journal fixed).
+- **R51/R55 (F32):** new `CitySoldier` (144, townsfolk, speed 0, "Hail, adventurer.") takes
+  the 9 Dionsburg `ArmySoldier` posts in `world.json`; the 10 at the front stay mute and
+  attackable. The Sheep says "Baa." / "Mäh." at 2.0 (inside its run radius). New
+  `cmd/aurad/friendly_npc_content_test.go` pins every friendly placed actor as talkable
+  (skipping the Action layer).
+- **R52/R56 (F65):** new `Caspian` (145), High Priest in St. Dion's south transept, bust
+  `portrait-mitred-bishop` (PONETI, `pack-manifest.json` +1), teaches Heal, Revive and
+  Sanctuary.
+- Tiled palette and project list the two new mobs; the Sheep becomes a talker. The `items/mobs`
+  census pins and the quest content tests (the Henrik chain walked end to end) follow.
+  Harness edits: `c1-aura-drawback` reads "All Focus costs", `pack-icons` waits for
+  "Shepherd's Dog".
+
+**Findings for later:** a conversant must be unattackable (entity-model D5), so giving a
+combat mob a line means a new townsfolk species, not a tree on the old one. `pf5-looks` needs
+`LD_LIBRARY_PATH` exported and its default `&start-cmds=` suffix kept on a URL override
+(recorded in the verify skill). R53's deploy (RT1-RT5 with Call the Flock) is still owed.
+
+**Verified:**
+- `go test -count=1 ./...` 40 packages ok, no FAIL (`AURA_TEST_DB_URL` unset: DB legs
+  skipped; no persisted state changed); vitest 2093/2093, typecheck clean, prod build ok.
+- Harness gate (own server, port 2000, 2026-12-16): new `rt5-checks` 18/18 (18/18 ×2 on
+  2026-12-14, port 2100); `herd-h1` 4/4.
+- PO read of all en/de lines 2026-12-16: passed.
+
+**Schema:** DB none · wire none · conf none · content +2 mobs (CitySoldier 144, Caspian
+145) +2 quests (`find-henrik`, `word-from-the-fen`) + Henrik/Flora/City Guard/Hedda/Sheep
+trees + `meat-for-dinner` XP · zone 9 soldier swaps +1 spawn · +1 pack icon · lang en+de.

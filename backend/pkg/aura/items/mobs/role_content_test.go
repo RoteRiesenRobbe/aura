@@ -142,7 +142,10 @@ func TestContent_AuthoredRoleCensus(t *testing.T) {
 	// object: 112 -> 113.
 	// + SheepCompanion (CallTheFlock's summon, a walking, fighting creature):
 	// 113 -> 114.
-	assert.Len(t, byRole[RoleCreature], 114, "everything else is a creature")
+	// + CitySoldier (RT5 R51, the ArmySoldier's art on the talkable-NPC shape,
+	// standing in Dionsburg): 114 -> 115.
+	// + Caspian (RT5 R52, the heal teacher in St. Dion's Cathedral): 115 -> 116.
+	assert.Len(t, byRole[RoleCreature], 116, "everything else is a creature")
 	assert.Len(t, byRole, 2, "no def carries a role outside the two")
 }
 
