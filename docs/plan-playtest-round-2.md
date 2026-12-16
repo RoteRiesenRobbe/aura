@@ -790,7 +790,7 @@ restored from `conf.default.json` + `frontendDir`. Check the scratch conf exists
 none · lang en+de (`help.campfires.*`, `hud.passive-hint.label` new;
 `hud.combat-indicator.title` → `.label`; four lines rewritten).
 
-### RT5 - Words + quests ✅ DONE 2026-12-16 `[uncommitted]`, not deployed
+### RT5 - Words + quests ✅ DONE 2026-12-16 `277f9f44`, not deployed
 
 **Rulings:** R42-R53 from the walkthrough (2026-12-14); R54-R59 during the build (§2). The
 PO read every changed en/de line side by side on 2026-12-16 (69 strings: frontend 21,
